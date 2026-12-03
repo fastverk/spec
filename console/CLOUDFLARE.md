@@ -20,13 +20,13 @@ node tools/verify-workers.mjs "https://orchard-hostname" "$SPEC_READMODEL_DIR"
 
 The checked-in Wrangler configuration names only the Orchard staging Worker and D1 database. The probe checks the default fail-closed setup before Access is configured.
 
-Create a Cloudflare Access application for the staging hostname and restrict its Allow policy to the approved Google Workspace group. Set the Worker variables `SPEC_ACCESS_TEAM` (the team name without the `.cloudflareaccess.com` suffix), `SPEC_ACCESS_AUD` (the staging application audience), and `SPEC_ACCESS_EMAIL_DOMAIN` (the Workspace domain). The Worker independently verifies the signed Access application token. Human author IDs carry the `access:` prefix. Update any `SPEC_KERNEL_SUBS` allowlist to use the newly verified IDs before cutover.
+Create a Cloudflare Access application for the staging hostname and attach the approved Allow policy (currently `Admins` for this rollout). Set the Worker variables `SPEC_ACCESS_TEAM` (the team name without the `.cloudflareaccess.com` suffix), `SPEC_ACCESS_AUD` (the staging application audience), and `SPEC_ACCESS_EMAIL_DOMAIN` (the email domain required by the approved policy). The Worker independently verifies the signed Access application token. Human author IDs carry the `access:` prefix. Update any `SPEC_KERNEL_SUBS` allowlist to use the newly verified IDs before cutover.
 
 Check a Workspace reviewer can read the corpus and receives HTTP 503 on a read-only proposal. Then rebuild with `SPEC_CONSUMER_AUTHORING=enabled` and verify wrong-Workspace denial, HTTP 409 on stale proposals, HTTP 202 on a current proposal, and overlay readback from D1. Confirm the protected hostname covers HTML and RSC and that direct origin requests fail closed. Keep preview URLs off for production.
 
 ## Production cutover and Neon retirement
 
-Use a separate production Worker, Access application, and D1 database. Confirm the production hostname and production Access policy. Preserve the existing Neon log history, including sequence numbers, timestamps, and exact stored JSON lines.
+Use a separate production Worker, Access application, and D1 database for `spec.marsh.build`. Set `SPEC_WRANGLER_CONFIG` to the production configuration path when building. Preserve the existing Neon log history, including sequence numbers, timestamps, and exact stored JSON lines.
 
 1. Stop production writers, including automation, and leave Vercel available for read access. Use a read-only Neon connection to export a consistent snapshot with `node db/export-neon-for-d1.mjs`. Redirect stdout to a private SQL file.
 2. Apply the D1 schema to an empty production database and import the SQL snapshot. Compare ordered sequence numbers, timestamps, and exact line bytes for both tables against the Neon snapshot before enabling writes. Update any promotion or backup jobs that still read Neon.

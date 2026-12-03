@@ -30,6 +30,16 @@ for (const [query, headers] of [["", {}], ["?_rsc", { RSC: "1" }]]) {
   assert.ok([302, 303, 307, 308].includes(result.status), "Protected corpus should require sign-in");
   assert.equal(new URL(result.headers.get("location"), origin).pathname, "/signin");
 }
+const signIn = await read("/signin");
+assert.equal(signIn.status, 200);
+const html = await signIn.text();
+const chunks = [...html.matchAll(/<script[^>]+src="(\/_next\/static\/[^"]+\.js)"/g)].map((match) => match[1]);
+assert.ok(chunks.length, "Sign-in must reference a browser bundle");
+for (const chunk of chunks) {
+  const asset = await read(chunk);
+  assert.equal(asset.status, 200, `Missing client asset ${chunk}`);
+  assert.match(asset.headers.get("content-type") || "", /javascript/);
+}
 assert.equal((await read("/api/overlay")).status, 503);
 assert.equal((await read("/api/proposal", { method: "POST" })).status, 401);
 console.log("Orchard Worker serves the reviewed read point and refuses unauthenticated corpus and proposal requests.");
