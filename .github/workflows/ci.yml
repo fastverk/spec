@@ -449,7 +449,7 @@ jobs:
   # ── Push the gate image ────────────────────────────────────────────────────
   #
   # ⛔ NEVER ON pull_request. The `if` below gates on push-to-main and manual
-  # dispatch, mirroring migrate.yml — a PR can come from a fork, and a fork's
+  # dispatch — a PR can come from a fork, and a fork's
   # workflow requesting an OIDC token that assumes an ECR push role is a supply
   # chain hole with a green tick on it. The trust policy on fastverk-ecr-push
   # allows `repo:fastverk/spec:*`, which does NOT distinguish a fork's PR from a
