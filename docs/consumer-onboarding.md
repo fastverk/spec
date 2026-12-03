@@ -182,21 +182,66 @@ the gates, and it is the path that will not be retired.
 
 ### 3.3 The console deployment
 
-One Vercel project per consumer. The environment is `console/DEPLOY.md`'s, plus
-the one variable that makes it theirs:
+Use a dedicated Vercel project for each consumer. Generate the read model in
+the consumer's CI from a clean, pinned source checkout. For a non-native
+vocabulary, a Bazel `sparql_query` with a CONSTRUCT and a Turtle graph output
+can feed `spec_readmodel` directly. The
+[Orchard fixture](../smoke/consumer/consumer_console/README.md) exercises this
+path with Jena ARQ.
 
-| variable | value |
+In the `spec_readmodel` call, use your consumer slug as `project` and add a
+`consumer` dictionary with the full Git `source_revision` and
+`adapter_revision`, plus the route names in `unavailable_facets`. Use the
+adapter source revision that produced the graph. If the adapter is in the same
+checkout as the corpus, the two revisions can match. The macro gives all eight
+queries the same merged dataset and writes its SHA-256, the combined query
+digest, the read point, and each payload's SHA-256 in `provenance.json`.
+This file is the ProtoJSON form of
+[`ConsumerConsoleProvenance`](../proto/spec/v1/consumer_console.proto).
+
+Review the provenance against the pinned checkout and adapter, then pin the
+SHA-256 of those exact manifest bytes in the deployment settings. Keep the
+manifest and all eight payloads together as a private build artifact. Use
+`shasum -a 256 readmodel/provenance.json` to obtain the pin. Bundle the artifact
+into the Vercel build inputs and use the root directory and build settings in
+[Console deployment](../console/DEPLOY.md).
+
+| Variable | Consumer setting |
 |---|---|
-| `SPEC_READMODEL_DIR` | the directory of payloads from §3.2. **Unset means this repository's own corpus** — a consumer console that forgets it renders the flagship's requirements, which is why the CI step asserts both directions |
-| `GOOGLE_ALLOWED_DOMAIN` | the consumer's Workspace domain. Fails closed if unset; proved to refuse in `console/test/google.test.ts` |
-| `DATABASE_URL` | the consumer's **own** Neon, as `spec_app` — never the owner |
-| `SESSION_SECRET` | its own, 32+ chars |
-| `SPEC_MACHINE_TOKEN_SECRET` | its own, ≠ `SESSION_SECRET`, if its CI will post populations |
-| `SPEC_KERNEL_SUBS` | its own kernel principals. Empty means nobody, deliberately |
+| `SPEC_CONSOLE_MODE` | `consumer`. The built-in corpus uses `flagship` or an unset mode. |
+| `SPEC_CONSUMER_ID` | The exact lowercase consumer slug used as `project`. |
+| `SPEC_READMODEL_DIR` | Directory containing the reviewed manifest and its eight payloads, relative to the Console build directory or absolute. |
+| `SPEC_PROVENANCE_SHA256` | SHA-256 of the independently reviewed manifest. Update the pin when deploying a reviewed replacement. |
+| `SPEC_CONSUMER_AUTHORING` | Defaults to `read-only`. Set `enabled` only in environments wired to the consumer's proposal storage. |
+| `GOOGLE_ALLOWED_DOMAIN` | The consumer's Workspace domain. Configure its Google OAuth client and Console callback using the deployment guide. |
+| `DATABASE_URL` | For authoring, the consumer's dedicated Neon database as `spec_app`. Give previews separate credentials and storage, or leave them read-only. |
+| `SESSION_SECRET` | A separate secret of at least 32 characters for each Console deployment. |
+| `SPEC_MACHINE_TOKEN_SECRET` | A separate secret if consumer CI will post evaluations. |
+| `SPEC_KERNEL_SUBS` | The consumer's kernel principals. Empty admits no kernel principals. |
 
-Then the migrations, as owner, from CI — `console/db/migrations/` through
-`db/migrate.mjs`, followed by `db/verify.mjs`, which re-proves every refusal
-against the live database in a transaction it rolls back.
+Map each source requirement to one stable, named IRI whose fragment or final
+path component is the immutable Console requirement identifier. Keep that
+component unique across the corpus and reuse it in all facet mappings. Use an
+immutable source key or keep a versioned IRI-to-ID mapping. Assign a source key
+before import when the source provides neither. Keep the mapping independent of
+the requirement text, labels, and file locations. The requirements query must
+yield one row per ID. Use the evaluation log for multiple implementation
+measurements.
+
+Declare a route unavailable when the adapter lacks a source mapping. A mapped
+route reports zero only after its query ran and returned no rows. The Console
+shows unavailable facets separately and refuses term proposals when terms are
+unavailable.
+
+For an authoring deployment, run `console/db/migrate.mjs` as the owner and
+`console/db/verify.mjs` against that database before deploying. Keep its log
+separate from other consumers and from local test logs. After deploying, check
+`/api/health` for the expected consumer ID, manifest digest, read point, and
+write policy. Sign in with an approved Workspace account and check that the
+Console renders the reviewed corpus. In disposable storage, verify that a
+proposal using the current read point appears in the log and the Proposals
+view. A stale read point returns HTTP 409, and a signed-in reviewer on a
+read-only deployment receives HTTP 503.
 
 ### 3.4 Populations, from the consumer's CI
 

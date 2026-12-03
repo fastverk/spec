@@ -34,6 +34,7 @@
  */
 import { NextResponse } from "next/server";
 
+import { CONSUMER_ID, CONSUMER_READ_POINT, facetAvailable } from "./consumer";
 import { canonicalJson } from "./canonical";
 import { checkProposal, type Principal } from "./proposal";
 import { appendProposal } from "./store";
@@ -83,6 +84,29 @@ export async function admit(who: Principal, body: unknown): Promise<NextResponse
       { error: "E_MALFORMED_PROPOSAL", message: "the proposal has no reproducible pre-image" },
       { status: 400 },
     );
+  }
+
+  if (CONSUMER_ID) {
+    if (checked.parent !== CONSUMER_READ_POINT) {
+      return NextResponse.json(
+        { error: "E_STALE_READ_POINT", message: "Reload the current consumer corpus before proposing a change." },
+        { status: 409 },
+      );
+    }
+    for (const op of (body as { ops: Record<string, unknown>[] }).ops) {
+      if (op.project !== undefined && op.project !== CONSUMER_ID) {
+        return NextResponse.json(
+          { error: "E_CONSUMER_MISMATCH", message: "The proposal names a different consumer." },
+          { status: 403 },
+        );
+      }
+      if (["bindTerm", "alignTerm", "retractTerm"].includes(String(op.op)) && !facetAvailable("terms")) {
+        return NextResponse.json(
+          { error: "E_FACET_UNAVAILABLE", message: "The consumer adapter does not support terms." },
+          { status: 422 },
+        );
+      }
+    }
   }
 
   const record = {

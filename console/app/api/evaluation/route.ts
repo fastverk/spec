@@ -23,6 +23,8 @@
  */
 import { NextResponse } from "next/server";
 
+import { CONSUMER_ID } from "../../../lib/consumer";
+
 import { NO_PRINCIPAL, principal } from "../../../lib/auth";
 import { machinePrincipal } from "../../../lib/auth/machine";
 import { canonicalJson } from "../../../lib/canonical";
@@ -80,6 +82,13 @@ export async function POST(req: Request) {
           `this credential was issued for \`${issuedFor}\` and may not report for ` +
           `\`${checked.evaluation.implementation}\`; nothing was appended`,
       },
+      { status: 403 },
+    );
+  }
+
+  if (CONSUMER_ID && checked.evaluation.project !== CONSUMER_ID) {
+    return NextResponse.json(
+      { error: "E_CONSUMER_MISMATCH", message: "The evaluation names a different consumer." },
       { status: 403 },
     );
   }

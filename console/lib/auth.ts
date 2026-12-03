@@ -10,6 +10,8 @@
  * gateway it trusts injects it; **the console is the edge**, so anything
  * client-supplied here is client-controlled.
  */
+import { CONSUMER_ID } from "./consumer";
+
 import type { Principal } from "./proposal";
 
 const isProduction = () =>
@@ -88,7 +90,7 @@ export const authConfigured = () => Boolean(process.env["GOOGLE_CLIENT_ID"]?.tri
  * is a customer's authorization model. Open-by-default there would publish it,
  * and nothing would look wrong.
  */
-export const mustAuthenticate = () => authConfigured() || isProduction();
+export const mustAuthenticate = () => Boolean(CONSUMER_ID) || authConfigured() || isProduction();
 
 /** Why reads are refused when nothing is configured. */
 export const NOT_CONFIGURED =
@@ -103,7 +105,7 @@ export async function principal(): Promise<Principal | null> {
   // ⛔ The dev shim never runs in production, and never when a real provider is
   // configured. A local convenience that survives into a deployment is an
   // authentication bypass with a friendly name.
-  if (isProduction() || authConfigured()) return null;
+  if (mustAuthenticate()) return null;
   return devPrincipal();
 }
 

@@ -42,9 +42,11 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pathlib import Path
 from shape import (  # noqa: E402
     shape_claim,
     shape_conflict,
@@ -175,6 +177,38 @@ def corpus_version(ttl_paths):
     return "corpus:" + digest.hexdigest()[:16]
 
 
+def sha256(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def input_digest(paths):
+    """Frame each file by its digest, in read-model route order."""
+    return sha256(b"".join(hashlib.sha256(Path(path).read_bytes()).digest() for path in paths))
+
+
+def consumer_provenance(args):
+    for name in ("source_revision", "adapter_revision"):
+        if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", getattr(args, name) or ""):
+            sys.exit(f"assemble: consumer {name} must be a full Git commit ID")
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", args.project):
+        sys.exit("assemble: consumer project must be a lowercase slug")
+    facets = sorted(set(args.unavailable_facets))
+    if not set(facets) <= set(ROUTES) - {"requirements"}:
+        sys.exit("assemble: invalid unavailable consumer facet")
+    if len(args.queried_inputs) != 1 or len(args.query) != len(ROUTES):
+        sys.exit("assemble: consumer provenance requires queried inputs and all queries")
+
+    provenance = {
+        "consumerId": args.project,
+        "sourceRevision": args.source_revision,
+        "queriedInputSha256": sha256(Path(args.queried_inputs[0]).read_bytes()),
+        "adapterRevision": args.adapter_revision,
+        "queryRevision": input_digest(args.query),
+        "unavailableFacets": facets,
+    }
+    return provenance
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--project", required=True, help="the value every row carries")
@@ -183,6 +217,11 @@ def main():
     ap.add_argument("--out", required=True, help="directory for the payloads")
     ap.add_argument("--ttl", nargs="*", default=[],
                     help="the corpus sources, hashed into corpus_version")
+    ap.add_argument("--source-revision")
+    ap.add_argument("--adapter-revision")
+    ap.add_argument("--query", nargs="*", default=[])
+    ap.add_argument("--queried-inputs", nargs="*", default=[])
+    ap.add_argument("--unavailable-facets", nargs="*", default=[])
     args = ap.parse_args()
 
     given = {}
@@ -208,24 +247,61 @@ def main():
         sys.exit("assemble: --ttl is required — without the corpus there is no read point, "
                  "and a payload with no corpus_version cannot be a parent for any proposal")
 
-    version = corpus_version(args.ttl)
+    provenance = consumer_provenance(args) if args.source_revision is not None else None
+    payload_sha256 = {}
     os.makedirs(args.out, exist_ok=True)
 
+    route_rows = {}
     for route, (rows_field, shaper) in sorted(ROUTES.items()):
         rows = read_tsv(given[route])
         data = []
         for r in rows:
+            if provenance and route == "requirements" and not re.match(
+                r"^[A-Za-z][A-Za-z0-9+.-]*:", str(r.claim)
+            ):
+                sys.exit("assemble: consumer requirements must have stable IRIs")
             d = shaper(r)
             # The project rides on every ROW rather than in a header: the console
             # reads these as flat tables, and a row that cannot say which product
             # it describes is not much use once more than one corpus is loaded.
             d["project"] = args.project
             data.append(d)
+        if provenance:
+            if route in provenance["unavailableFacets"] and data:
+                sys.exit(f"assemble: unavailable consumer facet {route} emitted rows")
+            if route == "requirements":
+                seen = set()
+                for row in data:
+                    identity = row["requirement_id"]
+                    if not identity or identity in seen:
+                        sys.exit(f"assemble: missing or duplicate requirement ID {identity!r}")
+                    seen.add(identity)
+                if not seen:
+                    sys.exit("assemble: the consumer adapter emitted no requirements")
+            # SPARQL can return tied rows in any order.
+            data.sort(key=lambda row: json.dumps(row, sort_keys=True))
+        route_rows[route] = data
+
+    if provenance:
+        preimage = json.dumps([provenance, route_rows], sort_keys=True, separators=(",", ":"))
+        version = "corpus:" + sha256(preimage.encode())[:16]
+        provenance["readPoint"] = version
+    else:
+        version = corpus_version(args.ttl)
+
+    for route, (rows_field, _) in sorted(ROUTES.items()):
+        data = route_rows[route]
         payload = {rows_field: data, "corpus_version": version, "unreachable_repos": []}
-        with open(os.path.join(args.out, f"{route}.json"), "w") as fh:
-            json.dump(payload, fh, indent=2, sort_keys=False)
-            fh.write("\n")
+        payload_bytes = (json.dumps(payload, indent=2) + "\n").encode()
+        Path(args.out, f"{route}.json").write_bytes(payload_bytes)
+        payload_sha256[route] = sha256(payload_bytes)
         print(f"  {route + '.json':22} {len(data):4d} rows -> {rows_field}", file=sys.stderr)
+
+    if provenance:
+        provenance["payloadSha256"] = payload_sha256
+        Path(args.out, "provenance.json").write_text(
+            json.dumps(provenance, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        )
 
     print(f"  read point {version} over {len(args.ttl)} corpus file(s)", file=sys.stderr)
 

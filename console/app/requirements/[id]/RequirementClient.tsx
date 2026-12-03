@@ -366,11 +366,11 @@ function ReadinessLadder({ decomposed, grounded, measured, enforced, rung }: {
 }
 
 export function RequirementClient({ id, corpusReqs, corpusTerms }: {
-  id: string; corpusReqs: Row[]; corpusTerms: Row[];
+  id: string; corpusReqs: Row[]; corpusTerms: Row[] | null;
 }) {
   const { data, error, refresh } = useOverlay();
   const reqs = data?.requirements ?? corpusReqs;
-  const termRows = data?.terms ?? corpusTerms;
+  const termRows = data?.terms ?? corpusTerms ?? [];
   const parent = data?.corpus_version ?? "";
 
   const req = useMemo(
@@ -428,7 +428,7 @@ export function RequirementClient({ id, corpusReqs, corpusTerms }: {
 
       <Paper variant="outlined" sx={{ p: { xs: 2.5, sm: 3.5 }, mb: 2.5 }}>
         <Predicate text={text} standings={g.terms} />
-        <PredicateLegend />
+        {corpusTerms !== null ? <PredicateLegend /> : null}
       </Paper>
 
       {withdrawalPending ? (
@@ -450,18 +450,18 @@ export function RequirementClient({ id, corpusReqs, corpusTerms }: {
         </Alert>
       )}
 
-      <ReadinessLadder
+      {corpusTerms !== null ? <ReadinessLadder
         decomposed={g.terms.length > 0}
         grounded={g.state === "grounded"}
         measured={populationMeasured}
         enforced={stateOf(req) === "Enforced"}
         rung={String(req["rung"] ?? "")}
-      />
+      /> : null}
 
       {/* ── the simple status ─────────────────────────────────────────────── */}
       <Paper variant="outlined" sx={{ p: 2.5, mb: 2.5 }}>
         <Stack direction="row" spacing={1.5} alignItems="baseline" sx={{ mb: 1 }}>
-          <Typography variant="h2" sx={{ fontSize: 15 }}>{g.label}</Typography>
+          <Typography variant="h2" sx={{ fontSize: 15 }}>{corpusTerms === null ? "Terms unavailable" : g.label}</Typography>
           <Box sx={{ flex: 1 }} />
           {g.live.length > 0 ? (
             <Typography sx={{ fontFamily: MONO, fontSize: 12, color: "text.secondary" }}>
@@ -476,7 +476,7 @@ export function RequirementClient({ id, corpusReqs, corpusTerms }: {
             sx={{ height: 6, borderRadius: 3, mb: 1.5 }}
           />
         ) : null}
-        <Typography variant="body2" sx={{ color: "text.secondary" }}>{g.hint}</Typography>
+        <Typography variant="body2" sx={{ color: "text.secondary" }}>{corpusTerms === null ? "The consumer adapter does not supply terms." : g.hint}</Typography>
 
         {/* ⛔ The measurement is reported SEPARATELY from the grounding, because
             they are different facts and the whole product exists to keep them
@@ -535,7 +535,7 @@ export function RequirementClient({ id, corpusReqs, corpusTerms }: {
         </>
       ) : null}
 
-      {g.state === "not-decomposed" ? (
+      {corpusTerms !== null && g.state === "not-decomposed" ? (
         <Alert severity="warning">
           <b>Nothing has read this for the words that carry weight.</b> Decomposition reads the
           author&rsquo;s own <Box component="code" sx={{ fontFamily: MONO }}>`code spans`</Box> and{" "}

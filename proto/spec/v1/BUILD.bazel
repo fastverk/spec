@@ -104,3 +104,8 @@ py_proto_library(
     name = "definition_proof_py_proto",
     deps = [":definition_proof_proto"],
 )
+
+proto_library(
+    name = "consumer_console_proto",
+    srcs = ["consumer_console.proto"],
+)

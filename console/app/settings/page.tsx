@@ -14,7 +14,8 @@ import { PaneHead } from "../ui";
 type Health = {
   corpus_version: string;
   deployment: { commit: string; stage: string };
-  rows: Record<string, number>;
+  rows: Record<string, number | null>;
+  consumer_provenance: { consumerId: string; manifestSha256: string } | null;
   log_backend: "neon" | "jsonl" | "none";
   write_enabled: boolean;
   write_disabled_because: string;
@@ -135,8 +136,14 @@ export default function Page() {
               value={h.corpus_version}
               hint="A constant of this build. Every proposal names it as its parent — there is no default, because a proposal made against a corpus you were not looking at is a different proposal."
             />
+            {h.consumer_provenance ? (
+              <>
+                <Line label="Consumer" value={h.consumer_provenance.consumerId} />
+                <Line label="Reviewed provenance SHA-256" value={h.consumer_provenance.manifestSha256} />
+              </>
+            ) : null}
             {Object.entries(h.rows).map(([route, n]) => (
-              <Line key={route} label={route} value={`${n} rows`} tone={n === 0 ? "warn" : undefined} />
+              <Line key={route} label={route} value={n === null ? "Unavailable" : `${n} rows`} tone={n === 0 ? "warn" : undefined} />
             ))}
 
             <Typography variant="h2" sx={{ fontSize: 13, mt: 3, mb: 1 }}>The log</Typography>

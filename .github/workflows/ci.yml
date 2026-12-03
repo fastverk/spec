@@ -317,6 +317,12 @@ jobs:
         working-directory: smoke/consumer
         run: bazel $BAZEL_FLAGS test //... --override_module=spec=$GITHUB_WORKSPACE
 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: consumer-console-fixture
+          path: smoke/consumer/bazel-bin/consumer_console/readmodel/*.json
+          if-no-files-found: error
+
 
   # ⛔ The console is where the safety rules run for real, and it is the ONLY half
   # of the conformance suite that executes on an ordinary PR — //services/spec:
@@ -330,6 +336,7 @@ jobs:
   # each passes over the others' failures.
   console:
     name: console typecheck + conformance + build
+    needs: consumer
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -375,38 +382,44 @@ jobs:
         working-directory: console
         run: pnpm exec next build
 
-      # ⛔ THE SEAM #52 EXISTS FOR, exercised — and it must be a REAL build.
-      #
-      # An external consumer's corpus cannot be committed here, so its console is
-      # a deployment pointed at payloads emitted from its own repository. That is
-      # one line of bundler config, and the first version of it did NOTHING: a
-      # `paths` entry in tsconfig.json shadowed the alias, so the build succeeded,
-      # printed no warning, and baked in THIS repository's corpus_version while
-      # pointed at another corpus. A unit test over the config object would not
-      # have caught it; only building and reading what landed does.
-      #
-      # So: build against test/fixtures/readmodel (a real emitter run over
-      # rdf/lint/authoring/fixtures/envelope-clean.ttl — see its README) and
-      # assert BOTH directions. The fixture's version must be in the bundle and
-      # the flagship's must not; asserting only the first would pass on a bundle
-      # that somehow contained both.
-      - name: build against a read model from another corpus
+      - uses: actions/download-artifact@v4
+        with:
+          name: consumer-console-fixture
+          path: console/.consumer-readmodel
+
+      - name: build and serve the reviewed ARQ consumer fixture
         working-directory: console
         env:
-          SPEC_READMODEL_DIR: test/fixtures/readmodel
+          SPEC_CONSOLE_MODE: consumer
+          SPEC_CONSUMER_ID: orchard
+          SPEC_READMODEL_DIR: .consumer-readmodel
         run: |
+          flagship=$(node -p 'require("../services/spec/readmodel/claims.json").corpus_version')
+          export SPEC_PROVENANCE_SHA256=$(sha256sum "$SPEC_READMODEL_DIR/provenance.json" | cut -d " " -f 1)
           rm -rf .next
           pnpm exec next build
-          flagship=$(grep -rho "corpus:[0-9a-f]\{16\}" ../services/spec/readmodel/claims.json)
-          fixture=$(grep -rho "corpus:[0-9a-f]\{16\}" test/fixtures/readmodel/claims.json)
-          echo "flagship=$flagship  fixture=$fixture"
-          grep -rq "$fixture" .next/server \
-            || { echo "::error::the foreign read model did not reach the bundle"; exit 1; }
           if grep -rq "$flagship" .next/server; then
-            echo "::error::the flagship corpus_version is still in a bundle built against another corpus"
+            echo "::error::flagship corpus leaked into the consumer bundle"
             exit 1
           fi
-          echo "the seam holds: the bundle carries $fixture and not $flagship"
+          pnpm exec next start -p 5175 > /tmp/spec-consumer-console.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          curl --fail --silent --show-error --retry 12 --retry-connrefused --retry-delay 1 \
+            http://localhost:5175/api/health > /tmp/spec-consumer-health.json
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import { readFileSync } from "node:fs";
+          const health = JSON.parse(readFileSync("/tmp/spec-consumer-health.json"));
+          const reviewed = JSON.parse(readFileSync(".consumer-readmodel/provenance.json"));
+          assert.equal(health.corpus_version, reviewed.readPoint);
+          assert.equal(health.consumer_provenance.consumerId, "orchard");
+          assert.equal(health.consumer_provenance.manifestSha256, process.env.SPEC_PROVENANCE_SHA256);
+          assert.equal(health.rows.requirements, 1);
+          assert.equal(health.rows.terms, null);
+          assert.equal(health.rows.conflicts, 0);
+          assert.equal(health.write_enabled, false);
+          JS
 
   # ── Push the gate image ────────────────────────────────────────────────────
   #

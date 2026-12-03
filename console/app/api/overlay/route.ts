@@ -12,6 +12,7 @@
 import { NextResponse } from "next/server";
 
 import { NOT_CONFIGURED, NO_PRINCIPAL, authConfigured, mustAuthenticate, principal } from "../../../lib/auth";
+import { consumerProvenance } from "../../../lib/consumer";
 import { CORPUS_VERSION, requirements, terms } from "../../../lib/corpus";
 import { Evaluated } from "../../../lib/evaluated";
 import { Pending } from "../../../lib/overlay";
@@ -48,6 +49,7 @@ export async function GET() {
 
     return NextResponse.json({
       corpus_version: CORPUS_VERSION,
+      unavailable_facets: consumerProvenance()?.unavailableFacets ?? [],
       requirements: reqRows,
       terms: termRows,
       proposals: pending.toRows(terms(), requirements()),

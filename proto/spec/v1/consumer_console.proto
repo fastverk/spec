@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package spec.v1;
+
+// Reviewed build evidence. The Console pins the SHA-256 of the exact ProtoJSON
+// bytes and checks the digests of every payload before bundling the corpus.
+message ConsumerConsoleProvenance {
+  string consumer_id = 1;
+  string source_revision = 2;
+  string queried_input_sha256 = 3;
+  string adapter_revision = 4;
+  string query_revision = 5;
+  string read_point = 6;
+  map<string, string> payload_sha256 = 7;
+  repeated string unavailable_facets = 8;
+}

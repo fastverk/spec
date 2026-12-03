@@ -1,0 +1,5 @@
+@prefix policy: <https://example.test/orchard/policy#> .
+@prefix source: <https://example.test/orchard/requirements/> .
+
+source:ORCH-001 a policy:Rule ;
+    policy:statement "The packing supervisor must record the cold-room temperature." .

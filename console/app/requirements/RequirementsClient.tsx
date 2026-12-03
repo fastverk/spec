@@ -34,11 +34,11 @@ function compareIds(a: string, b: string): number {
  * decision, and put the grounding of one word in a different pane from the
  * sentence that needed it.
  */
-export function RequirementsClient({ corpusReqs, corpusTerms }: { corpusReqs: Row[]; corpusTerms: Row[] }) {
+export function RequirementsClient({ corpusReqs, corpusTerms }: { corpusReqs: Row[]; corpusTerms: Row[] | null }) {
   const { data, error } = useOverlay();
 
   const reqs = data?.requirements ?? corpusReqs;
-  const termRows = data?.terms ?? corpusTerms;
+  const termRows = data?.terms ?? corpusTerms ?? [];
 
   const projectList = useMemo(() => projectsIn(corpusReqs), [corpusReqs]);
   const { project, setProject, query: q, setQuery: setQ } = useProjectView(projectList);
@@ -100,7 +100,7 @@ export function RequirementsClient({ corpusReqs, corpusTerms }: { corpusReqs: Ro
                           color={g.state === "grounded" ? "success" : "warning"}
                           label={`${g.bound}/${g.live.length} pinned`} />
                   ) : (
-                    <Chip size="small" variant="outlined" sx={{ fontSize: 10 }} label="no terms" />
+                    <Chip size="small" variant="outlined" sx={{ fontSize: 10 }} label={corpusTerms === null ? "terms unavailable" : "no terms"} />
                   )}
                   {meas ? (
                     <Chip size="small" label={meas.label} sx={{ fontSize: 10 }}
