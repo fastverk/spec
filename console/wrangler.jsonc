@@ -1,0 +1,23 @@
+{
+  "name": "spec-console-orchard",
+  "main": "vinext/server/fetch-handler",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "SPEC_DEPLOYMENT_STAGE": "staging"
+  },
+  "d1_databases": [{
+    "binding": "SPEC_LOG",
+    "database_name": "spec-console-orchard-staging",
+    "database_id": "ff145148-7528-4d67-89a9-8c837aa15266",
+    "migrations_dir": "db/d1"
+  }],
+  "assets": {
+    "directory": "dist/client",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none",
+    "run_worker_first": ["/*", "!/_next/static/*", "!/*/_next/static/*"]
+  }
+}

@@ -90,6 +90,9 @@ jobs:
         id: promote
         env:
           NEON_EXPORT_URL: ${{ secrets.NEON_EXPORT_URL }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          SPEC_D1_DATABASE_ID: ${{ vars.SPEC_D1_DATABASE_ID }}
+          SPEC_D1_EXPORT_TOKEN: ${{ secrets.SPEC_D1_EXPORT_TOKEN }}
           THROUGH_PROPOSAL: ${{ inputs.through_proposal }}
           THROUGH_EVALUATION: ${{ inputs.through_evaluation }}
         run: tools/proposals/promote.sh

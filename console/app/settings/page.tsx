@@ -16,7 +16,7 @@ type Health = {
   deployment: { commit: string; stage: string };
   rows: Record<string, number | null>;
   consumer_provenance: { consumerId: string; manifestSha256: string } | null;
-  log_backend: "neon" | "jsonl" | "none";
+  log_backend: "d1" | "neon" | "jsonl" | "none";
   write_enabled: boolean;
   write_disabled_because: string;
   log_error: string;

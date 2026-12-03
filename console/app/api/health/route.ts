@@ -45,12 +45,8 @@ export async function GET() {
     // Short sha and stage only. The branch, the message and the author are not
     // facts a PUBLIC endpoint needs to hand out.
     deployment: {
-      commit: (process.env["VERCEL_GIT_COMMIT_SHA"] ?? "").trim().slice(0, 7),
-      // ⚠ "local" is not a Vercel stage — it is the ABSENCE of one, and saying
-      // so is different from claiming production. An empty commit under stage
-      // "production" means the system environment variables are not exposed,
-      // which is a deployment defect and reads as one.
-      stage: (process.env["VERCEL_ENV"] ?? "").trim() || "local",
+      commit: (process.env.SPEC_BUILD_COMMIT || process.env.VERCEL_GIT_COMMIT_SHA || "").trim().slice(0, 7),
+      stage: (process.env.SPEC_DEPLOYMENT_STAGE || process.env.VERCEL_ENV || "").trim() || "local",
     },
     rows,
     log_backend: backend(),
