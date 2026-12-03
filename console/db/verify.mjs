@@ -76,7 +76,7 @@ async function must(expect, label, sql) {
 // ── the record this file proposes, built the way the door builds one ─────────
 //
 // Written out rather than imported: this script runs on a laptop and in
-// migrate.yml with nothing installed but `pg`, and console/lib/address.ts is
+// Postgres verification with nothing installed but `pg`, and console/lib/address.ts is
 // TypeScript. Building the bytes by hand is also the point — it is a THIRD
 // construction of the pre-image, so a change to the rule that nobody mirrored
 // here fails against the real database rather than agreeing with itself.

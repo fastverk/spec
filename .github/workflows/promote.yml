@@ -1,6 +1,6 @@
 name: promote
 
-# The export half of promotion, automated. Neon → logs/*.jsonl → proposals.ttl →
+# The export half of promotion, automated. D1 → logs/*.jsonl → proposals.ttl →
 # the read model → a pull request. It opens a PR; a human merges.
 #
 # ⛔ THE WORKFLOW IS NOT AN AGENT (RFC-004 §3.3). It never decides anything: it
@@ -10,19 +10,17 @@ name: promote
 # proposals.ttl, regenerated payloads, a new corpus_version — IS the reviewable
 # step between "someone clicked a button" and "the specification changed", and
 # this file exists so that step stops depending on a human remembering five
-# psql and python invocations (console/DEPLOY.md §5).
+# database and Python invocations (console/DEPLOY.md §5).
 #
-# ⛔ WHY THIS RUNS IN CI AND NOT ON VERCEL, like migrate.yml: the credential. It
-# is SELECT-only (spec_export — console/db/migrations/0003_grants.sql), so the
-# blast radius is small, but it is still a database credential and it lives in
-# a GitHub Environment, not in a web tier that every preview build can read.
+# The account-scoped D1 Read token lives in the protected GitHub Environment
+# used by this workflow.
 #
 # ⚠ workflow_dispatch and schedule ONLY. Never pull_request: a PR can come from
 # a fork, and a workflow holding a database credential that runs on untrusted PR
 # code hands that credential to anyone who opens one.
 #
 # ⚠ The Environment `corpus-production` carries the credential and a required
-# reviewer, the same posture as migrate.yml's database-production. A scheduled
+# reviewer. A scheduled
 # run therefore WAITS for the reviewer like any other deployment, every day. That
 # is the posture #49 asked for; if a daily approval tap turns out to be noise
 # rather than a control, the reviewer is removed in Settings → Environments, not
@@ -79,17 +77,11 @@ jobs:
       - name: install rdflib
         run: python3 -m pip install --quiet "rdflib>=7,<8"
 
-      # ubuntu-latest ships psql; this is belt and braces, not a dependency we
-      # expect to install.
-      - name: psql
-        run: command -v psql >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client)
-
       # The one script the manual path also runs. Pins default to the current
       # max seq of each log, taken once, before either export.
       - name: export, materialize, re-emit
         id: promote
         env:
-          NEON_EXPORT_URL: ${{ secrets.NEON_EXPORT_URL }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           SPEC_D1_DATABASE_ID: ${{ vars.SPEC_D1_DATABASE_ID }}
           SPEC_D1_EXPORT_TOKEN: ${{ secrets.SPEC_D1_EXPORT_TOKEN }}
@@ -176,8 +168,8 @@ jobs:
           git commit -q -F - <<MSG
           promote: through proposal seq ${P}, evaluation seq ${E}
 
-          ${NP} proposal line(s) and ${NE} evaluation line(s), exported from Neon
-          with the SELECT-only credential through the pinned seqs above;
+          ${NP} proposal line(s) and ${NE} evaluation line(s), exported from D1
+          with the D1 Read credential through the pinned seqs above;
           corpus/*/proposals.ttl and the read model regenerated from them by
           tools/proposals/promote.sh. corpus_version ${before} → ${after}.
 
