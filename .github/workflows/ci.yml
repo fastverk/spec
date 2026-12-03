@@ -436,8 +436,9 @@ jobs:
             echo "::error::reviewed corpus reached the public assets"
             exit 1
           fi
-          pnpm exec wrangler d1 migrations apply SPEC_LOG --local
-          pnpm exec wrangler dev --config dist/server/wrangler.json --ip 127.0.0.1 --port 8788 \
+          state="$PWD/.wrangler/orchard"
+          pnpm exec wrangler d1 migrations apply SPEC_LOG --local --persist-to "$state"
+          pnpm exec wrangler dev --config dist/server/wrangler.json --persist-to "$state" --ip 127.0.0.1 --port 8788 \
             > /tmp/spec-orchard-worker.log 2>&1 &
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true' EXIT
