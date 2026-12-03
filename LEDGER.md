@@ -57,7 +57,7 @@ Present in this repository. Not lockstepped with
 
 Also native (not a separate vehicle; not subtree-imported): `proto/`, `tools/`,
 `docs/`, `examples/`, `graph/`, `deck/`, `paper/`, `impact/`, `deploy/`,
-`mocks/`, `logs/`. Those stay here as product / docs / deploy surface for
+`mocks/`, `logs/`, `openspec/`. Those stay here as product / docs / deploy surface for
 this spine.
 
 `.agents/` (with `AGENTS.md`) is the coding-agent plugin for working on this
