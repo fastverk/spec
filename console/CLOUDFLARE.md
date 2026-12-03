@@ -28,7 +28,7 @@ Check a Workspace reviewer can read the corpus and receives HTTP 503 on a read-o
 
 Use a separate production Worker, Access application, and D1 database for `spec.marsh.build`. Set `SPEC_WRANGLER_CONFIG` to the production configuration path when building. Preserve the existing Neon log history, including sequence numbers, timestamps, and exact stored JSON lines.
 
-1. Stop production writers, including automation, and leave Vercel available for read access. Use a read-only Neon connection to export a consistent snapshot with `node db/export-neon-for-d1.mjs`. Redirect stdout to a private SQL file.
-2. Apply the D1 schema to an empty production database and import the SQL snapshot. Compare ordered sequence numbers, timestamps, and exact line bytes for both tables against the Neon snapshot before enabling writes. Update any promotion or backup jobs that still read Neon.
+1. Stop production writers, including automation. Deploy the Vercel rollback build with `SPEC_CONSOLE_READ_ONLY=1` and confirm its health reports writes disabled. Use a read-only Neon connection to export a consistent snapshot with `node db/export-neon-for-d1.mjs`. Redirect stdout to a private SQL file.
+2. Apply the D1 schema to an empty production database and import the SQL snapshot. Compare ordered sequence numbers, timestamps, and exact line bytes for both tables against the Neon snapshot before enabling writes. Set the promotion environment variables `CLOUDFLARE_ACCOUNT_ID` and `SPEC_D1_DATABASE_ID` and the `SPEC_D1_EXPORT_TOKEN` secret with D1 read access. Update any other backup jobs that still read Neon.
 3. Move traffic to the production Worker and verify the build commit, corpus read point, authenticated overlay, and writer against D1. If a rollback becomes necessary after D1 accepts writes, reconcile the new records before enabling Vercel writes.
 4. Retain Neon read-only until production verification and rollback coverage are complete, then retire it.

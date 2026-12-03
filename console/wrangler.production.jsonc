@@ -1,0 +1,23 @@
+{
+  "name": "spec-console-production",
+  "main": "vinext/server/fetch-handler",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": {
+    "SPEC_DEPLOYMENT_STAGE": "production"
+  },
+  "d1_databases": [{
+    "binding": "SPEC_LOG",
+    "database_name": "spec-console-production",
+    "database_id": "e24bfa7c-eb27-45a5-a831-048969e1ce35",
+    "migrations_dir": "db/d1"
+  }],
+  "assets": {
+    "directory": "dist/client",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none",
+    "run_worker_first": ["/*", "!/_next/static/*", "!/*/_next/static/*"]
+  }
+}

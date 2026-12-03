@@ -42,13 +42,15 @@ export function backend(): Backend {
   return "none";
 }
 
+const deploymentReadOnly = () => process.env.SPEC_CONSOLE_READ_ONLY === "1";
+
 export function writeEnabled(): boolean {
-  return (!CONSUMER_ID || CONSUMER_AUTHORING) && backend() !== "none";
+  return !deploymentReadOnly() && (!CONSUMER_ID || CONSUMER_AUTHORING) && backend() !== "none";
 }
 
 /** Why the write path is off, in the words the console shows the author. */
-export const READ_ONLY_REASON = CONSUMER_ID && !CONSUMER_AUTHORING
-  ? "This consumer deployment is configured as read-only."
+export const READ_ONLY_REASON = deploymentReadOnly() || (CONSUMER_ID && !CONSUMER_AUTHORING)
+  ? "This deployment is configured as read-only."
   : "neither DATABASE_URL nor SPEC_PROPOSAL_LOG is set, so there is nowhere to append. " +
   "This instance is read-only.";
 
