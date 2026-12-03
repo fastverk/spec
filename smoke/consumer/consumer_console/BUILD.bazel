@@ -1,0 +1,96 @@
+load("@rules_python//python:defs.bzl", "py_test")
+load("@rules_rdf//rdf:dataset.bzl", "rdf_dataset")
+load("@rules_rdf//sparql:defs.bzl", "sparql_query")
+load("@spec//rdf/readmodel:readmodel.bzl", "spec_readmodel")
+
+rdf_dataset(
+    name = "source",
+    srcs = ["corpus.ttl"],
+    in_format = "turtle",
+)
+
+sparql_query(
+    name = "adapted",
+    dataset = ":source",
+    out_format = "turtle",
+    query = "adapter.rq",
+)
+
+_CONSUMER = {
+    "source_revision": "1111111111111111111111111111111111111111",
+    "adapter_revision": "2222222222222222222222222222222222222222",
+    "unavailable_facets": [
+        "disciplines",
+        "envelopes",
+        "terms",
+        "witness",
+    ],
+}
+
+spec_readmodel(
+    name = "readmodel",
+    srcs = ["corpus.ttl"],
+    consumer = _CONSUMER,
+    dataset = ":adapted",
+    project = "orchard",
+)
+
+spec_readmodel(
+    name = "rebuilt",
+    srcs = ["corpus.ttl"],
+    consumer = _CONSUMER,
+    dataset = ":adapted",
+    project = "orchard",
+)
+
+genrule(
+    name = "reword_source",
+    srcs = ["corpus.ttl"],
+    outs = ["reworded.ttl"],
+    cmd = "sed 's/must record/must log/' $< > $@",
+)
+
+rdf_dataset(
+    name = "reworded_source",
+    srcs = [":reworded.ttl"],
+    in_format = "turtle",
+)
+
+sparql_query(
+    name = "reworded_adapter",
+    dataset = ":reworded_source",
+    out_format = "turtle",
+    query = "adapter.rq",
+)
+
+spec_readmodel(
+    name = "reworded",
+    srcs = [":reworded.ttl"],
+    consumer = dict(
+        _CONSUMER,
+        source_revision = "3333333333333333333333333333333333333333",
+    ),
+    dataset = ":reworded_adapter",
+    project = "orchard",
+)
+
+py_test(
+    name = "readmodel_test",
+    size = "small",
+    srcs = ["readmodel_test.py"],
+    args = [
+        "$(rootpath readmodel/provenance.json)",
+        "$(rootpath rebuilt/provenance.json)",
+        "$(rootpath reworded/provenance.json)",
+        "$(rootpath :adapted)",
+    ],
+    data = [
+        "readmodel/provenance.json",
+        "rebuilt/provenance.json",
+        "reworded/provenance.json",
+        ":adapted",
+        ":readmodel",
+        ":rebuilt",
+        ":reworded",
+    ],
+)

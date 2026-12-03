@@ -19,6 +19,8 @@
 import { appendFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 import { dirname } from "node:path";
 
+import { CONSUMER_AUTHORING, CONSUMER_ID } from "./consumer";
+
 import type { ProposalRecord } from "./overlay";
 
 export type Backend = "neon" | "jsonl" | "none";
@@ -38,12 +40,13 @@ export function backend(): Backend {
 }
 
 export function writeEnabled(): boolean {
-  return backend() !== "none";
+  return (!CONSUMER_ID || CONSUMER_AUTHORING) && backend() !== "none";
 }
 
 /** Why the write path is off, in the words the console shows the author. */
-export const READ_ONLY_REASON =
-  "neither DATABASE_URL nor SPEC_PROPOSAL_LOG is set, so there is nowhere to append. " +
+export const READ_ONLY_REASON = CONSUMER_ID && !CONSUMER_AUTHORING
+  ? "This consumer deployment is configured as read-only."
+  : "neither DATABASE_URL nor SPEC_PROPOSAL_LOG is set, so there is nowhere to append. " +
   "This instance is read-only.";
 
 // ── the local JSONL backend ──────────────────────────────────────────────────
@@ -129,6 +132,7 @@ export async function appendProposal(record: {
   surface: string;
   verdict: string;
 }, line: string): Promise<Appended> {
+  if (!writeEnabled()) throw new Error(READ_ONLY_REASON);
   if (backend() === "neon") {
     const q = await sql();
     const rows = (await q`
@@ -147,6 +151,7 @@ export async function appendEvaluation(
   record: Record<string, unknown>,
   line: string,
 ): Promise<Appended> {
+  if (!writeEnabled()) throw new Error(READ_ONLY_REASON);
   if (backend() === "neon") {
     const q = await sql();
     const rows = (await q`

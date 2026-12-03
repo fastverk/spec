@@ -1,3 +1,4 @@
+import { facetAvailable } from "../../../lib/consumer";
 import { requirements, terms } from "../../../lib/corpus";
 import { RequirementClient } from "./RequirementClient";
 
@@ -12,5 +13,5 @@ export function generateStaticParams() {
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  return <RequirementClient id={id} corpusReqs={requirements()} corpusTerms={terms()} />;
+  return <RequirementClient id={id} corpusReqs={requirements()} corpusTerms={facetAvailable("terms") ? terms() : null} />;
 }

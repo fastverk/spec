@@ -1,0 +1,22 @@
+PREFIX policy: <https://example.test/orchard/policy#>
+PREFIX source: <https://example.test/orchard/requirements/>
+PREFIX requirement: <https://example.test/orchard/console/>
+PREFIX rfc: <https://aion.savvi.io/ontology/rfc#>
+PREFIX au: <https://aion.savvi.io/ontology/authoring#>
+
+CONSTRUCT {
+  ?conflict a au:Conflict .
+  ?claim a rfc:NormativeStatement ;
+    rfc:predicate ?text ;
+    au:rung au:R0 ;
+    au:stalledOn "Source requirement has no grounding" ;
+    rfc:modality rfc:Must .
+}
+WHERE {
+  ?rule a policy:Rule ; policy:statement ?text .
+  FILTER(STRSTARTS(STR(?rule), STR(source:)))
+  BIND(STRAFTER(STR(?rule), STR(source:)) AS ?key)
+  FILTER(REGEX(?key, "^ORCH-[0-9]+$"))
+  BIND(IRI(CONCAT(STR(requirement:), ?key)) AS ?claim)
+  OPTIONAL { ?rule policy:hasDispute ?conflict . FILTER(isIRI(?conflict)) }
+}

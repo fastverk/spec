@@ -32,6 +32,8 @@ the gate suites: without the `au:` terms every pattern silently matches nothing
 and every payload emits empty — the vacuous pass this plane exists to refuse.
 """
 
+load("@rules_rdf//rdf:merge.bzl", "SERIALIZER_TOOLCHAIN", "merged_dataset_input")
+load("@rules_rdf//rdf:providers.bzl", "RdfDatasetInfo")
 load("@rules_rdf//sparql:defs.bzl", "sparql_query")
 
 # ⛔ Label(), not the bare string. A plain "//rdf/readmodel:conflicts.rq" inside a
@@ -53,8 +55,55 @@ _ROUTES = {
 
 _ASSEMBLE = Label("//tools/readmodel:assemble")
 
-def spec_readmodel(name, dataset, project, srcs, **kwargs):
-    """Emit the eight read-model payloads for `project` from `dataset`."""
+def _consumer_input_impl(ctx):
+    dataset = ctx.attr.dataset[RdfDatasetInfo]
+    merged, _ = merged_dataset_input(ctx, dataset, ctx.label.name + ".merged.rdf")
+    files = depset([merged])
+    return [
+        DefaultInfo(files = files),
+        RdfDatasetInfo(files = files, transitive_files = files, in_format = dataset.in_format),
+    ]
+
+_consumer_input = rule(
+    implementation = _consumer_input_impl,
+    attrs = {"dataset": attr.label(mandatory = True, providers = [RdfDatasetInfo])},
+    toolchains = [SERIALIZER_TOOLCHAIN],
+)
+
+def _check_token(value):
+    if not value or any([c not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-" for c in value.elems()]):
+        fail("invalid read-model argument: %r" % value)
+
+def spec_readmodel(name, dataset, project, srcs, consumer = None, **kwargs):
+    """Emit read-model payloads and optional consumer provenance.
+
+    consumer is a dict with source_revision and adapter_revision (Git commit
+    IDs) and unavailable_facets (route names with no adapter mapping).
+    """
+    provenance_args = ""
+    provenance_inputs = []
+    provenance_outputs = []
+    if consumer != None:
+        _check_token(project)
+        _consumer_input(name = name + "_consumer_input", dataset = dataset)
+        dataset = ":" + name + "_consumer_input"
+        for token in [consumer["source_revision"], consumer["adapter_revision"]] + consumer["unavailable_facets"]:
+            _check_token(token)
+        provenance_inputs = [dataset] + _ROUTES.values()
+        provenance_outputs = ["%s/provenance.json" % name]
+        provenance_args = (
+            " --source-revision '%s' --adapter-revision '%s'" % (
+                consumer["source_revision"],
+                consumer["adapter_revision"],
+            ) +
+            " --query " + " ".join([
+                "$(execpath %s)" % q
+                for q in _ROUTES.values()
+            ]) +
+            " --unavailable-facets " + " ".join(consumer["unavailable_facets"]) +
+            " --queried-inputs $(execpaths %s)" % dataset
+        )
+
     for route, query in _ROUTES.items():
         sparql_query(
             name = "%s_%s" % (name, route),
@@ -66,8 +115,8 @@ def spec_readmodel(name, dataset, project, srcs, **kwargs):
 
     native.genrule(
         name = name,
-        srcs = [":%s_%s" % (name, route) for route in _ROUTES] + srcs,
-        outs = ["%s/%s.json" % (name, route) for route in _ROUTES],
+        srcs = [":%s_%s" % (name, route) for route in _ROUTES] + srcs + provenance_inputs,
+        outs = ["%s/%s.json" % (name, route) for route in _ROUTES] + provenance_outputs,
         cmd = ("$(execpath %s) " % _ASSEMBLE +
                "--project " + project + " " +
                " ".join([
@@ -75,6 +124,6 @@ def spec_readmodel(name, dataset, project, srcs, **kwargs):
                    for route in _ROUTES
                ]) + " " +
                "--out $(RULEDIR)/" + name + " " +
-               "--ttl " + " ".join(["$(execpaths %s)" % s for s in srcs])),
+               "--ttl " + " ".join(["$(execpaths %s)" % s for s in srcs]) + provenance_args),
         tools = [_ASSEMBLE],
     )

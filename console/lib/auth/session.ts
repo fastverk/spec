@@ -9,6 +9,8 @@
  */
 import { SignJWT, jwtVerify } from "jose";
 
+import { CONSUMER_ID } from "../consumer";
+
 export type Session = { sub: string; email: string; name: string };
 
 const ISSUER = "spec-console";
@@ -35,14 +37,24 @@ function secret(): Uint8Array {
 export const SESSION_COOKIE = COOKIE;
 export const SESSION_MAX_AGE = TTL_SECONDS;
 
+function consumerAudience(email: string): string {
+  const domain = process.env.GOOGLE_ALLOWED_DOMAIN?.trim().toLowerCase();
+  const client = process.env.GOOGLE_CLIENT_ID?.trim();
+  if (!domain || !client || !email.toLowerCase().endsWith(`@${domain}`)) {
+    throw new Error("The session is outside the configured consumer Workspace.");
+  }
+  return JSON.stringify([CONSUMER_ID, domain, client]);
+}
+
 export async function sealSession(s: Session): Promise<string> {
-  return new SignJWT({ email: s.email, name: s.name })
+  const jwt = new SignJWT({ email: s.email, name: s.name })
     .setProtectedHeader({ alg: "HS256" })
     .setSubject(s.sub)
     .setIssuer(ISSUER)
     .setIssuedAt()
-    .setExpirationTime(`${TTL_SECONDS}s`)
-    .sign(secret());
+    .setExpirationTime(`${TTL_SECONDS}s`);
+  if (CONSUMER_ID) jwt.setAudience(consumerAudience(s.email));
+  return jwt.sign(secret());
 }
 
 /** `null` for anything that does not verify. Never throws for a bad cookie. */
@@ -53,6 +65,9 @@ export async function openSession(token: string | undefined): Promise<Session | 
     const sub = typeof payload.sub === "string" ? payload.sub : "";
     const email = typeof payload["email"] === "string" ? payload["email"] : "";
     if (!sub || !email) return null;
+    if (CONSUMER_ID ? payload.aud !== consumerAudience(email) : payload.aud !== undefined) {
+      return null;
+    }
     return { sub, email, name: typeof payload["name"] === "string" ? payload["name"] : email };
   } catch {
     return null;

@@ -6,6 +6,7 @@
  */
 import { NextResponse } from "next/server";
 
+import { consumerProvenance, facetAvailable } from "../../../lib/consumer";
 import { principal } from "../../../lib/auth";
 import { machineCredentialHealth } from "../../../lib/auth/machine";
 import { CORPUS_VERSION, ROUTES, rowsOf } from "../../../lib/corpus";
@@ -15,8 +16,8 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const rows: Record<string, number> = {};
-  for (const r of ROUTES) rows[r] = rowsOf(r).length;
+  const rows: Record<string, number | null> = {};
+  for (const r of ROUTES) rows[r] = facetAvailable(r) ? rowsOf(r).length : null;
 
   let proposals = 0;
   let evaluations = 0;
@@ -31,6 +32,7 @@ export async function GET() {
   const who = await principal();
   return NextResponse.json({
     corpus_version: CORPUS_VERSION,
+    consumer_provenance: consumerProvenance(),
     // ⛔ WHICH CODE IS ANSWERING. `corpus_version` names the DATA this build
     // shipped with, not the BUILD, and the two come apart exactly when it
     // matters: a fix can be merged, green, and not deployed, and every other

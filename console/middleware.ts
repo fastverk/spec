@@ -9,6 +9,7 @@
  */
 import { NextResponse, type NextRequest } from "next/server";
 
+import { CONSUMER_ID } from "./lib/consumer";
 import { SESSION_COOKIE, openSession } from "./lib/auth/session";
 
 const isProduction = () =>
@@ -30,7 +31,7 @@ export async function middleware(req: NextRequest) {
   // it, and nothing would look wrong. So an unconfigured PRODUCTION deployment
   // is closed, and the sign-in page says which variables are missing.
   if (!configured) {
-    if (!isProduction()) return NextResponse.next();
+    if (!CONSUMER_ID && !isProduction()) return NextResponse.next();
     const url = req.nextUrl.clone();
     url.pathname = "/signin";
     url.search = "";

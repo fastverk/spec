@@ -13,6 +13,8 @@ The Console imports eight generated payloads through `SPEC_READMODEL_DIR`. The c
 
 Run the existing Console tests and a reference consumer build. Plant wrong-tenant input, mixed read points, duplicate identities, and missing input. Verify wrong-Workspace and stale proposal rejection before storage. Verify successful append and readback against disposable consumer storage.
 
-## Open Questions
+## Contract details
 
-Which existing protobuf best carries consumer provenance, and which native identifier should adapters use for source claims without a declared ID? Resolve these before implementing the contract.
+`ConsumerConsoleProvenance` carries the build evidence in ProtoJSON. Pin the reviewed manifest digest independently in deployment configuration. The eight ARQ queries share a merged input artifact and the Console verifies the manifest and payload bytes before bundling.
+
+Adapters map an immutable source key to a stable named IRI with a corpus-wide unique final component. Assign a permanent source key when the source has no suitable identifier. The Orchard fixture maps its source IRI suffix directly to the Console ID.

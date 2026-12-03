@@ -15,14 +15,14 @@ import { OverlayError, PaneHead, ProjectPicker, Tile } from "../ui";
 import { useOverlay } from "../useOverlay";
 import { useProjectView } from "../useProjectView";
 
-export function OverviewClient({ corpusReqs, corpusTerms }: { corpusReqs: Row[]; corpusTerms: Row[] }) {
+export function OverviewClient({ corpusReqs, corpusTerms }: { corpusReqs: Row[]; corpusTerms: Row[] | null }) {
   const { data, error } = useOverlay();
   const projectList = useMemo(() => projectsIn(corpusReqs), [corpusReqs]);
   const { project, setProject } = useProjectView(projectList);
 
   // Overlaid rows when the overlay answered; the corpus alone when it did not.
   const reqs = (data?.requirements ?? corpusReqs).filter((r) => inProject(r, project));
-  const termRows = (data?.terms ?? corpusTerms).filter((t) => inProject(t, project));
+  const termRows = (data?.terms ?? corpusTerms ?? []).filter((t) => inProject(t, project));
 
   const written = reqs.length;
   const decomposed = new Set(termRows.map((t) => String(t["requirement_id"]))).size;
@@ -59,8 +59,8 @@ export function OverviewClient({ corpusReqs, corpusTerms }: { corpusReqs: Row[];
       <Typography variant="h2" sx={{ mb: 1 }}>The funnel</Typography>
       <Box sx={{ display: "flex", gap: 1.5, flexWrap: "wrap", mb: 3 }}>
         <Tile n={written} label="Written down" hint="requirements in the corpus" />
-        <Tile n={decomposed} label="Broken into terms" hint="requirements with at least one term" />
-        <Tile n={`${bound.size} / ${surfaces.size}`} label="Terms pinned down" hint="bound to a real population" />
+        <Tile n={corpusTerms === null ? "Unavailable" : decomposed} label="Broken into terms" hint="requirements with at least one term" />
+        <Tile n={corpusTerms === null ? "Unavailable" : `${bound.size} / ${surfaces.size}`} label="Terms pinned down" hint="bound to a real population" />
         <Tile n={measured} label="Population measured" hint="a check has actually run" />
       </Box>
 
@@ -73,9 +73,9 @@ export function OverviewClient({ corpusReqs, corpusTerms }: { corpusReqs: Row[];
           <Button component={Link} href="/requirements/new" variant="outlined" sx={{ flex: 1, justifyContent: "flex-start", py: 1.25 }}>
             Write another requirement
           </Button>
-          <Button component={Link} href="/terms" variant="outlined" color={unpinned ? "warning" : "inherit"} sx={{ flex: 1, justifyContent: "flex-start", py: 1.25 }}>
+          {corpusTerms !== null ? <Button component={Link} href="/terms" variant="outlined" color={unpinned ? "warning" : "inherit"} sx={{ flex: 1, justifyContent: "flex-start", py: 1.25 }}>
             Define {unpinned} open {unpinned === 1 ? "concept" : "concepts"}
-          </Button>
+          </Button> : null}
           <Button component={Link} href="/proposals" variant="outlined" sx={{ flex: 1, justifyContent: "flex-start", py: 1.25 }}>
             Review pending proposals
           </Button>
