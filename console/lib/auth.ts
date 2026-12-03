@@ -10,12 +10,13 @@
  * gateway it trusts injects it; **the console is the edge**, so anything
  * client-supplied here is client-controlled.
  */
+import { accessConfigured, accessIdentity, usesAccess } from "./auth/access";
 import { CONSUMER_ID } from "./consumer";
 
 import type { Principal } from "./proposal";
 
 const isProduction = () =>
-  process.env["NODE_ENV"] === "production" || process.env["VERCEL_ENV"] === "production";
+  process.env["NODE_ENV"] === "production" || process.env["VERCEL_ENV"] === "production" || usesAccess();
 
 const csv = (name: string): string[] =>
   (process.env[name] ?? "")
@@ -78,7 +79,7 @@ async function sessionPrincipal(): Promise<Principal | null> {
 }
 
 /** Whether a real identity provider is wired up at all. */
-export const authConfigured = () => Boolean(process.env["GOOGLE_CLIENT_ID"]?.trim());
+export const authConfigured = () => usesAccess() ? accessConfigured() : Boolean(process.env["GOOGLE_CLIENT_ID"]?.trim());
 
 /**
  * Whether a caller must be authenticated, for reads as well as writes.
@@ -93,13 +94,19 @@ export const authConfigured = () => Boolean(process.env["GOOGLE_CLIENT_ID"]?.tri
 export const mustAuthenticate = () => Boolean(CONSUMER_ID) || authConfigured() || isProduction();
 
 /** Why reads are refused when nothing is configured. */
-export const NOT_CONFIGURED =
-  "no identity provider is configured on this deployment, so it cannot tell who " +
+export const NOT_CONFIGURED = usesAccess()
+  ? "Cloudflare Access requires a team, application audience, and Workspace email domain."
+  : "no identity provider is configured on this deployment, so it cannot tell who " +
   "you are and will not serve a customer's authorization model to an unknown " +
   "caller. Set GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REDIRECT_URI and " +
   "GOOGLE_ALLOWED_DOMAIN.";
 
 export async function principal(): Promise<Principal | null> {
+  if (usesAccess()) {
+    const { headers } = await import("next/headers");
+    const identity = await accessIdentity((await headers()).get("cf-access-jwt-assertion"));
+    return identity ? { ...identity, ...capabilities(identity.sub) } : null;
+  }
   const session = await sessionPrincipal();
   if (session) return session;
   // ⛔ The dev shim never runs in production, and never when a real provider is

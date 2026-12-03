@@ -10,7 +10,9 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "mint-machine-token": "node tools/mint-machine-token.mjs"
+    "mint-machine-token": "node tools/mint-machine-token.mjs",
+    "build:workers": "vite build --config vite.workers.config.mts",
+    "dev:workers": "vite dev --config vite.workers.config.mts"
   },
   "dependencies": {
     "@emotion/react": "^11.11.0",
@@ -20,16 +22,23 @@
     "@neondatabase/serverless": "^1.0.2",
     "jose": "^6.2.8",
     "next": "^15.5.0",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "1.70.2",
     "@types/node": "^22.10.0",
     "@types/pg": "^8.21.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "@vitejs/plugin-rsc": "0.5.41",
     "pg": "^8.23.0",
+    "react-server-dom-webpack": "19.3.1",
     "typescript": "^5.9.0",
-    "vitest": "^3.2.0"
+    "vinext": "1.4.7",
+    "vite": "8.4.1",
+    "vitest": "^3.2.0",
+    "wrangler": "4.168.0"
   }
 }

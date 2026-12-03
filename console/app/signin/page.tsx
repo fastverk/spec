@@ -4,6 +4,8 @@ import Button from "@mui/material/Button";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
 
+import { usesAccess } from "../../lib/auth/access";
+
 export const dynamic = "force-dynamic";
 
 export default async function SignIn({
@@ -29,7 +31,9 @@ export default async function SignIn({
           </Alert>
         ) : null}
 
-        {configured ? (
+        {usesAccess() ? (
+          <Alert severity="info">This deployment requires an authorized Cloudflare Access session.</Alert>
+        ) : configured ? (
           <>
             <Typography variant="body2" sx={{ mb: 2.5 }}>
               Every decision here is recorded permanently under the name of whoever

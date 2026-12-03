@@ -21,19 +21,22 @@ import { dirname } from "node:path";
 
 import { CONSUMER_AUTHORING, CONSUMER_ID } from "./consumer";
 
+import { d1 } from "./d1-binding";
+
 import type { ProposalRecord } from "./overlay";
 
-export type Backend = "neon" | "jsonl" | "none";
+export type Backend = "d1" | "neon" | "jsonl" | "none";
 
 export type EvaluationRow = Record<string, unknown>;
 
 export type Appended = { seq: number };
 
 const url = () => process.env["DATABASE_URL"]?.trim() || "";
-const proposalPath = () => process.env["SPEC_PROPOSAL_LOG"]?.trim() || "";
-const evaluationPath = () => process.env["SPEC_EVALUATION_LOG"]?.trim() || "";
+const proposalPath = () => process.env.SPEC_DEPLOYMENT_STAGE ? "" : process.env.SPEC_PROPOSAL_LOG?.trim() || "";
+const evaluationPath = () => process.env.SPEC_DEPLOYMENT_STAGE ? "" : process.env.SPEC_EVALUATION_LOG?.trim() || "";
 
 export function backend(): Backend {
+  if (process.env.SPEC_DEPLOYMENT_STAGE) return d1() ? "d1" : "none";
   if (url()) return "neon";
   if (proposalPath()) return "jsonl";
   return "none";
@@ -88,6 +91,11 @@ export async function proposalRecords(): Promise<ProposalRecord[]> {
       }
     });
 
+  const db = d1();
+  if (db) {
+    const { results } = await db.prepare("SELECT line FROM proposal_log ORDER BY seq").all<{ line: string }>();
+    return parse(results.map((row) => row.line));
+  }
   if (backend() === "neon") {
     const q = await sql();
     const rows = (await q`SELECT line FROM spec.proposal_log ORDER BY seq`) as { line: string }[];
@@ -107,6 +115,11 @@ export async function evaluationRecords(): Promise<EvaluationRow[]> {
       }
     });
 
+  const db = d1();
+  if (db) {
+    const { results } = await db.prepare("SELECT line FROM evaluation_log ORDER BY seq").all<{ line: string }>();
+    return parse(results.map((row) => row.line));
+  }
   if (backend() === "neon") {
     const q = await sql();
     const rows = (await q`SELECT line FROM spec.evaluation_log ORDER BY seq`) as { line: string }[];
@@ -133,6 +146,13 @@ export async function appendProposal(record: {
   verdict: string;
 }, line: string): Promise<Appended> {
   if (!writeEnabled()) throw new Error(READ_ONLY_REASON);
+  const db = d1();
+  if (db) {
+    const row = await db.prepare("INSERT INTO proposal_log (line) VALUES (?) RETURNING seq")
+      .bind(line).first<Appended>();
+    if (!row) throw new Error("D1 did not return the proposal sequence");
+    return row;
+  }
   if (backend() === "neon") {
     const q = await sql();
     const rows = (await q`
@@ -152,6 +172,13 @@ export async function appendEvaluation(
   line: string,
 ): Promise<Appended> {
   if (!writeEnabled()) throw new Error(READ_ONLY_REASON);
+  const db = d1();
+  if (db) {
+    const row = await db.prepare("INSERT INTO evaluation_log (line) VALUES (?) RETURNING seq")
+      .bind(line).first<Appended>();
+    if (!row) throw new Error("D1 did not return the evaluation sequence");
+    return row;
+  }
   if (backend() === "neon") {
     const q = await sql();
     const rows = (await q`

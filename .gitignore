@@ -17,3 +17,10 @@ bazel-consumer
 # Python bytecode from running the host-python tools directly.
 __pycache__/
 *.pyc
+
+# Cloudflare Console build and local bindings
+/.wrangler/
+/console/.wrangler/
+/console/dist/
+/console/.vinext/
+/console/.dev.vars*

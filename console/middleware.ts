@@ -9,6 +9,7 @@
  */
 import { NextResponse, type NextRequest } from "next/server";
 
+import { accessConfigured, accessIdentity, usesAccess } from "./lib/auth/access";
 import { CONSUMER_ID } from "./lib/consumer";
 import { SESSION_COOKIE, openSession } from "./lib/auth/session";
 
@@ -16,7 +17,11 @@ const isProduction = () =>
   process.env["NODE_ENV"] === "production" || process.env["VERCEL_ENV"] === "production";
 
 export async function middleware(req: NextRequest) {
-  const configured = Boolean(process.env["GOOGLE_CLIENT_ID"]);
+  if (usesAccess() && accessConfigured()) {
+    const identity = await accessIdentity(req.headers.get("cf-access-jwt-assertion"));
+    return identity ? NextResponse.next() : new NextResponse("Cloudflare Access sign-in required.", { status: 401 });
+  }
+  const configured = !usesAccess() && Boolean(process.env["GOOGLE_CLIENT_ID"]);
 
   // ⛔ FAILS CLOSED IN PRODUCTION.
   //
@@ -31,7 +36,7 @@ export async function middleware(req: NextRequest) {
   // it, and nothing would look wrong. So an unconfigured PRODUCTION deployment
   // is closed, and the sign-in page says which variables are missing.
   if (!configured) {
-    if (!CONSUMER_ID && !isProduction()) return NextResponse.next();
+    if (!usesAccess() && !CONSUMER_ID && !isProduction()) return NextResponse.next();
     const url = req.nextUrl.clone();
     url.pathname = "/signin";
     url.search = "";

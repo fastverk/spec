@@ -421,6 +421,30 @@ jobs:
           assert.equal(health.write_enabled, false);
           JS
 
+      - name: build and exercise the Orchard Workers port
+        working-directory: console
+        env:
+          SPEC_CONSOLE_MODE: consumer
+          SPEC_CONSUMER_ID: orchard
+          SPEC_READMODEL_DIR: .consumer-readmodel
+        run: |
+          python3 db/d1/verify.py
+          export SPEC_PROVENANCE_SHA256=$(sha256sum "$SPEC_READMODEL_DIR/provenance.json" | cut -d " " -f 1)
+          export SPEC_BUILD_COMMIT=$(git rev-parse HEAD)
+          pnpm build:workers
+          if grep -rq 'packing supervisor must record' dist/client; then
+            echo "::error::reviewed corpus reached the public assets"
+            exit 1
+          fi
+          pnpm exec wrangler d1 migrations apply SPEC_LOG --local
+          pnpm exec wrangler dev --config dist/server/wrangler.json --ip 127.0.0.1 --port 8788 \
+            > /tmp/spec-orchard-worker.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          curl --fail --silent --show-error --retry 12 --retry-connrefused --retry-delay 1 \
+            http://127.0.0.1:8788/api/health >/dev/null
+          node tools/verify-workers.mjs http://127.0.0.1:8788 "$SPEC_READMODEL_DIR"
+
   # ── Push the gate image ────────────────────────────────────────────────────
   #
   # ⛔ NEVER ON pull_request. The `if` below gates on push-to-main and manual
