@@ -98,7 +98,7 @@ jobs:
           java-version: '21'
 
       # //services/spec consumes the shared plugin crates as cargo git-deps on
-      # fastverk/fastverk-plugin-crates, which is PRIVATE. crate_universe resolves
+      # fastverk/fastverk, which is PRIVATE. crate_universe resolves
       # them during module-extension evaluation — before any target is analysed —
       # so without credentials the whole build dies at
       #
@@ -112,7 +112,7 @@ jobs:
       # 13 repos depend on those crates, so this block is worth copying verbatim.
       # Mints a short-lived installation token scoped to one repository, so
       # //services/spec can resolve its cargo git-deps on the PRIVATE
-      # fastverk/fastverk-plugin-crates. `secrets.GITHUB_TOKEN` is scoped to this
+      # fastverk/fastverk. `secrets.GITHUB_TOKEN` is scoped to this
       # repository and cannot read another private repo in the org.
       #
       # 13 repos depend on those crates and every one of them has this same hole,
@@ -139,7 +139,7 @@ jobs:
           app-id: ${{ secrets.FASTVERK_APP_ID }}
           private-key: ${{ secrets.FASTVERK_APP_PRIVATE_KEY }}
           owner: fastverk
-          repositories: fastverk-plugin-crates
+          repositories: fastverk
 
       # The deps are https:// URLs, so rewriting the prefix is enough — no ssh
       # keys, no per-dep URL edits. cargo must be told to shell out to git for
