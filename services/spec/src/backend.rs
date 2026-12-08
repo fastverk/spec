@@ -42,6 +42,7 @@ pub struct SpecBackend {
     source_root: PathBuf,
     /// Optional allow-list of repo dir names (`$SPEC_REPOS`, CSV). Empty = all.
     restrict: BTreeSet<String>,
+    source_subpaths: BTreeMap<String, PathBuf>,
     ttl: Duration,
     cache: Mutex<Option<Cached>>,
 }
@@ -50,6 +51,7 @@ impl SpecBackend {
     /// Build from env:
     ///   SPEC_SOURCE_ROOT     the git-synced tree of repos (default ".").
     ///   SPEC_REPOS           CSV allow-list of repo dir names (default: all).
+    ///   SPEC_SOURCE_SUBPATHS JSON object mapping repo names to indexed subdirectories.
     ///   SPEC_INDEX_TTL_SECS  index cache TTL (default 30).
     pub fn from_env() -> Self {
         let source_root =
@@ -63,6 +65,20 @@ impl SpecBackend {
                     .collect()
             })
             .unwrap_or_default();
+        let mut source_subpaths: BTreeMap<String, PathBuf> = std::env::var("SPEC_SOURCE_SUBPATHS")
+            .ok()
+            .and_then(|value| match serde_json::from_str(&value) {
+                Ok(paths) => Some(paths),
+                Err(error) => {
+                    tracing::warn!(%error, "cannot parse source subpaths");
+                    None
+                }
+            })
+            .unwrap_or_default();
+        source_subpaths.retain(|_, path| {
+            path.components()
+                .all(|part| matches!(part, std::path::Component::Normal(_)))
+        });
         let ttl = std::env::var("SPEC_INDEX_TTL_SECS")
             .ok()
             .and_then(|s| s.parse().ok())
@@ -70,6 +86,7 @@ impl SpecBackend {
         Self {
             source_root,
             restrict,
+            source_subpaths,
             ttl: Duration::from_secs(ttl),
             cache: Mutex::new(None),
         }
@@ -77,6 +94,14 @@ impl SpecBackend {
 
     pub fn source_root(&self) -> &Path {
         &self.source_root
+    }
+
+    fn repo_root(&self, repo: &str) -> PathBuf {
+        let root = self.source_root.join(repo);
+        match self.source_subpaths.get(repo) {
+            Some(path) => root.join(path),
+            None => root,
+        }
     }
 
     /// The memoized estate index (rebuilt when older than the TTL).
@@ -107,8 +132,8 @@ impl SpecBackend {
                 return idx;
             }
         };
-        for (repo, dir) in repos {
-            match scan_repo(&repo, &dir) {
+        for (repo, _) in repos {
+            match scan_repo(&repo, &self.repo_root(&repo)) {
                 Ok(mut scan) => {
                     idx.specs.append(&mut scan.specs);
                     idx.modules.append(&mut scan.modules);
@@ -187,7 +212,7 @@ impl SpecBackend {
     pub fn get_spec(&self, repo: &str, path: &str) -> Option<(Spec, String, Vec<u32>)> {
         let idx = self.index();
         let spec = idx.specs.iter().find(|s| s.repo == repo && s.path == path)?.clone();
-        let abs = self.source_root.join(repo).join(path);
+        let abs = self.repo_root(repo).join(path);
         let body = std::fs::read_to_string(&abs).unwrap_or_default();
         let (_, lines) = count_sorries(&body);
         Some((spec, truncate(body), lines))
@@ -200,8 +225,9 @@ impl SpecBackend {
         let c = idx.contracts.iter().find(|c| c.repo == repo && c.id == id)?.clone();
         // Theorem source: the module's .lean file (module "A.B" -> lean/A/B.lean).
         let rel = format!("lean/{}.lean", c.module.replace('.', "/"));
-        let src = std::fs::read_to_string(self.source_root.join(repo).join(&rel)).unwrap_or_default();
-        let citations = find_citations(&self.source_root.join(repo), id);
+        let root = self.repo_root(repo);
+        let src = std::fs::read_to_string(root.join(&rel)).unwrap_or_default();
+        let citations = find_citations(&root, id);
         Some((c, truncate(src), citations))
     }
 }
@@ -788,6 +814,29 @@ fn truncate(mut s: String) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn nested_repo_preserves_index_name_and_detail_path() {
+        let source_root =
+            std::env::temp_dir().join(format!("spec-nested-repo-{}", std::process::id()));
+        let nested = source_root.join("botnoc/services/botnoc/lean/Botnoc");
+        std::fs::create_dir_all(&nested).unwrap();
+        let contents = "theorem test : 1 = 1 := rfl";
+        std::fs::write(nested.join("Queries.lean"), contents).unwrap();
+        let backend = SpecBackend {
+            source_root: source_root.clone(),
+            restrict: BTreeSet::new(),
+            source_subpaths: BTreeMap::from([("botnoc".into(), "services/botnoc".into())]),
+            ttl: Duration::from_secs(30),
+            cache: Mutex::new(None),
+        };
+
+        let detail = backend.get_spec("botnoc", "lean/Botnoc/Queries.lean");
+        std::fs::remove_dir_all(source_root).unwrap();
+        let (spec, body, _) = detail.expect("nested spec remains addressable by its original path");
+        assert_eq!(spec.module, "Botnoc.Queries");
+        assert_eq!(body, contents);
+    }
 
     /// ⛔ Both directions. A gate only ever shown to accept is an assertion.
     ///

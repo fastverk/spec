@@ -111,6 +111,16 @@ spec:
             # The git-synced tree the index scans (immediate subdirs = repos).
             - name: SPEC_SOURCE_ROOT
               value: {{ .Values.sourceSync.mountPath | quote }}
+            {{- $subpaths := dict }}
+            {{- range $repo := .Values.sourceSync.repos }}
+            {{- if $repo.subPath }}
+            {{- $_ := set $subpaths $repo.name $repo.subPath }}
+            {{- end }}
+            {{- end }}
+            {{- if $subpaths }}
+            - name: SPEC_SOURCE_SUBPATHS
+              value: {{ $subpaths | toJson | quote }}
+            {{- end }}
             {{- with .Values.specRepos }}
             - name: SPEC_REPOS
               value: {{ . | quote }}
