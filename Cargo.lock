@@ -306,7 +306,7 @@ checksum = "9f1f227452a390804cdb637b74a86990f2a7d7ba4b7d5693aac9b4dd6defd8d6"
 [[package]]
 name = "fastverk-layout"
 version = "0.1.0"
-source = "git+https://github.com/fastverk/fastverk-plugin-crates?tag=fastverk-layout-v0.1.0#875823d0eb321e91ff7e9038b766179e10a6afe1"
+source = "git+https://github.com/fastverk/fastverk?rev=875823d0eb321e91ff7e9038b766179e10a6afe1#875823d0eb321e91ff7e9038b766179e10a6afe1"
 dependencies = [
  "prost",
  "tokio",
@@ -317,7 +317,7 @@ dependencies = [
 [[package]]
 name = "fastverk-mcp"
 version = "0.0.1"
-source = "git+https://github.com/fastverk/fastverk-plugin-crates?tag=fastverk-mcp-v0.0.1#a64751c0cc85f50151541fd21f267d1441f5d92e"
+source = "git+https://github.com/fastverk/fastverk?rev=a64751c0cc85f50151541fd21f267d1441f5d92e#a64751c0cc85f50151541fd21f267d1441f5d92e"
 dependencies = [
  "anyhow",
  "axum",
