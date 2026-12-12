@@ -48,8 +48,8 @@ is held green in CI against the published registry entry.
    `SPEC_PROVENANCE_SHA256` set to the SHA-256 of the *reviewed* manifest. It is
    read-only unless `SPEC_CONSUMER_AUTHORING=enabled` and the deployment has its
    own log. Deploy on Workers with its own Access application and D1 database
-   (`spec-console` skill, `console/CLOUDFLARE.md`). §3.3 of the onboarding doc
-   still describes the legacy Vercel + Neon setup; prefer the Workers path.
+   (`spec-console` skill, `console/CLOUDFLARE.md`, onboarding §3.3), with its
+   own Wrangler configuration selected by `SPEC_WRANGLER_CONFIG`.
 
 Verify with `bazel --nohome_rc test //...` in the consumer, and confirm each gate
 reports a nonzero population. For a console, check `/api/health` reports the
