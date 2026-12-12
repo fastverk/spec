@@ -21,8 +21,12 @@ and could not be resolved by a consumer.
    `console typecheck + conformance + build`) green on the reviewed tree, with
    step outcomes inspected — a skipped plugin step is incomplete coverage.
 5. Merge to `main`, tag the merge commit `vX.Y.Z` (must equal the module
-   version). Merging to `main` can trigger the gate-image publication job; that
-   needs explicit publication authority.
+   version). A push to `main` publishes the gate image and triggers the console's
+   Git deploy, which needs explicit publication authority. To merge without
+   publishing, put `[no-deploy]` in every commit and in the merge commit, and
+   check the native RepoBuild publisher separately
+   (`docs/validation-only-ci.md`). The Workers console is deployed by hand
+   (`spec-console`), not by the tag.
 6. Publish the registry entry from a bazel-registry checkout.
 7. Only after the entry resolves from `registry.tbzl.dev`, bump the pin in
    `smoke/consumer/MODULE.bazel`. That job proves the tag resolves.

@@ -22,13 +22,23 @@ named holes from decomposition (`terms.ttl`), promoted proposals
    Unmarked claims stay at R0 — that is a finding, not a gap to paper over. An
    LLM decomposer (see `fastverk/decomposer`) may *suggest* holes for review; it
    must never promote a rung or bind a term.
-3. **Propose.** Changes go through the door: an append to the proposal log
-   (`logs/proposals.jsonl`, or the console's `POST` routes, see
-   `docs/running-locally.md`). Never edit the log or the corpus in place to
-   "fix" a proposal; write another proposal.
-4. **Materialize.** `tools/proposals/materialize.py` turns admitted proposals
-   into TTL; `tools/proposals/check_materialized.sh` and `replay_test.sh` prove
-   the committed TTL equals a replay of the log.
+3. **Propose.** Changes go through the door: the console's `POST` routes append
+   to the proposal log. In production that log is D1 behind Cloudflare Access
+   (authors are `access:…`); locally it is a scratch JSONL file with
+   `SPEC_AUTHOR` set (`docs/running-locally.md`; never point it at
+   `logs/proposals.jsonl`). A stale read point gets HTTP 409. Never edit the log
+   or the corpus in place to "fix" a proposal; write another proposal.
+4. **Promote.** `tools/proposals/promote.sh` exports the logs from D1
+   (`CLOUDFLARE_ACCOUNT_ID`, `SPEC_D1_DATABASE_ID`, and a read-only
+   `SPEC_D1_EXPORT_TOKEN`) into `logs/*.jsonl`, pinned by `THROUGH_PROPOSAL` /
+   `THROUGH_EVALUATION`. It then materializes `proposals.ttl` and regenerates
+   the read model. `.github/workflows/promote.yml` runs the same script behind a
+   reviewer and opens a PR. Add a project to `PROJECTS` in the script when its
+   console writes start landing in the log.
+5. **Materialize and check.** `tools/proposals/materialize.py` turns admitted
+   proposals into TTL; `tools/proposals/check_materialized.sh`, `replay_test.sh`
+   and `//corpus/studio:proposals_ttl_matches_the_log` prove the committed TTL
+   equals a replay of the committed log.
 
 ## Rules
 

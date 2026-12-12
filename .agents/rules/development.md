@@ -13,8 +13,9 @@
   Eve markup assistant, a product surface, not a coding-agent config.
 - Each language lives where it already lives: Lean in `lean/`, SPARQL/TTL in
   `rdf/` and `corpus/`, Jena tooling in `java/` and `grounding/`, the Rust plugin
-  in `services/spec/`, the Next.js console in `console/`, stdlib-Python tools in
-  `tools/` and `conformance/`.
+  in `services/spec/`, the Next.js console in `console/` (built for Cloudflare
+  Workers with vinext, and still buildable with `next build`), stdlib-Python
+  tools in `tools/` and `conformance/`, change proposals in `openspec/`.
 
 ## Invariants that are easy to break
 
@@ -30,8 +31,20 @@
 - **Rungs are evidence, not intent.** Imported claims land at R0 with an
   `au:stalledOn`. Promotion carries `au:promotedBy`; never hand-set `au:rung`
   (`ladder-integrity.rq` refuses it).
-- **The proposal log is append-only.** `logs/proposals.jsonl` is committed and
-  gated; never rewrite it. Corrections are new proposals.
+- **The proposal log is append-only.** In production it lives in D1 (binding
+  `SPEC_LOG`, schema `console/db/d1/0001_logs.sql`, enforced by triggers that
+  `console/db/d1/verify.py` proves). Its committed export `logs/*.jsonl` is
+  gated. Never rewrite either; corrections are new proposals. Neon is retired:
+  do not add new Neon code paths or `DATABASE_URL` wiring.
+- **The console fails closed.** On Workers, identity comes from a verified
+  Cloudflare Access token (`cf-access-jwt-assertion`, checked against
+  `SPEC_ACCESS_TEAM`/`SPEC_ACCESS_AUD`/`SPEC_ACCESS_EMAIL_DOMAIN`). Missing config
+  means no principal, not an open console. Human authors are `access:…`;
+  machines are `machine:…` and may only report evaluations. Keep preview URLs
+  off, and never let a reviewed consumer corpus reach `dist/client`.
+- **Consumer builds are pinned.** A consumer console serves only a read model
+  whose `provenance.json` SHA-256 matches `SPEC_PROVENANCE_SHA256`, and it never
+  bundles the flagship corpus. CI asserts both.
 - **Proofs ratchet.** No `sorry`, no `native_decide`, and no axiom beyond
   `lean/axiom_baseline.txt` (`//lean:audit_proofs_test`).
 - **Two implementations, one answer.** Safety rules that exist in Rust and in
@@ -47,6 +60,10 @@
   does not catch.
 - Commit messages explain why. Never add tool or model attribution beyond the
   trailers the session requires.
+- A push to `main` publishes the gate image and triggers the console deploy.
+  Use `[no-deploy]` in every commit (and the merge commit) of a
+  validation-only change; see `docs/validation-only-ci.md`, including its note
+  that the native RepoBuild publisher ignores the marker.
 
 ## Verification
 
@@ -54,7 +71,11 @@
   `python3 conformance/check_conformance.py`,
   `python3 tools/readmodel/check_wiring.py`,
   `python3 tools/readmodel/compile_panels.py`,
+  `python3 console/db/d1/verify.py`,
   `(cd console && pnpm install --frozen-lockfile && pnpm exec tsc --noEmit && pnpm exec vitest run)`.
+- Console changes: also `pnpm exec next build`, and the Workers build plus
+  `tools/verify-workers.mjs` against a local `wrangler dev` (the `console` CI job
+  does both against the Orchard consumer fixture).
 - Bazel (CI flags: `--nohome_rc`): the `build` / `test` target lists in
   `.github/workflows/ci.yml`, plus `bazel test //lean:audit_proofs_test`.
 - A change that touches the module's public surface (`rdf/*.bzl`, `rdf:authoring_vocab`,

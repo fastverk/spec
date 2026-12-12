@@ -16,7 +16,9 @@ cover it, then widen. Run from the repository root.
 | `lean/` | `bazel --nohome_rc test //lean/...` (includes `//lean:audit_proofs_test`) |
 | `grounding/`, `:provenBy` links | `bazel --nohome_rc test //grounding/...` |
 | `tools/readmodel/`, `services/spec/ui/` | `python3 tools/readmodel/check_wiring.py`, `python3 tools/readmodel/compile_panels.py`, `bazel --nohome_rc test //tools/...` |
-| `console/` | `cd console && pnpm exec tsc --noEmit && pnpm exec vitest run` |
+| `console/` | `cd console && pnpm exec tsc --noEmit && pnpm exec vitest run && pnpm exec next build`; Workers changes: see `spec-console` |
+| `console/db/d1/` | `python3 console/db/d1/verify.py` (append-only triggers, evaluation constraints) |
+| `rdf/readmodel/readmodel.bzl`, consumer console | `cd smoke/consumer && bazel --nohome_rc test //consumer_console:readmodel_test --override_module=spec=$PWD/../..` |
 | public `.bzl` / module deps | consumer smoke with `--override_module=spec=<checkout>` |
 
 The authoritative lists are the `build` and `test` steps of
@@ -36,6 +38,9 @@ Interpret, do not just read exit codes:
   still passes.
 - **Proof audit.** A new axiom needs a line in `lean/axiom_baseline.txt` and a
   justification; a `sorry` or `native_decide` is never acceptable on main.
+- **Consumer isolation.** The `console` CI job builds the Orchard consumer
+  fixture and fails if the flagship `corpus_version` reaches the bundle or the
+  reviewed corpus reaches `dist/client`. Treat either as a data leak, not a flake.
 - **Skipped is not green.** `//services/spec:spec_test` needs the private plugin
   crates; if it was skipped, say so. `check_conformance.py` covers the constants
   of the Rust rules, not their control flow.

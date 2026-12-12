@@ -34,12 +34,25 @@ is held green in CI against the published registry entry.
 3. **Import honestly.** A fresh corpus reads R0, dark fraction 100%. Use the
    `spec-corpus` skill for import and decomposition.
 4. **Read model.** Derive the eight console payloads in the consumer's own build
-   from the same dataset (`docs/consumer-onboarding.md` §3.2). Add a
-   corpus-is-the-corpus check comparing `srcs` with `glob(["*.ttl"])`.
-5. **Console (optional).** One console per consumer; see §3.3 and
-   `docs/rfc-003-hosted-console.md`.
+   with `spec_readmodel` from the same dataset (`docs/consumer-onboarding.md`
+   §3.2–3.3). Pass `project` = the consumer slug and a `consumer` dict with the
+   full `source_revision`, `adapter_revision` and any `unavailable_facets`. That
+   emits `provenance.json` (`ConsumerConsoleProvenance`, in
+   `proto/spec/v1/consumer_console.proto`). For a non-native vocabulary, an ARQ
+   CONSTRUCT adapter can feed it; `smoke/consumer/consumer_console/` (Orchard)
+   is the worked example. Requirement IDs come from an immutable IRI suffix,
+   never from text. Add a corpus-is-the-corpus check comparing `srcs` with
+   `glob(["*.ttl"])`.
+5. **Console (optional).** One console per consumer, in consumer mode:
+   `SPEC_CONSOLE_MODE=consumer`, `SPEC_CONSUMER_ID`, `SPEC_READMODEL_DIR`, and
+   `SPEC_PROVENANCE_SHA256` set to the SHA-256 of the *reviewed* manifest. It is
+   read-only unless `SPEC_CONSUMER_AUTHORING=enabled` and the deployment has its
+   own log. Deploy on Workers with its own Access application and D1 database
+   (`spec-console` skill, `console/CLOUDFLARE.md`). §3.3 of the onboarding doc
+   still describes the legacy Vercel + Neon setup; prefer the Workers path.
 
 Verify with `bazel --nohome_rc test //...` in the consumer, and confirm each gate
-reports a nonzero population. When testing unreleased spec changes, use
+reports a nonzero population. For a console, check `/api/health` reports the
+expected consumer ID, manifest digest, read point and write policy. When testing unreleased spec changes, use
 `--override_module=spec=/path/to/spec` and say that the result does not prove
 the published version resolves.
