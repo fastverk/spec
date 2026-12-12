@@ -1,8 +1,9 @@
 # Running the console and the agent locally
 
 Everything here runs without touching production. The console writes to a local
-JSONL file unless you deliberately point it at Neon, and the agent has no door to
-the log except the console you give it.
+JSONL file, or to a local D1 database when you run the Workers build, and the
+agent has no door to the log except the console you give it. Production runs on
+Cloudflare Workers with Access and D1 (`console/CLOUDFLARE.md`); Neon is retired.
 
 ## Prerequisites
 
@@ -24,8 +25,8 @@ whatever version manager you use.
 cd console
 pnpm install
 
-# ⛔ Local development only. `SPEC_AUTHOR` stands in for a signed-in Google
-# account so writes have someone to be attributed to — invariant ⑤ is that
+# ⛔ Local development only. `SPEC_AUTHOR` stands in for a signed-in user
+# (Cloudflare Access in production) so writes have someone to be attributed to — invariant ⑤ is that
 # nothing is attributed to nobody, and without this every write is refused
 # rather than recorded anonymously.
 export SPEC_AUTHOR='you@savvifi.com'
@@ -43,7 +44,7 @@ pnpm dev            # http://127.0.0.1:5175
 
 ```jsonc
 {
-  "log_backend": "jsonl",          // "neon" if DATABASE_URL is set
+  "log_backend": "jsonl",          // "d1" in the Workers build
   "write_enabled": true,
   "principal": "present",          // "absent" ⇒ SPEC_AUTHOR is unset and writes will 401
   "grounding_adapter": "unset",
@@ -51,14 +52,35 @@ pnpm dev            # http://127.0.0.1:5175
 }
 ```
 
-**Against Neon instead** — set `DATABASE_URL` to the **`spec_app`** credential, never
-the owner. `spec_app` holds `INSERT` and `SELECT` and nothing else; the owner can
-`ALTER TABLE … DISABLE TRIGGER`, which is the one thing the whole schema exists to
-prevent. Migrations are CI's job (`.github/workflows/migrate.yml`), not a laptop's.
+**The Workers build, locally** — what production runs: vinext on `wrangler dev`,
+with the log in a *local* D1 database. The default Workers target only builds the
+reviewed Orchard consumer fixture, so build that first (see
+`smoke/consumer/consumer_console/README.md`), then from `console/`:
 
-⚠ **Writes to Neon cannot be undone.** The log is append-only by trigger and by
-grant, and the only cleanup for a test record is dropping the schema. Use the
-JSONL backend to try things.
+```sh
+export SPEC_CONSOLE_MODE=consumer SPEC_CONSUMER_ID=orchard
+export SPEC_READMODEL_DIR=/absolute/path/to/orchard/readmodel
+export SPEC_PROVENANCE_SHA256=$(sha256sum "$SPEC_READMODEL_DIR/provenance.json" | cut -d ' ' -f 1)
+export SPEC_BUILD_COMMIT=$(git rev-parse HEAD)
+python3 db/d1/verify.py                 # the append-only schema refuses UPDATE/DELETE
+pnpm build:workers
+pnpm exec wrangler d1 migrations apply SPEC_LOG --local --persist-to .wrangler/orchard
+pnpm exec wrangler dev --config dist/server/wrangler.json --persist-to .wrangler/orchard --port 8788
+node tools/verify-workers.mjs http://127.0.0.1:8788 "$SPEC_READMODEL_DIR"   # second shell
+```
+
+This is the same sequence the `console` CI job runs. Without Access configured,
+the Worker has no principal: protected pages redirect to `/signin` and writes get
+401. That fail-closed behavior is what `verify-workers.mjs` asserts.
+
+⛔ **Never add `--remote`** to `wrangler dev` or `wrangler d1 migrations apply`
+from a laptop. It points at the real D1 database named in the Wrangler config,
+and that log is append-only: a test record can never be removed. A local
+`--persist-to` directory resets by deleting it. Deploying is a deliberate,
+separate step (`console/CLOUDFLARE.md`).
+
+`DATABASE_URL` (Neon) still selects the `neon` backend in the legacy `next build`
+deployment described in `console/DEPLOY.md`; nothing new should use it.
 
 **As a machine** — the credential a consumer's CI would hold (RFC-004a §4):
 

@@ -24,8 +24,8 @@ and the three that matter are the three whose failure modes are worst:
 | | per-tenant, because |
 |---|---|
 | the corpus | it is the consumer's normative content, and `frozenReadPoint()` already refuses payloads spanning two corpora — the read point every proposal names is one corpus's |
-| the append-only log | `spec.proposal_log` has no DELETE by design. Two tenants' proposals in one table cannot be separated afterwards, ever |
-| the domain gate | `GOOGLE_ALLOWED_DOMAIN` is one Workspace, and it **fails closed** — one console cannot admit two Workspaces without admitting everybody |
+| the append-only log | the D1 `proposal_log` refuses UPDATE and DELETE by trigger. Two tenants' proposals in one table cannot be separated afterwards, ever |
+| the domain gate | each console's Cloudflare Access application admits one Workspace domain (`SPEC_ACCESS_EMAIL_DOMAIN`), and the Worker re-verifies the token and **fails closed** — one console cannot admit two Workspaces without admitting everybody |
 
 A multi-tenant console would have to add a tenant column to an append-only log
 and a per-row authorization check in front of it, and get both right on the first
@@ -33,8 +33,8 @@ try, because there is no migration back out of a log you cannot delete from. The
 per-deployment answer needs neither: the isolation is the deployment boundary,
 which is a boundary the platform already enforces.
 
-The cost is real and worth stating: N consoles is N Vercel projects, N Neon
-databases, N sets of secrets, and N migration runs. It buys an isolation property
+The cost is real and worth stating: N consoles is N Workers, N Access
+applications, N D1 databases, N sets of secrets, and N migration runs. It buys an isolation property
 that does not depend on anybody's code being correct.
 
 ---
@@ -182,7 +182,8 @@ the gates, and it is the path that will not be retired.
 
 ### 3.3 The console deployment
 
-Use a dedicated Vercel project for each consumer. Generate the read model in
+Use a dedicated Cloudflare Worker, Access application and D1 database for each
+consumer. Generate the read model in
 the consumer's CI from a clean, pinned source checkout. For a non-native
 vocabulary, a Bazel `sparql_query` with a CONSTRUCT and a Turtle graph output
 can feed `spec_readmodel` directly. The
@@ -202,9 +203,16 @@ This file is the ProtoJSON form of
 Review the provenance against the pinned checkout and adapter, then pin the
 SHA-256 of those exact manifest bytes in the deployment settings. Keep the
 manifest and all eight payloads together as a private build artifact. Use
-`shasum -a 256 readmodel/provenance.json` to obtain the pin. Bundle the artifact
-into the Vercel build inputs and use the root directory and build settings in
-[Console deployment](../console/DEPLOY.md).
+`shasum -a 256 readmodel/provenance.json` to obtain the pin. Point
+`SPEC_READMODEL_DIR` at the artifact and run the Workers build
+(`pnpm build:workers` in `console/`) as described in
+[Console on Cloudflare Workers](../console/CLOUDFLARE.md). The checked-in
+`wrangler.jsonc` names only the Orchard staging Worker, and the default build
+refuses any other corpus. Give each consumer its own Wrangler configuration (its
+own Worker name and D1 database, `preview_urls: false`) and select it with
+`SPEC_WRANGLER_CONFIG`.
+
+Build-time variables:
 
 | Variable | Consumer setting |
 |---|---|
@@ -212,12 +220,22 @@ into the Vercel build inputs and use the root directory and build settings in
 | `SPEC_CONSUMER_ID` | The exact lowercase consumer slug used as `project`. |
 | `SPEC_READMODEL_DIR` | Directory containing the reviewed manifest and its eight payloads, relative to the Console build directory or absolute. |
 | `SPEC_PROVENANCE_SHA256` | SHA-256 of the independently reviewed manifest. Update the pin when deploying a reviewed replacement. |
-| `SPEC_CONSUMER_AUTHORING` | Defaults to `read-only`. Set `enabled` only in environments wired to the consumer's proposal storage. |
-| `GOOGLE_ALLOWED_DOMAIN` | The consumer's Workspace domain. Configure its Google OAuth client and Console callback using the deployment guide. |
-| `DATABASE_URL` | For authoring, the consumer's dedicated Neon database as `spec_app`. Give previews separate credentials and storage, or leave them read-only. |
-| `SESSION_SECRET` | A separate secret of at least 32 characters for each Console deployment. |
-| `SPEC_MACHINE_TOKEN_SECRET` | A separate secret if consumer CI will post evaluations. |
-| `SPEC_KERNEL_SUBS` | The consumer's kernel principals. Empty admits no kernel principals. |
+| `SPEC_CONSUMER_AUTHORING` | Defaults to `read-only`. Set `enabled` only for a deployment with its own D1 log. |
+| `SPEC_WRANGLER_CONFIG` | Path to the consumer's Wrangler configuration. |
+| `SPEC_BUILD_COMMIT` | The console commit being built; `/api/health` reports it. |
+
+Worker variables and secrets (set on the deployed Worker):
+
+| Variable | Consumer setting |
+|---|---|
+| `SPEC_ACCESS_TEAM` | The Cloudflare Access team name, without `.cloudflareaccess.com`. |
+| `SPEC_ACCESS_AUD` | The audience tag of the consumer's Access application. |
+| `SPEC_ACCESS_EMAIL_DOMAIN` | The consumer's Workspace email domain, matching the Access Allow policy. Missing any of the three means no principal. |
+| `SPEC_MACHINE_TOKEN_SECRET` | A separate secret if consumer CI will post evaluations (`wrangler secret put`). |
+| `SPEC_KERNEL_SUBS` | The consumer's kernel principals, as `access:…` IDs. Empty admits no kernel principals. |
+
+The D1 database is bound as `SPEC_LOG` in the Wrangler configuration; there is
+no database URL to set.
 
 Map each source requirement to one stable, named IRI whose fragment or final
 path component is the immutable Console requirement identifier. Keep that
@@ -233,9 +251,12 @@ route reports zero only after its query ran and returned no rows. The Console
 shows unavailable facets separately and refuses term proposals when terms are
 unavailable.
 
-For an authoring deployment, run `console/db/migrate.mjs` as the owner and
-`console/db/verify.mjs` against that database before deploying. Keep its log
-separate from other consumers and from local test logs. After deploying, check
+Before deploying, apply the schema to the consumer's own D1 database with
+`pnpm exec wrangler d1 migrations apply SPEC_LOG --remote` (from `console/`, with
+its Wrangler configuration). `python3 db/d1/verify.py` proves the append-only
+triggers locally. Keep its log separate from other consumers and from local test
+logs. Create the Access application for the consumer's hostname with an Allow
+policy for its Workspace, and confirm direct origin requests fail closed. After deploying, check
 `/api/health` for the expected consumer ID, manifest digest, read point, and
 write policy. Sign in with an approved Workspace account and check that the
 Console renders the reviewed corpus. In disposable storage, verify that a
@@ -277,11 +298,12 @@ than reading it here.
   own** committed payloads, which are emitted by the rdflib script — the two are
   compared row for row by `//tools/readmodel:engine_agreement_test` and currently
   agree, and switching spec over is the next step rather than this one.
-- **No provisioning automation.** Every console is a Vercel project, a Neon
-  database, a set of secrets and a migration run, done by hand.
+- **No provisioning automation.** Every console is a Worker, an Access
+  application, a D1 database, a Wrangler configuration and a set of secrets,
+  created by hand.
 - **The domain gate's refusal is proved as a RULE, not as a deployment.**
-  `console/test/google.test.ts` runs every branch, including a consumer account
-  wearing the right address with no `hd`. No sign-in has been attempted from
-  outside a hosted domain against a live deployment.
+  `console/test/access.test.ts` refuses a token for another Workspace domain,
+  another application audience, or a service token. No sign-in has been
+  attempted from outside the allowed domain against a live consumer deployment.
 - **One promoted proposal end to end** — #52's own done-bar — needs a real
   consumer repository, and is the step after this one.
