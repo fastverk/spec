@@ -16,7 +16,11 @@ named holes from decomposition (`terms.ttl`), promoted proposals
 1. **Import (R0).** Parse the source document; do not transcribe it by hand.
    `tools/import/authreq_to_ttl.py` is the worked example: it records the source
    fingerprint, lands every claim at R0 with a mandatory `au:stalledOn`, marks
-   modality as machine-proposed, and keeps retired ids as tombstones.
+   modality as machine-proposed, and keeps retired ids as tombstones. For a
+   repository managed with Scope, `tools/import/scope_to_ttl.py --source <checkout>
+   --out corpus/<name>` imports its `specs/` (`corpus/scope` is scope's own). Its
+   `keys.tsv` is an append-only key ledger: never edit or reorder it, and run
+   `--check` to detect drift.
 2. **Decompose (R0 → R2).** `python3 tools/import/decompose.py --corpus <dir>`
    extracts terms from the author's own markup (`code` spans, **emphasis**).
    Unmarked claims stay at R0 — that is a finding, not a gap to paper over. An

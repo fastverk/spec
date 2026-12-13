@@ -1,3 +1,5 @@
+load("@rules_python//python:defs.bzl", "py_test")
+
 package(default_visibility = ["//visibility:public"])
 
 # `decompose.py` is not run by Bazel — the import pipeline is a hand-run tool, by
@@ -15,4 +17,16 @@ package(default_visibility = ["//visibility:public"])
 exports_files([
     "decompose.py",
     "authreq_to_ttl.py",
+    "scope_to_ttl.py",
 ])
+
+# The Scope importer's key ledger, exercised against throwaway git repositories:
+# a key survives a re-import, a ticked box and a section move; a rewording
+# retires and mints, never reuses; a broken `related:` never becomes an edge;
+# --check notices drift; a dirty source is refused. Needs `git` on PATH.
+py_test(
+    name = "scope_to_ttl_test",
+    size = "small",
+    srcs = ["scope_to_ttl_test.py"],
+    data = ["scope_to_ttl.py"],
+)
