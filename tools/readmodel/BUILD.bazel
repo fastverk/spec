@@ -79,13 +79,17 @@ py_test(
     args = [
         "$(rootpaths //corpus/ampere:corpus_ttl)",
         "$(rootpaths //corpus/studio:corpus_ttl)",
+        "$(rootpaths //corpus/scope:corpus_ttl)",
         "--",
         "$(rootpaths //corpus/ampere:all_ttl)",
         "$(rootpaths //corpus/studio:all_ttl)",
+        "$(rootpaths //corpus/scope:all_ttl)",
     ],
     data = [
         "//corpus/ampere:all_ttl",
         "//corpus/ampere:corpus_ttl",
+        "//corpus/scope:all_ttl",
+        "//corpus/scope:corpus_ttl",
         "//corpus/studio:all_ttl",
         "//corpus/studio:corpus_ttl",
     ],

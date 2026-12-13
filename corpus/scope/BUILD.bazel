@@ -1,0 +1,93 @@
+load("@rules_rdf//rdf:dataset.bzl", "rdf_dataset")
+load("@rules_rdf//sparql:defs.bzl", "sparql_query")
+load("//rdf:authoring_gates.bzl", "spec_authoring_gates")
+load("//rdf:gates.bzl", "spec_corpus_gates")
+
+package(default_visibility = ["//visibility:public"])
+
+# SCOPE — mattmarshall/scope's own specifications, imported from its specs/
+# directory. 81 specifications; every bullet under a requirement-bearing heading
+# (Success Criteria, Acceptance Criteria, Desired Behavior, Requirements) is a
+# claim. Scope owns authoring; this corpus is a read-only projection of it.
+#
+#   bazel test  //corpus/scope/...
+#   bazel build //corpus/scope:measure && cat bazel-bin/corpus/scope/measure.tsv
+#
+# Like //corpus/studio, it arrives at R0 with a dark fraction of 100%. A Scope
+# spec marked `status: implemented`, or a ticked task-list box, is its author's
+# statement and is recorded as such (scs:authoredStatus, scs:authoredChecked).
+# It is not evidence and moves nothing on the ladder.
+#
+# ⚠ GENERATED. Re-run the importer rather than hand-editing:
+#
+#   python3 tools/import/scope_to_ttl.py --source <path>/scope --out corpus/scope
+#   python3 tools/import/scope_to_ttl.py --source <path>/scope --out corpus/scope --check
+#
+# corpus.ttl names the git tree id of the source's specs/ directory and each
+# document's blob id, so drift is checkable against the source repository.
+#
+# keys.tsv is the APPEND-ONLY key ledger (SC-NNNN). Scope gives criteria no IDs,
+# and a durable ID is not the text (docs/revision-bound-evidence.md), so the
+# importer assigns keys and tombstones retired ones in corpus.ttl. Never edit or
+# reorder its rows; never reuse a key. It is not a .ttl, so it is not part of the
+# dataset below and not something the console serves.
+
+# ⛔ ONE LIST, TWO READERS — see //corpus/studio. //tools/readmodel:
+# corpus_is_the_corpus_test compares this list against glob(["*.ttl"]).
+SCOPE_CORPUS = [
+    "corpus.ttl",
+    "disciplines.ttl",
+]
+
+rdf_dataset(
+    name = "scope",
+    srcs = SCOPE_CORPUS,
+    in_format = "turtle",
+    # //rdf:authoring_vocab, not //rdf:vocab: the authoring gates key on au:
+    # terms and pass vacuously without them.
+    deps = ["//rdf:authoring_vocab"],
+)
+
+# SHACL plus the consistency invariants. `dangling` is why a `related:` entry
+# that names no imported spec is recorded as scs:unresolvedRelated and never
+# emitted as an rfc:references edge.
+spec_corpus_gates(
+    name = "scope_gates",
+    dataset = ":scope",
+)
+
+# The RFC-002 authoring suite. ladder-integrity examines every claim (each names
+# its stall); the conflict and envelope gates have empty populations because an
+# import records no conflicts or envelopes, and say so.
+spec_authoring_gates(
+    name = "scope_authoring",
+    dataset = ":scope",
+)
+
+# The rung histogram, i.e. the dark fraction. Expected to read 100% on import.
+sparql_query(
+    name = "measure",
+    dataset = ":scope",
+    query = "//corpus/ampere:queries/ampere-measure.rq",
+    out_format = "tsv",
+)
+
+# Every stalled claim with the blocker it names: the work queue.
+sparql_query(
+    name = "frontier",
+    dataset = ":scope",
+    query = "//corpus/ampere:queries/frontier.rq",
+    out_format = "tsv",
+)
+
+filegroup(
+    name = "corpus_ttl",
+    srcs = SCOPE_CORPUS,
+)
+
+filegroup(
+    name = "all_ttl",
+    srcs = glob(["*.ttl"]),
+)
+
+exports_files(glob(["*.ttl"]) + ["keys.tsv"])
