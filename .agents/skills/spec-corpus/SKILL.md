@@ -20,7 +20,8 @@ named holes from decomposition (`terms.ttl`), promoted proposals
    repository managed with Scope, `tools/import/scope_to_ttl.py --source <checkout>
    --out corpus/<name>` imports its `specs/` (`corpus/scope` is scope's own). Its
    `keys.tsv` is an append-only key ledger: never edit or reorder it, and run
-   `--check` to detect drift.
+   `--check` to detect drift. A rewording retires its key; only a person may
+   record the successor, as a row in `aliases.tsv` naming who decided and why.
 2. **Decompose (R0 → R2).** `python3 tools/import/decompose.py --corpus <dir>`
    extracts terms from the author's own markup (`code` spans, **emphasis**).
    Unmarked claims stay at R0 — that is a finding, not a gap to paper over. An

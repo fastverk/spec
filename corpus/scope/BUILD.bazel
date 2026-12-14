@@ -31,6 +31,12 @@ package(default_visibility = ["//visibility:public"])
 # importer assigns keys and tombstones retired ones in corpus.ttl. Never edit or
 # reorder its rows; never reuse a key. It is not a .ttl, so it is not part of the
 # dataset below and not something the console serves.
+#
+# aliases.tsv (absent until someone needs it) is where a PERSON records that a
+# reworded criterion continues a retired key: `retired_key successor_key
+# decided_by reason`. It never moves a key; the corpus gains dcterms:replaces /
+# dcterms:isReplacedBy. The importer refuses an alias for a live key, an unknown
+# key, a missing decider, or a second successor.
 
 # ⛔ ONE LIST, TWO READERS — see //corpus/studio. //tools/readmodel:
 # corpus_is_the_corpus_test compares this list against glob(["*.ttl"]).

@@ -177,6 +177,38 @@ class ScopeImport(unittest.TestCase):
         self.assertIn("SC-0001", self.claims())
         self.assertEqual(self.retired(), {"SC-0004"})
 
+    def write_aliases(self, *rows):
+        (self.out / "aliases.tsv").write_text(
+            "retired_key\tsuccessor_key\tdecided_by\treason\n" + "".join(r + "\n" for r in rows))
+
+    def test_alias_links_a_rewording_without_moving_the_key(self):
+        self.importer()
+        self.edit("a.md", "one row per record", "exactly one row per record")
+        self.importer()
+        self.write_aliases("SC-0001\tSC-0004\tmatt\tsame obligation, tightened wording")
+        self.importer()
+        text = self.corpus()
+        self.assertEqual(self.retired(), {"SC-0001"})  # still tombstoned, key not moved
+        self.assertIn("SC-0004", self.claims())
+        self.assertRegex(text, r"scs:sc-0004 a rfc:NormativeStatement ;(?:\n.*)*?\n    dcterms:replaces scs:sc-0001 ;")
+        self.assertRegex(text, r"scs:sc-0001 a rfc:NormativeStatement ;(?:\n.*)*?\n    dcterms:isReplacedBy scs:sc-0004 ;")
+        self.assertIn("matt recorded SC-0004 as its successor", text)
+        self.assertEqual(self.importer("--check").returncode, 0)
+
+    def test_alias_refuses_a_live_key_an_unknown_key_and_no_decider(self):
+        self.importer()
+        self.edit("a.md", "one row per record", "exactly one row per record")
+        self.importer()
+        for row, why in (("SC-0002\tSC-0004\tmatt\tx", "still live"),
+                         ("SC-0001\tSC-0099\tmatt\tx", "not in keys.tsv"),
+                         ("SC-0001\tSC-0004\t\tx", "who decided")):
+            self.write_aliases(row)
+            result = self.importer(check=False)
+            self.assertNotEqual(result.returncode, 0, row)
+            self.assertIn(why, result.stderr)
+        self.write_aliases("SC-0001\tSC-0004\tmatt\tx", "SC-0001\tSC-0003\tmatt\ty")
+        self.assertIn("already has a successor", self.importer(check=False).stderr)
+
     def test_check_reports_drift(self):
         self.importer()
         self.edit("b.md", "1. Import reads", "1. Import validates and reads")

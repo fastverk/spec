@@ -57,7 +57,17 @@ longer present is TOMBSTONED in corpus.ttl, never dropped and never reused.
 Moving a criterion to another section of the same spec keeps its key; rewording
 it, or renaming the spec file, retires the old key and mints a new one. That is
 noisy but never wrong: carrying identity across a rewording is a human decision,
-and no machine-recorded alias is invented here.
+and the importer never makes it.
+
+That decision is recorded, when a person makes it, in `aliases.tsv`:
+
+    retired_key   successor_key   decided_by   reason
+
+An alias never moves a key. The retired key stays tombstoned; the corpus gains
+`dcterms:isReplacedBy` on it and `dcterms:replaces` on its successor, so history
+reads both ways. The importer refuses an alias whose retired key is still live,
+whose keys are not in the ledger, that names no person, or that gives one
+retired key two successors.
 
 ## Content-addressed provenance
 
@@ -92,6 +102,7 @@ import sys
 DEFAULT_SECTIONS = ("Success Criteria", "Acceptance Criteria", "Desired Behavior", "Requirements")
 KEY_PREFIX = "SC-"
 LEDGER_HEADER = "key\tdocument\ttext_sha256\tfirst_seen\n"
+ALIAS_HEADER = "retired_key\tsuccessor_key\tdecided_by\treason"
 
 # Same table, same order, as authreq_to_ttl.py: MUST NOT before MUST.
 MODALITY_PATTERNS = [
@@ -346,6 +357,37 @@ def assign_keys(specs: list[Spec], ledger, first_seen: str):
     return assigned, new_rows, retired
 
 
+def read_aliases(path: pathlib.Path, ledger, assigned) -> dict[str, tuple[str, str, str]]:
+    """retired key -> (successor, decided_by, reason), refused unless coherent."""
+    if not path.exists():
+        return {}
+    lines = path.read_text().splitlines()
+    if not lines or lines[0] != ALIAS_HEADER:
+        sys.exit(f"scope_to_ttl: {path} must start with the header {ALIAS_HEADER!r}")
+    known = {row[0] for row in ledger}
+    live = set(assigned.values())
+    aliases: dict[str, tuple[str, str, str]] = {}
+    for n, line in enumerate(lines[1:], start=2):
+        if not line.strip():
+            continue
+        cols = line.split("\t")
+        where = f"scope_to_ttl: {path}:{n}"
+        if len(cols) != 4 or not all(c.strip() for c in cols):
+            sys.exit(f"{where}: an alias needs a retired key, a successor, who decided, and why")
+        old, new, by, reason = (c.strip() for c in cols)
+        for k in (old, new):
+            if k not in known:
+                sys.exit(f"{where}: {k} is not in keys.tsv")
+        if old == new:
+            sys.exit(f"{where}: {old} cannot replace itself")
+        if old in live:
+            sys.exit(f"{where}: {old} is still live; only a retired key can be replaced")
+        if old in aliases:
+            sys.exit(f"{where}: {old} already has a successor ({aliases[old][0]})")
+        aliases[old] = (new, by, reason)
+    return aliases
+
+
 # ── emitting ──────────────────────────────────────────────────────────────────
 
 def esc(s: str) -> str:
@@ -363,7 +405,17 @@ def modality_of(text: str):
     return "MUST", False
 
 
-def emit(specs, skipped, assigned, retired, tree: str, repo: str, wanted):
+def emit(specs, skipped, assigned, retired, tree: str, repo: str, wanted, aliases=None):
+    aliases = aliases or {}
+    replaces: dict[str, list[str]] = {}
+    for old, (new, _by, _why) in aliases.items():
+        replaces.setdefault(new, []).append(old)
+
+    def lineage(key: str) -> str:
+        out = "".join(f"\n    dcterms:replaces scs:{o.lower()} ;" for o in sorted(replaces.get(key, [])))
+        if key in aliases:
+            out += f"\n    dcterms:isReplacedBy scs:{aliases[key][0].lower()} ;"
+        return out
     disciplines = sorted({slug(s.meta.get("type", "") or "unassigned") for s in specs} | {"unassigned"})
     imported_paths = {s.path for s in specs}
 
@@ -484,21 +536,26 @@ def emit(specs, skipped, assigned, retired, tree: str, repo: str, wanted):
 scs:{k.lower()} a rfc:NormativeStatement ;
     rfc:modality rfc:{mod} ;
     rfc:predicate "{esc(c_.text)}" ;
-    rdfs:label "{k}" ;{ticked}
+    rdfs:label "{k}" ;{ticked}{lineage(k)}
     au:discipline scs:discipline-{disc} ;
     au:rung au:R0 ;
     au:stalledOn "{esc(stall)}" .""")
 
     for key, docpath, _sha, first_seen in retired:
+        if key in aliases:
+            succ, by, why = aliases[key]
+            stall = f"retired: reworded; {by} recorded {succ} as its successor ({why})"
+        else:
+            stall = "retired: no current criterion in the source has this text at this path"
         c.append(f"""
 scs:{key.lower()} a rfc:NormativeStatement ;
     rfc:modality rfc:MUST ;
     rfc:predicate "RETIRED — the criterion this key named (first seen at {esc(first_seen)}) is no longer present in {esc(docpath)}. Tombstoned so the key is never reused." ;
-    rdfs:label "{key}" ;
+    rdfs:label "{key}" ;{lineage(key)}
     au:discipline scs:discipline-unassigned ;
     au:rung au:R0 ;
     au:demotedBy scs:retirement ;
-    au:stalledOn "retired: no current criterion in the source has this text at this path" .""")
+    au:stalledOn "{esc(stall)}" .""")
     if retired:
         c.append("""
 scs:retirement a au:Proposal ;
@@ -512,6 +569,7 @@ scs:retirement a au:Proposal ;
         "specifications": len(specs),
         "criteria": n_claims,
         "retired keys": len(retired),
+        "aliases": len(aliases),
         "modality unstated": n_unconfirmed,
         "unresolved related": unresolved,
         "skipped files": len(skipped),
@@ -559,8 +617,9 @@ def main() -> int:
     if not assigned:
         sys.exit("scope_to_ttl: parsed zero criteria — check --section against the specs' headings")
 
+    aliases = read_aliases(out / "aliases.tsv", [*ledger, *new_rows], assigned)
     disciplines_text, corpus_text, stats = emit(specs, skipped, assigned, retired, tree,
-                                                args.repo, wanted)
+                                                args.repo, wanted, aliases)
     ledger_text = LEDGER_HEADER + "".join("\t".join(r) + "\n" for r in [*ledger, *new_rows])
 
     if args.check:
