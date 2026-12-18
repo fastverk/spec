@@ -38,7 +38,7 @@ import kg.lint.LintCheck;
  */
 public final class KgMetrics {
 
-    private static final String RFC_PREFIX = "https://aion.savvi.io/ontology/rfc#";
+    private static final String RFC_PREFIX = "https://gnomon.sh/ontology/rfc#";
 
     public static void main(String[] args) throws Exception {
         boolean checkOnly = false;
@@ -402,7 +402,7 @@ public final class KgMetrics {
             "PREFIX rfc: <" + RFC_PREFIX + "> SELECT (COUNT(DISTINCT ?t) AS ?n) WHERE { ?t a rfc:Term }");
         int citedTerms = count(ds,
             "PREFIX rfc: <" + RFC_PREFIX + ">\n" +
-            "PREFIX claim: <https://aion.savvi.io/ontology/claims#>\n" +
+            "PREFIX claim: <https://gnomon.sh/ontology/claims#>\n" +
             "SELECT (COUNT(DISTINCT ?t) AS ?n) WHERE {\n" +
             "  ?t a rfc:Term ; rfc:name ?name .\n" +
             "  ?c a claim:Claim .\n" +

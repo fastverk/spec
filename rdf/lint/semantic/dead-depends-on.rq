@@ -5,7 +5,7 @@
 # tier: 3
 # rationale: "A live dependency should show up as some real cross-RFC link — A's rule cites B's diagnostic, A's term references B's entity, A's section :references B. If none of that exists, the dependsOn edge is editorial decoration, not a real semantic edge. Fix: either add the missing reference, or remove the edge."
 # ---
-PREFIX rfc: <https://aion.savvi.io/ontology/rfc#>
+PREFIX rfc: <https://gnomon.sh/ontology/rfc#>
 
 SELECT ?aId ?bId
 WHERE {

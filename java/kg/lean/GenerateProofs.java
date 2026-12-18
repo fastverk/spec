@@ -52,9 +52,9 @@ import kg.reasoner.llm.LlmTask;
  */
 public final class GenerateProofs {
 
-    private static final String RFC_NS = "https://aion.savvi.io/ontology/rfc#";
-    private static final String AXIOM_PREFIX = "https://aion.savvi.io/rfc/axiom/";
-    private static final String RULE_PREFIX = "https://aion.savvi.io/rfc/rule/";
+    private static final String RFC_NS = "https://gnomon.sh/ontology/rfc#";
+    private static final String AXIOM_PREFIX = "https://gnomon.sh/rfc/axiom/";
+    private static final String RULE_PREFIX = "https://gnomon.sh/rfc/rule/";
 
     private static final String SYSTEM_PROMPT = """
         You are a Lean 4 proof engineer for the Aion spec's audit \

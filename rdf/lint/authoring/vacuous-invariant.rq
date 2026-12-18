@@ -5,8 +5,8 @@
 # tier: 3
 # rationale: "This is the failure mode that costs the most and shows the least. 'Every reseller-brought sponsor is shared within cap' is trivially true if the grounding matched zero sponsors — a renamed column, a filter that silently excludes everything, a field that never existed. It is exactly a green build that tested nothing: same shape, same seduction, same consequence. The estate already refuses that in the merge gate; it must refuse it here. Two things are checked, because either alone leaves a hole: an evaluation MUST report a population at all (a missing count is not a zero count — it is an evaluation nobody can audit), and a population of zero MUST be recorded as au:Vacuous rather than au:Passes. Deliberately a GATE and not a measure: unlike an empty feasible envelope, which is a true finding about the world, a vacuous pass is never information — it is the absence of information wearing a number."
 # ---
-PREFIX rfc: <https://aion.savvi.io/ontology/rfc#>
-PREFIX au:  <https://aion.savvi.io/ontology/authoring#>
+PREFIX rfc: <https://gnomon.sh/ontology/rfc#>
+PREFIX au:  <https://gnomon.sh/ontology/authoring#>
 
 SELECT ?claim ?evaluation ?defect ?detail
 WHERE {

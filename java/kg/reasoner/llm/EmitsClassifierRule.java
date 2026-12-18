@@ -37,7 +37,7 @@ import org.apache.jena.rdf.model.Statement;
  */
 public final class EmitsClassifierRule implements LlmRule {
 
-    private static final String RFC_NS = "https://aion.savvi.io/ontology/rfc#";
+    private static final String RFC_NS = "https://gnomon.sh/ontology/rfc#";
 
     private final String model;
     private final int maxRulesPerCall;

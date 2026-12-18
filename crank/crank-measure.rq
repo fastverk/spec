@@ -1,7 +1,7 @@
 # Measure the graph after a predicted delta is applied — the *measure* stage of a
 # contract-bound crank. Shows the under-specified ai-insights leaf (RFC-0914)
 # densified from 1 claim to 3, and the corpus claim count grown, all still gated.
-PREFIX : <https://aion.savvi.io/ontology/rfc#>
+PREFIX : <https://gnomon.sh/ontology/rfc#>
 
 SELECT ?metric ?value WHERE {
   { SELECT ("claims (NormativeStatements)" AS ?metric) (COUNT(DISTINCT ?n) AS ?value)

@@ -361,14 +361,14 @@ Two consequences worth stating rather than discovering:
 - The Rust conformance tests are **written but not compiled**. The private crates
   401 in this environment and `protoc` is absent, which is the same hole CI has.
 - The OAuth flow has since been run end to end against the live deployment by a
-  `savvifi.com` account. ~~What is still unverified is the **refusal**: no sign-in
+  `example.org` account. ~~What is still unverified is the **refusal**: no sign-in
   has been attempted from outside the hosted domain, so `GOOGLE_ALLOWED_DOMAIN`
   is proved to admit and not yet proved to reject.~~ **The RULE is proved to
   reject as of #52's first PR** — `checkClaims` was lifted out of `exchangeCode`
   (which talks to Google's token endpoint first, and was why nothing could reach
   the rule) and `console/test/google.test.ts` runs every branch, including the
   case the module header exists for: a consumer Google account carrying
-  `ada@savvifi.com` as an alternate address and **no `hd`**, which `email` alone
+  `ada@example.org` as an alternate address and **no `hd`**, which `email` alone
   would have admitted. The unset allow-list is proved to throw rather than admit
   everybody.
 

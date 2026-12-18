@@ -176,7 +176,7 @@ Set these for **Production** and **Preview**:
 | `GOOGLE_CLIENT_ID` | from step 2 |
 | `GOOGLE_CLIENT_SECRET` | from step 2 |
 | `GOOGLE_REDIRECT_URI` | `https://<your-domain>/api/auth/callback` |
-| `GOOGLE_ALLOWED_DOMAIN` | `savvifi.com` |
+| `GOOGLE_ALLOWED_DOMAIN` | `example.org` |
 | `SPEC_READMODEL_DIR` | *(unset — this repository's corpus)*. A per-consumer deployment sets it; see `docs/consumer-onboarding.md` |
 | `SESSION_SECRET` | `openssl rand -hex 32` |
 
@@ -290,7 +290,7 @@ not reach the deployment and the console is read-only — it will say so in ever
 pane rather than letting the buttons appear to work.
 
 Then open the site. You should be redirected to `/signin`, sign in with a
-`savvifi.com` account, and land on Overview.
+`example.org` account, and land on Overview.
 
 ### What to try
 

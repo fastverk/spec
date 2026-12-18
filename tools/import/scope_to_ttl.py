@@ -426,8 +426,8 @@ def emit(specs, skipped, assigned, retired, tree: str, repo: str, wanted, aliase
 # would produce cross-discipline conflicts that are artifacts of the importer.
 
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix au:   <https://aion.savvi.io/ontology/authoring#> .
-@prefix scs:  <https://aion.savvi.io/corpus/scope#> .
+@prefix au:   <https://gnomon.sh/ontology/authoring#> .
+@prefix scs:  <https://gnomon.sh/corpus/scope#> .
 """]
     for disc in disciplines:
         d.append(f'scs:discipline-{disc} a au:Discipline ; rdfs:label "{esc(disc)}" .')
@@ -455,10 +455,10 @@ def emit(specs, skipped, assigned, retired, tree: str, repo: str, wanted, aliase
 # the text. Retired keys are tombstoned below, never dropped or reused.
 
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix rfc:     <https://aion.savvi.io/ontology/rfc#> .
-@prefix au:      <https://aion.savvi.io/ontology/authoring#> .
+@prefix rfc:     <https://gnomon.sh/ontology/rfc#> .
+@prefix au:      <https://gnomon.sh/ontology/authoring#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix scs:     <https://aion.savvi.io/corpus/scope#> .
+@prefix scs:     <https://gnomon.sh/corpus/scope#> .
 """]
 
     n_unconfirmed = 0

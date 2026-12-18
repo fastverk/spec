@@ -4,7 +4,7 @@
  * ⛔ THE DOMAIN CHECK IS `hd`, NOT THE EMAIL SUFFIX.
  *
  * `hd` is the Google Workspace hosted domain, asserted by Google in a signed ID
- * token. An email ending `@savvifi.com` is not the same fact: a consumer Google
+ * token. An email ending `@example.org` is not the same fact: a consumer Google
  * account can carry an arbitrary alternate address, and `email` alone would let
  * one in. Checking `hd` is checking that Google says this account belongs to the
  * Workspace. Both are checked, plus `email_verified`.
@@ -50,7 +50,7 @@ export function googleConfig(): GoogleConfig | null {
     throw new Error(
       "GOOGLE_ALLOWED_DOMAIN is unset. It fails closed on purpose — without it " +
         "any Google account could sign in and author permanent records. Set it to " +
-        "the Workspace domain, e.g. savvifi.com.",
+        "the Workspace domain, e.g. example.org.",
     );
   }
   return { clientId, clientSecret, redirectUri, allowedDomain };

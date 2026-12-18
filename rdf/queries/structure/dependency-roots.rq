@@ -11,7 +11,7 @@
 # Inverse view: roots (RFCs nothing depends on) typically include the most
 # foundational specs (terminology, type model, etc.).
 
-PREFIX rfc: <https://aion.savvi.io/ontology/rfc#>
+PREFIX rfc: <https://gnomon.sh/ontology/rfc#>
 
 SELECT ?rfcId ?title
 WHERE {

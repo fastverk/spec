@@ -6,8 +6,8 @@
 # rationale: "The raw claim table the requirement view and the term view both join against."
 # ---
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX rfc:  <https://aion.savvi.io/ontology/rfc#>
-PREFIX au:   <https://aion.savvi.io/ontology/authoring#>
+PREFIX rfc:  <https://gnomon.sh/ontology/rfc#>
+PREFIX au:   <https://gnomon.sh/ontology/authoring#>
 
 SELECT ?claim ?discipline ?modality ?rung ?quantity ?instrument ?defeasible ?predicate
 WHERE {

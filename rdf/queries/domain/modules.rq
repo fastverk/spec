@@ -9,8 +9,8 @@
 # ---
 # All modules and the PG schemas they own (if any).
 
-PREFIX d:   <https://aion.savvi.io/ontology/domain#>
-PREFIX rfc: <https://aion.savvi.io/ontology/rfc#>
+PREFIX d:   <https://gnomon.sh/ontology/domain#>
+PREFIX rfc: <https://gnomon.sh/ontology/rfc#>
 
 SELECT ?fqn ?ownsSchema ?summary ?rfcId
 WHERE {

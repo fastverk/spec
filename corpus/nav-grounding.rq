@@ -10,7 +10,7 @@
 # (2 of them) or derives, through corpus/derivations.ttl, back to one of those
 # axioms. Wired both as a readable tsv (sparql_query) and a zero-row gate
 # (sparql_query_test) over //corpus:nav_grounded.
-PREFIX rfc: <https://aion.savvi.io/ontology/rfc#>
+PREFIX rfc: <https://gnomon.sh/ontology/rfc#>
 
 SELECT ?claim ?predicate
 WHERE {

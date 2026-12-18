@@ -5,8 +5,8 @@
 @prefix dcterms:<http://purl.org/dc/terms/> .
 @prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
 @prefix prov:   <http://www.w3.org/ns/prov#> .
-@prefix :       <https://aion.savvi.io/ontology/rfc#> .
-@prefix rfc:    <https://aion.savvi.io/rfc/> .
+@prefix :       <https://gnomon.sh/ontology/rfc#> .
+@prefix rfc:    <https://gnomon.sh/rfc/> .
 
 # =============================================================================
 # Aion RFC Ontology (TBox) — v1
@@ -14,7 +14,7 @@
 # corpus can be loaded into a triplestore and reasoned over.
 # =============================================================================
 
-<https://aion.savvi.io/ontology/rfc> a owl:Ontology ;
+<https://gnomon.sh/ontology/rfc> a owl:Ontology ;
     rdfs:label "Aion RFC Ontology" ;
     dcterms:title "Aion RFC Ontology" ;
     dcterms:description "An ontology for the structural content of Aion RFC documents." ;

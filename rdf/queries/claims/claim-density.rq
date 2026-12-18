@@ -11,8 +11,8 @@
 # anchored to them. Highest-density sections are the load-bearing
 # constraint hotspots in the spec.
 
-PREFIX c:    <https://aion.savvi.io/ontology/claims#>
-PREFIX rfc:  <https://aion.savvi.io/ontology/rfc#>
+PREFIX c:    <https://gnomon.sh/ontology/claims#>
+PREFIX rfc:  <https://gnomon.sh/ontology/rfc#>
 
 SELECT ?rfcId ?secNum ?secTitle (COUNT(?cl) AS ?claims)
 WHERE {

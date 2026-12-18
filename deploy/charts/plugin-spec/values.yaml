@@ -1,7 +1,7 @@
 replicaCount: 1
 
-# ⚠ THIS FILE WAS STALE AGAINST WHAT IS DEPLOYED. It named the aion-dev ECR
-# (042825952740) and tag 0.6.2, while the live pod in the `fastverk` cluster runs
+# ⚠ THIS FILE WAS STALE AGAINST WHAT IS DEPLOYED. It named another account's ECR
+# (<AWS_ACCOUNT_ID>) and tag 0.6.2, while the live pod in the `fastverk` cluster runs
 # 491117466965.dkr.ecr.us-east-1.amazonaws.com/spec:<commit-sha>. Syncing the
 # chart as written would have moved the image BACKWARDS, across accounts, to a
 # tag that does not exist in the repository it would have pulled from.
@@ -71,7 +71,7 @@ sourceSync:
   # overrides it.
   #
   # ⛔ DO NOT RE-ADD `studio` HERE WITHOUT A RUNTIME CONSUMER. It was listed from
-  # #27 until 2026-08-12, pointing at gitlab.savvifi.com/platform/studio-nextjs
+  # #27 until 2026-08-12, pointing at a downstream application's repository
   # with `tokenSecret: studio-gitlab` — a secret that was never created. That is
   # not a soft failure: a missing secretKeyRef is CreateContainerConfigError, so
   # git-sync could not start, so the POD could not start, so no new version of

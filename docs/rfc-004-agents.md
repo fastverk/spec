@@ -390,7 +390,7 @@ in Phase 4 (§5).
 
 **Deployment.** One ECS Fargate task, 1 vCPU / 2 GB (sized for the JVM's warm
 Jena `Dataset`, not for the data — the corpus is 220 KB), us-east-1, image to the
-existing private ECR at `042825952740.dkr.ecr.us-east-1.amazonaws.com` named in
+existing private ECR at `<AWS_ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com` named in
 `deploy/charts/plugin-spec/values.yaml:4-9`. Public subnet, security group
 admitting only the front door; **no NAT gateway** (+$32.85/mo for nothing — the
 task has no outbound need). Deployed by a workflow modeled exactly on
@@ -702,7 +702,7 @@ quiet overclaim this whole repo exists to refuse.
 
 2. **Who reviews the Phase 1 binding batch?** 17 exact-match bindings need one
    named person's judgement, once.
-   *Default:* mmarshall@savvifi.com, since `SPEC_KERNEL_SUBS` is already his
+   *Default:* marsh@mthree.me, since `SPEC_KERNEL_SUBS` is already his
    problem.
 
 3. **Approval throughput.** Phase 5 will generate roughly 37 approvals. At three

@@ -15,8 +15,8 @@
 # population smaller than the violation count, and where the gate has a HAVING it
 # derives the count independently and reports disagreement. Review this file and
 # its gate together or not at all.
-PREFIX rfc: <https://aion.savvi.io/ontology/rfc#>
-PREFIX au:  <https://aion.savvi.io/ontology/authoring#>
+PREFIX rfc: <https://gnomon.sh/ontology/rfc#>
+PREFIX au:  <https://gnomon.sh/ontology/authoring#>
 SELECT ?claim
 WHERE {
   ?claim a rfc:NormativeStatement ; au:rung ?rung .

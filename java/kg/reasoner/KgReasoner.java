@@ -53,7 +53,7 @@ import kg.reasoner.llm.LlmRule;
  */
 public final class KgReasoner {
 
-    private static final String RFC_NS = "https://aion.savvi.io/ontology/rfc#";
+    private static final String RFC_NS = "https://gnomon.sh/ontology/rfc#";
     private static final String OWL_MICRO_TAG = "OWL-MICRO";
 
     static {
@@ -296,7 +296,7 @@ public final class KgReasoner {
     private static boolean isAionPredicate(Resource r) {
         if (r == null || r.isAnon()) return false;
         String iri = r.getURI();
-        return iri.startsWith("https://aion.savvi.io/");
+        return iri.startsWith("https://gnomon.sh/");
     }
 
     private static boolean isAionOrBlank(RDFNode node) {
@@ -304,7 +304,7 @@ public final class KgReasoner {
         Resource r = node.asResource();
         if (r.isAnon()) return true;
         String iri = r.getURI();
-        return iri.startsWith("https://aion.savvi.io/");
+        return iri.startsWith("https://gnomon.sh/");
     }
 
     // -----------------------------------------------------------------------
@@ -351,9 +351,9 @@ public final class KgReasoner {
         // is claimed by aion-claims, but aion-rfc.ttl uses it too). Force
         // explicit prefixes for the three ontology namespaces so the
         // inferred output is unambiguous.
-        to.setNsPrefix("rfco",   "https://aion.savvi.io/ontology/rfc#");
-        to.setNsPrefix("dom",    "https://aion.savvi.io/ontology/domain#");
-        to.setNsPrefix("claim",  "https://aion.savvi.io/ontology/claims#");
+        to.setNsPrefix("rfco",   "https://gnomon.sh/ontology/rfc#");
+        to.setNsPrefix("dom",    "https://gnomon.sh/ontology/domain#");
+        to.setNsPrefix("claim",  "https://gnomon.sh/ontology/claims#");
         if (!to.getNsPrefixMap().containsKey("rdf")) {
             to.setNsPrefix("rdf", "http://www.w3.org/1999/02/22-rdf-syntax-ns#");
         }

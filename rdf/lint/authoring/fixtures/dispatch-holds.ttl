@@ -14,9 +14,9 @@
 # would report six UNWITNESSED rows, correctly. envelope-conflict.ttl is the
 # fixture that exercises the gates.
 
-@prefix au:  <https://aion.savvi.io/ontology/authoring#> .
+@prefix au:  <https://gnomon.sh/ontology/authoring#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix fx:  <https://aion.savvi.io/fixture/dispatch-holds#> .
+@prefix fx:  <https://gnomon.sh/fixture/dispatch-holds#> .
 
 # -- live: the four branches --------------------------------------------------
 

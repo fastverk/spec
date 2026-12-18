@@ -7,8 +7,8 @@
 #   today, and is exactly what must not read as "no vacuous results found".
 # severity: error
 # ---
-PREFIX rfc: <https://aion.savvi.io/ontology/rfc#>
-PREFIX au:  <https://aion.savvi.io/ontology/authoring#>
+PREFIX rfc: <https://gnomon.sh/ontology/rfc#>
+PREFIX au:  <https://gnomon.sh/ontology/authoring#>
 SELECT ?evaluation
 WHERE {
   ?claim a rfc:NormativeStatement ; au:evaluatedBy ?evaluation .

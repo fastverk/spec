@@ -9,8 +9,8 @@
 # ---
 # All capabilities and their scopes (root | core | app | admin | webhook | ...).
 
-PREFIX d:   <https://aion.savvi.io/ontology/domain#>
-PREFIX rfc: <https://aion.savvi.io/ontology/rfc#>
+PREFIX d:   <https://gnomon.sh/ontology/domain#>
+PREFIX rfc: <https://gnomon.sh/ontology/rfc#>
 
 SELECT ?fqn ?scope ?summary ?rfcId
 WHERE {

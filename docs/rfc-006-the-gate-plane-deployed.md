@@ -205,8 +205,8 @@ gate name that is not in the suite (silently dropping it makes a typo read as a
 gate that passed).
 
 ✅ The stale-chart warning that stood here is resolved:
-`deploy/charts/plugin-spec/values.yaml` pointed at the **aion-dev** ECR
-(`042825952740`) while the live pod ran from fastverk's own (`491117466965`),
+`deploy/charts/plugin-spec/values.yaml` pointed at another account's ECR
+(`<AWS_ACCOUNT_ID>`) while the live pod ran from fastverk's own (`491117466965`),
 which would have moved the image backwards on the first sync. It now names
 fastverk's, with both image tags supplied by the deploying pipeline and
 `required` — an empty tag used to render `spec:` and fail in the cluster, which

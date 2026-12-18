@@ -6,9 +6,9 @@
 # The untyped-documents gate must count EXACTLY this one node: expect-untyped.rq.
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix fx:      <https://aion.savvi.io/fixture/documents#> .
+@prefix fx:      <https://gnomon.sh/fixture/documents#> .
 
 fx:studio-authz
     rdfs:label "Authentication & Authorization Requirements" ;
     dcterms:identifier "AuthRequirements.md" ;
-    dcterms:source "gitlab.savvifi.com/platform/studio-nextjs" .
+    dcterms:source "AuthRequirements.md" .

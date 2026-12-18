@@ -5,8 +5,8 @@
 # tier: 3
 # rationale: "Counterpart to //corpus:eg_measure for the authoring-era corpus. The rung histogram is the number that matters: RFC-002's ladder exists so that partial formalization is a legal, COUNTABLE state rather than an invisible one, and this query is where that count becomes a build artifact."
 # ---
-PREFIX rfc: <https://aion.savvi.io/ontology/rfc#>
-PREFIX au:  <https://aion.savvi.io/ontology/authoring#>
+PREFIX rfc: <https://gnomon.sh/ontology/rfc#>
+PREFIX au:  <https://gnomon.sh/ontology/authoring#>
 
 SELECT ?metric ?value
 WHERE {

@@ -30,7 +30,7 @@ public final class Search {
     public static Output.Result run(Dataset ds, String text) {
         String escaped = text.replace("\\", "\\\\").replace("\"", "\\\"");
         String q = """
-            PREFIX rfc: <https://aion.savvi.io/ontology/rfc#>
+            PREFIX rfc: <https://gnomon.sh/ontology/rfc#>
             PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
             SELECT DISTINCT ?subject ?cls ?rfcId ?field ?value WHERE {
               ?subject ?p ?value .

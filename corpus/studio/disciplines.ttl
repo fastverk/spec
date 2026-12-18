@@ -5,8 +5,8 @@
 # would produce cross-discipline conflicts that are artifacts of the importer.
 
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix au:   <https://aion.savvi.io/ontology/authoring#> .
-@prefix st:   <https://aion.savvi.io/corpus/studio#> .
+@prefix au:   <https://gnomon.sh/ontology/authoring#> .
+@prefix st:   <https://gnomon.sh/corpus/studio#> .
 
 st:identity a au:Discipline ; rdfs:label "organizations and identity" .
 st:platforms a au:Discipline ; rdfs:label "platforms and sponsors" .

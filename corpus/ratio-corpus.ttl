@@ -17,7 +17,7 @@
 # (~18 NormativeStatements, ~24 edges) — the well-formed skeleton. Crank-002
 # densifies toward the full 73 claims / 64 edges.
 
-@prefix :   <https://aion.savvi.io/ontology/rfc#> .
+@prefix :   <https://gnomon.sh/ontology/rfc#> .
 @prefix rc: <https://ratio.dev/corpus/> .
 
 # =============================================================================

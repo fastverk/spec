@@ -20,10 +20,10 @@
 
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
-@prefix rfc:     <https://aion.savvi.io/ontology/rfc#> .
-@prefix au:      <https://aion.savvi.io/ontology/authoring#> .
+@prefix rfc:     <https://gnomon.sh/ontology/rfc#> .
+@prefix au:      <https://gnomon.sh/ontology/authoring#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix st:      <https://aion.savvi.io/corpus/studio#> .
+@prefix st:      <https://gnomon.sh/corpus/studio#> .
 
 # Typed rfc:Document under the rfc:PlainDocument profile (rdf/ontology/aion-rfc.ttl):
 # the rfcId is the identifier the source already carries, not a minted RFC
@@ -38,7 +38,7 @@ st:studio-authz a rfc:Document ;
     rfc:title "Authentication & Authorization Requirements" ;
     rdfs:label "Authentication & Authorization Requirements" ;
     dcterms:identifier "AuthRequirements.md" ;
-    dcterms:source "gitlab.savvifi.com/platform/studio-nextjs" .
+    dcterms:source "AuthRequirements.md" .
 
 
 st:auth-1 a rfc:NormativeStatement ;

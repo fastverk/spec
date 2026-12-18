@@ -1,6 +1,6 @@
 # The dependsOn edges the transitive-reduction pass removes: each is implied by a
 # longer path, so dropping it preserves the transitive closure (reachability).
-PREFIX : <https://aion.savvi.io/ontology/rfc#>
+PREFIX : <https://gnomon.sh/ontology/rfc#>
 
 SELECT DISTINCT ?from ?to ?via WHERE {
   ?a :dependsOn ?c .

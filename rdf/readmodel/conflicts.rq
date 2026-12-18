@@ -6,8 +6,8 @@
 # rationale: "RFC-002 §7 keeps UNRESOLVED a measure rather than a gate, so `open` is a legitimate steady state and the board must be able to show it. `state` is DERIVED here (a conflict with no au:Resolution is open) rather than stored, so a resolution cannot be asserted without a Resolution node."
 # ---
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX rfc:  <https://aion.savvi.io/ontology/rfc#>
-PREFIX au:   <https://aion.savvi.io/ontology/authoring#>
+PREFIX rfc:  <https://gnomon.sh/ontology/rfc#>
+PREFIX au:   <https://gnomon.sh/ontology/authoring#>
 
 SELECT ?conflict ?kind ?quantity ?owner ?resolution ?outcome
        (GROUP_CONCAT(DISTINCT ?discLabel; separator=" x ") AS ?disciplines)

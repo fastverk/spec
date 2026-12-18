@@ -11,7 +11,7 @@
 # say "extends: A" (or dependsOn: A), the relationship is asymmetric and
 # probably a documentation bug.
 
-PREFIX rfc: <https://aion.savvi.io/ontology/rfc#>
+PREFIX rfc: <https://gnomon.sh/ontology/rfc#>
 
 SELECT ?aId ?bId ?missingDirection
 WHERE {

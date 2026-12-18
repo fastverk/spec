@@ -6,7 +6,7 @@
 #   three-valued: the gate is green today having examined nothing.
 # severity: error
 # ---
-PREFIX au: <https://aion.savvi.io/ontology/authoring#>
+PREFIX au: <https://gnomon.sh/ontology/authoring#>
 SELECT ?quantity
 WHERE {
   ?quantity a au:Quantity .

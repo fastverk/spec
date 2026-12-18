@@ -10,8 +10,8 @@
 # Transitive dependency closure — all RFCs upstream of a given RFC.
 # Edit the ?target binding to query a different RFC.
 
-PREFIX rfc:   <https://aion.savvi.io/ontology/rfc#>
-PREFIX rfcid: <https://aion.savvi.io/rfc/>
+PREFIX rfc:   <https://gnomon.sh/ontology/rfc#>
+PREFIX rfcid: <https://gnomon.sh/rfc/>
 
 SELECT DISTINCT ?upstreamId ?title
 WHERE {

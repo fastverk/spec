@@ -1,6 +1,6 @@
 # The compression the template collapse buys: 7 canonical template bodies
 # parametrize all 16 components (the recoverable symmetry S, as MDL).
-PREFIX :    <https://aion.savvi.io/ontology/rfc#>
+PREFIX :    <https://gnomon.sh/ontology/rfc#>
 PREFIX rcx: <https://ratio.dev/corpus/ext#>
 
 SELECT ?metric ?value WHERE {

@@ -11,7 +11,7 @@
 # Pulls the value field which carries the phase classification for
 # Enforcement claims. Surfaces which constraints are caught when.
 
-PREFIX c: <https://aion.savvi.io/ontology/claims#>
+PREFIX c: <https://gnomon.sh/ontology/claims#>
 
 SELECT ?phase (COUNT(?cl) AS ?n)
 WHERE {

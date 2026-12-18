@@ -6,7 +6,7 @@
 # inferred: false
 # rationale: "Without a premise/conclusion schema, a Derivation citing the rule cannot be machine-verified. The :premisePattern is a SPARQL graph fragment describing the shape of valid premises; :conclusionPattern describes the conclusion's shape. Promotes from warning to error in PR-3+ once Derivations exist and the schema-validator is wired into kg_lint. This check is the structural counterpart of inference-rule-mechanized (which surfaces missing Lean proofs)."
 # ---
-PREFIX rfc: <https://aion.savvi.io/ontology/rfc#>
+PREFIX rfc: <https://gnomon.sh/ontology/rfc#>
 
 SELECT ?rule ?label ?missing
 WHERE {

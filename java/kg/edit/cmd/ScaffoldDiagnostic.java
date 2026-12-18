@@ -39,8 +39,8 @@ import kg.edit.WriteOps;
  */
 public final class ScaffoldDiagnostic {
 
-    private static final String RFC_NS = "https://aion.savvi.io/ontology/rfc#";
-    private static final String RFC_INST = "https://aion.savvi.io/rfc/";
+    private static final String RFC_NS = "https://gnomon.sh/ontology/rfc#";
+    private static final String RFC_INST = "https://gnomon.sh/rfc/";
     private static final List<String> SEVERITIES =
         List.of("Fatal", "Error", "Warning", "Info", "Defect");
 

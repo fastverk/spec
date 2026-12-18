@@ -72,7 +72,7 @@ Usage:
         --source /path/to/AuthRequirements.md --out corpus/studio
 
     GITLAB_TOKEN=... python3 tools/import/authreq_to_ttl.py --check \\
-        --source https://gitlab.savvifi.com/platform/studio-nextjs/AuthRequirements.md \\
+        --source https://<forge>/<group>/<repo>/AuthRequirements.md \\
         --out corpus/studio
 """
 
@@ -228,8 +228,8 @@ def main() -> int:
 # would produce cross-discipline conflicts that are artifacts of the importer.
 
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix au:   <https://aion.savvi.io/ontology/authoring#> .
-@prefix st:   <https://aion.savvi.io/corpus/studio#> .
+@prefix au:   <https://gnomon.sh/ontology/authoring#> .
+@prefix st:   <https://gnomon.sh/corpus/studio#> .
 """]
     for key in seen_sections:
         slug, label = SECTIONS.get(key, (key.replace(".", "-"), key))
@@ -260,10 +260,10 @@ def main() -> int:
 
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
-@prefix rfc:     <https://aion.savvi.io/ontology/rfc#> .
-@prefix au:      <https://aion.savvi.io/ontology/authoring#> .
+@prefix rfc:     <https://gnomon.sh/ontology/rfc#> .
+@prefix au:      <https://gnomon.sh/ontology/authoring#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix st:      <https://aion.savvi.io/corpus/studio#> .
+@prefix st:      <https://gnomon.sh/corpus/studio#> .
 
 # Typed rfc:Document under the rfc:PlainDocument profile (rdf/ontology/aion-rfc.ttl):
 # the rfcId is the identifier the source already carries, not a minted RFC
@@ -278,7 +278,7 @@ st:studio-authz a rfc:Document ;
     rfc:title "Authentication & Authorization Requirements" ;
     rdfs:label "Authentication & Authorization Requirements" ;
     dcterms:identifier "AuthRequirements.md" ;
-    dcterms:source "gitlab.savvifi.com/platform/studio-nextjs" .
+    dcterms:source "AuthRequirements.md" .
 """]
 
     for cid, sec, text in claims:

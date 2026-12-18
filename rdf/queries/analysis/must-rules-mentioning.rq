@@ -10,7 +10,7 @@
 # All MUST rules across the corpus mentioning a specific term.
 # Edit the FILTER below to change the search term.
 
-PREFIX rfc:  <https://aion.savvi.io/ontology/rfc#>
+PREFIX rfc:  <https://gnomon.sh/ontology/rfc#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT ?rfcId ?secNum ?modality ?predicate

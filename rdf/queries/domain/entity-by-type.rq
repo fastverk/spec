@@ -9,12 +9,12 @@
 # ---
 # Domain-entity counts by type — Phase 2 inventory.
 
-PREFIX d: <https://aion.savvi.io/ontology/domain#>
+PREFIX d: <https://gnomon.sh/ontology/domain#>
 
 SELECT ?type (COUNT(?e) AS ?n)
 WHERE {
   ?e a ?type .
-  FILTER(STRSTARTS(STR(?type), "https://aion.savvi.io/ontology/domain#"))
+  FILTER(STRSTARTS(STR(?type), "https://gnomon.sh/ontology/domain#"))
 }
 GROUP BY ?type
 ORDER BY DESC(?n)

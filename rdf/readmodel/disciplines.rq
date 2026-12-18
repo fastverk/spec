@@ -6,8 +6,8 @@
 # rationale: "The number the whole system exists to move. A discipline whose claims are all R0 reads 100% dark, which is the honest posture on import."
 # ---
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX rfc:  <https://aion.savvi.io/ontology/rfc#>
-PREFIX au:   <https://aion.savvi.io/ontology/authoring#>
+PREFIX rfc:  <https://gnomon.sh/ontology/rfc#>
+PREFIX au:   <https://gnomon.sh/ontology/authoring#>
 
 SELECT ?discipline ?steward
        (COUNT(DISTINCT ?claim) AS ?claims)

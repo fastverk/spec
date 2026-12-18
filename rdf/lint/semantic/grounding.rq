@@ -6,7 +6,7 @@
 # inferred: false
 # rationale: "The grounding check is the centerpiece of the proof-system audit. A theorem without a derivation path is an unjustified claim — the spec asserts it but supplies no reason. Backward-chained: starts from each proposition (NormativeStatement, explicit :Theorem, eventually :Claim/:Invariant) and walks :derivedVia/:premise upstream looking for an Axiom. Enters at warning during corpus backfill (PR-4+ uses kg_normalize to extract :derivedVia from prose); promotes to error once coverage stabilizes near 100%. We enumerate proposition classes directly rather than using rdfs:subClassOf because the OWL reasoner's reified-statement housekeeping introduced byte-instability in the inferred graph; explicit enumeration is deterministic and the union grows by hand as new proposition classes appear."
 # ---
-PREFIX rfc: <https://aion.savvi.io/ontology/rfc#>
+PREFIX rfc: <https://gnomon.sh/ontology/rfc#>
 
 SELECT ?theorem ?rfcId
 WHERE {

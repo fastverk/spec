@@ -10,8 +10,8 @@
 # Invariants from the §Invariants section of each RFC, with their
 # enforcement mode (compile-time, runtime, RLS, DB-trigger, etc.).
 
-PREFIX d:   <https://aion.savvi.io/ontology/domain#>
-PREFIX rfc: <https://aion.savvi.io/ontology/rfc#>
+PREFIX d:   <https://gnomon.sh/ontology/domain#>
+PREFIX rfc: <https://gnomon.sh/ontology/rfc#>
 
 SELECT ?rfcId ?summary ?enforcedBy
 WHERE {

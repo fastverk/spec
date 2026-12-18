@@ -21,7 +21,7 @@
 # (expect_untyped_detected counts exactly one row) and the typed corpora
 # (documents_clean returns none).
 
-PREFIX rfc:     <https://aion.savvi.io/ontology/rfc#>
+PREFIX rfc:     <https://gnomon.sh/ontology/rfc#>
 PREFIX dcterms: <http://purl.org/dc/terms/>
 
 SELECT ?doc (GROUP_CONCAT(DISTINCT REPLACE(STR(?signal), "^.*[#/]", ""); separator=", ") AS ?signals)

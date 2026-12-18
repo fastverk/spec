@@ -9,7 +9,7 @@
 # ---
 # Distribution of claims across the 20 claim kinds.
 
-PREFIX c:    <https://aion.savvi.io/ontology/claims#>
+PREFIX c:    <https://gnomon.sh/ontology/claims#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT ?kind (COUNT(?cl) AS ?n) WHERE {

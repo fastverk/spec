@@ -6,8 +6,8 @@
 # rationale: "A conflict with no witness is a claim, not a conflict — RFC-002 §7's conflict-hygiene gate fails an unwitnessed one. This is what the witness panel renders to show WHY two claims cannot both hold."
 # ---
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX rfc:  <https://aion.savvi.io/ontology/rfc#>
-PREFIX au:   <https://aion.savvi.io/ontology/authoring#>
+PREFIX rfc:  <https://gnomon.sh/ontology/rfc#>
+PREFIX au:   <https://gnomon.sh/ontology/authoring#>
 
 SELECT ?conflict ?quantity ?unit ?party ?discipline ?modality ?boundKind ?boundValue ?guard ?defeasible
 WHERE {

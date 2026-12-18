@@ -51,7 +51,7 @@ import kg.Loader;
  */
 public final class ProvenBySyncCheck {
 
-    private static final String RFC_NS = "https://aion.savvi.io/ontology/rfc#";
+    private static final String RFC_NS = "https://gnomon.sh/ontology/rfc#";
 
     public static void main(String[] args) throws IOException {
         Path kgRoot = Loader.resolveKgRoot();

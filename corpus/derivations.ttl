@@ -20,7 +20,7 @@
 # is justified by the regulatory premises it presupposes, each itself an
 # axiom or a grounded claim.
 
-@prefix rfc:  <https://aion.savvi.io/ontology/rfc#> .
+@prefix rfc:  <https://gnomon.sh/ontology/rfc#> .
 @prefix rc:   <https://ratio.dev/corpus/> .
 @prefix rcx:  <https://ratio.dev/corpus/ext#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .

@@ -6,8 +6,8 @@
 # rationale: "RFC-002's ladder — a claim stalls with a NAMED blocker (au:stalledOn), never silently. Ordered by how many claims wait on the same blocker, which is what makes this a work queue rather than a list."
 # ---
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX rfc:  <https://aion.savvi.io/ontology/rfc#>
-PREFIX au:   <https://aion.savvi.io/ontology/authoring#>
+PREFIX rfc:  <https://gnomon.sh/ontology/rfc#>
+PREFIX au:   <https://gnomon.sh/ontology/authoring#>
 
 SELECT ?claim ?rung ?discipline ?stalledOn
        (COUNT(DISTINCT ?dependent) AS ?dependents)

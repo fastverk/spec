@@ -191,7 +191,7 @@ spec:
         # PER-REPO CREDENTIALS. A repo entry may name its own `tokenSecret` /
         # `tokenKey`, which is what lets the estate span forges: the default
         # token is GitHub's `build-runner-github`, and a repo on
-        # gitlab.savvifi.com carries its own instead. Previously one token
+        # gitlab.example.com carries its own instead. Previously one token
         # covered everything, which meant everything had to live on one forge —
         # and Studio, whose requirements this plugin now indexes, does not.
         #

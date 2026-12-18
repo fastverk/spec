@@ -10,7 +10,7 @@
 # Dangling cross-references — RFC links that point at non-existent RFCs.
 # Catches typos and stale references in Linked References sections.
 
-PREFIX rfc: <https://aion.savvi.io/ontology/rfc#>
+PREFIX rfc: <https://gnomon.sh/ontology/rfc#>
 
 SELECT ?fromId ?relation ?targetUri
 WHERE {

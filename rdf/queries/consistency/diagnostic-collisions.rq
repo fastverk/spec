@@ -10,7 +10,7 @@
 # Diagnostic-code collisions across RFCs — finds real defects where
 # two RFCs both claim the same diagnostic code (a defect detector).
 
-PREFIX rfc: <https://aion.savvi.io/ontology/rfc#>
+PREFIX rfc: <https://gnomon.sh/ontology/rfc#>
 
 SELECT ?code (GROUP_CONCAT(DISTINCT ?rfcId; separator=", ") AS ?rfcs)
 WHERE {

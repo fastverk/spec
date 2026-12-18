@@ -30,7 +30,7 @@ import org.apache.jena.shacl.validation.ReportEntry;
  * args: shapes.ttl aion-rfc.ttl plain-document.ttl document-profile-violations.ttl
  */
 public final class AdversarialShapeCheck {
-  static final String FX = "https://aion.savvi.io/fixture/documents#";
+  static final String FX = "https://gnomon.sh/fixture/documents#";
 
   public static void main(String[] args) {
     if (args.length != 4) {

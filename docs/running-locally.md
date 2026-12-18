@@ -29,7 +29,7 @@ pnpm install
 # (Cloudflare Access in production) so writes have someone to be attributed to — invariant ⑤ is that
 # nothing is attributed to nobody, and without this every write is refused
 # rather than recorded anonymously.
-export SPEC_AUTHOR='you@savvifi.com'
+export SPEC_AUTHOR='you@example.org'
 
 # The append-only log, as a file. Point this at a scratch path, NOT at
 # logs/proposals.jsonl — that file is committed and gated, and the promotion

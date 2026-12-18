@@ -9,7 +9,7 @@
 # ---
 # Modality breakdown — count of normative rules by RFC 2119 modality.
 
-PREFIX rfc:  <https://aion.savvi.io/ontology/rfc#>
+PREFIX rfc:  <https://gnomon.sh/ontology/rfc#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT ?modality (COUNT(?r) AS ?n)

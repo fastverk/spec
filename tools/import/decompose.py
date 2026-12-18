@@ -104,9 +104,9 @@ def main() -> int:
 # from here by construction.
 
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix rfc:  <https://aion.savvi.io/ontology/rfc#> .
-@prefix au:   <https://aion.savvi.io/ontology/authoring#> .
-@prefix st:   <https://aion.savvi.io/corpus/studio#> .
+@prefix rfc:  <https://gnomon.sh/ontology/rfc#> .
+@prefix au:   <https://gnomon.sh/ontology/authoring#> .
+@prefix st:   <https://gnomon.sh/corpus/studio#> .
 
 st:decomposition a au:Proposal ;
     au:proposalId "p:studio-authz-decomposition" ;

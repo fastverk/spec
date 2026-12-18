@@ -63,9 +63,9 @@ import kg.Loader;
  */
 public final class CorpusToLean {
 
-    private static final String RFC_NS = "https://aion.savvi.io/ontology/rfc#";
-    private static final String AXIOM_PREFIX = "https://aion.savvi.io/rfc/axiom/";
-    private static final String RULE_PREFIX = "https://aion.savvi.io/rfc/rule/";
+    private static final String RFC_NS = "https://gnomon.sh/ontology/rfc#";
+    private static final String AXIOM_PREFIX = "https://gnomon.sh/rfc/axiom/";
+    private static final String RULE_PREFIX = "https://gnomon.sh/rfc/rule/";
 
     public static void main(String[] args) throws IOException {
         boolean checkOnly = false;
