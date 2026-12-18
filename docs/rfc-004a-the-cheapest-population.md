@@ -20,11 +20,11 @@ numbers.**
 integration:
 
 ```
-studio-nextjs CI  ──POST /api/evaluation──▶  console  ──▶  spec.evaluation_log
+lending-web CI  ──POST /api/evaluation──▶  console  ──▶  spec.evaluation_log
    one SQL count                                            (append-only)
 ```
 
-AUTH-24 stops reading `— / NOT-EVALUATED` and starts reading
+LEND-2 stops reading `— / NOT-EVALUATED` and starts reading
 **"1,412 records, undecided"**, which is the sentence this repo was built to make
 possible.
 
@@ -39,14 +39,14 @@ and conflating them is what makes the adapter look expensive.
 | `Evaluate` | "resolve this `Grounding`, run this `Check`, and decide the predicate" | **a lot** — both types come from `invariant.proto` |
 
 So the shoehorning risk is real and it lives entirely in `Evaluate`. RFC-004 §4.2
-already declines it: 25 of Studio's 69 predicates use implication or lattice
-language and none carries a numeric threshold, so `Evaluate` for AUTH-24 is a
-decision procedure over Studio's authorization lattice — a research project, not
-an endpoint.
+already declines it: a large share of a real product's authorization predicates
+use implication or lattice language and none carries a numeric threshold, so
+`Evaluate` for such a claim is a decision procedure over the consumer's
+authorization lattice — a research project, not an endpoint.
 
 **Ship `Probe`, never ship `Evaluate`.** Everything then lands on `Examined`:
 measured, undecided. That is the honest state, it is what `OUTCOME_EXAMINED`
-exists for, and its price is stated in RFC-004 §4.2 — no Studio requirement can
+exists for, and its price is stated in RFC-004 §4.2 — no consumer requirement can
 ever read "Enforced". A column of real numbers beats a column of em dashes.
 
 And the direction of travel is worth naming: a locator is written by *your*
@@ -60,13 +60,13 @@ Verified against `console/lib/evaluation.ts` and `console/app/api/evaluation/rou
 ```jsonc
 POST /api/evaluation
 {
-  "claim":             "auth-24",         // REQUIRED — an evaluation of nothing is not a measurement
-  "implementation":    "studio-nextjs",   // REQUIRED — the same claim can pass in one product and be
+  "claim":             "lend-2",          // REQUIRED — an evaluation of nothing is not a measurement
+  "implementation":    "lending-web",     // REQUIRED — the same claim can pass in one product and be
                                           //            ungroundable in another; an unattributed count
                                           //            cannot tell you which
   "outcome":           "Examined",        // Passes | Fails | Examined | Vacuous | CannotBeGrounded
   "population":        1412,              // integer; REQUIRED for Passes/Fails/Examined
-  "project":           "studio",          // optional
+  "project":           "lending",         // optional
   "query_fingerprint": "sha256:9f2c1a…",  // optional, and the thing that makes a count reproducible
   "detail":            ""                 // optional, failure case only — not evidence
 }
@@ -119,7 +119,7 @@ Two rules ride on it, both enforced before anything is appended:
   `SELECT count(*)` did not make one. The rule lives in the shared conformance
   cases (`conformance/evaluation_cases.json`), so the Rust door says the same.
 - **A credential reports for the implementation it names, and no other.** A
-  token issued for `studio-nextjs` posting against `implementation: "ampere"`
+  token issued for `lending-web` posting against `implementation: "ampere"`
   is a 403, not a rewrite.
 
 And a presented credential is judged, never ignored: an `Authorization` header
@@ -141,11 +141,11 @@ reachable — which is the point: spec never sees the database, only the number.
 
 ```sh
 # Your SQL, your pool, your credentials. Only the count leaves.
-POP=$(psql "$DATABASE_URL" -X -A -t -c "$(cat checks/auth-24.sql)")
+POP=$(psql "$DATABASE_URL" -X -A -t -c "$(cat checks/lend-2.sql)")
 
 SPEC_CONSOLE_URL=https://spec.example.com SPEC_EVALUATION_TOKEN=… \
-node post_evaluation.mjs --claim auth-24 --implementation studio-nextjs \
-    --project studio --population "$POP" --sql-file checks/auth-24.sql
+node post_evaluation.mjs --claim lend-2 --implementation lending-web \
+    --project lending --population "$POP" --sql-file checks/lend-2.sql
 ```
 
 What it sends is §3's body: the claim, the implementation, the count, and
@@ -161,8 +161,8 @@ term ids, no rungs. A list of `(claim, SQL)` pairs and one POST.
 
 ## 6. What this does not get you
 
-- **No candidate readings.** The "three fields could mean *a sponsor they
-  brought*, and they disagree by 47 sponsors" conversation needs `Probe`, because
+- **No candidate readings.** The "three fields could mean *a patron they
+  referred*, and they disagree by 47 patrons" conversation needs `Probe`, because
   it needs counts for readings nobody has committed to yet. This job only counts
   a reading already chosen.
 - **No examples.** `DisplayExample` is transit-only and exists for that same

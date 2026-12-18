@@ -13,12 +13,12 @@ request was for eve agents; the goal is a useful app. Those are not the same
 thing, and the evidence says the shortest path to the second does not start with
 the first. State it once, plainly, then get on with the plan.
 
-Studio's numbers, read off the committed read model at
+The consumer's numbers, read off the committed read model at
 `corpus:0e06b2f9fd1047a1`: **69 requirements, 0 evaluated, every one carrying
 `population "—"` and `outcome "NOT-EVALUATED"`** (`services/spec/readmodel/requirements.json`).
 **107 term rows over 60 distinct surfaces, 0 bound, 0 retired**
 (`services/spec/readmodel/terms.json`). **Both append-only logs are 0 bytes**
-(`wc -l logs/*.jsonl`). `corpus/studio/proposals.ttl` is 22 lines of header. The
+(`wc -l logs/*.jsonl`). `corpus/lending/proposals.ttl` is 22 lines of header. The
 grounding page currently reads **"60 not pinned down · 60 total"**
 (`console/app/grounding/GroundingClient.tsx:39-45` groups holes by surface, not
 by row) above an alert that says *"No grounding adapter is answering."*
@@ -45,7 +45,7 @@ with `revalidate = 0`; `console/lib/evaluated.ts:63-65` overwrites `population`
 and `outcome` on the requirement row; `console/lib/overlay.ts` `applyTerms` sets
 `bound_to` and `open`. One authenticated `POST /api/evaluation` — a deployed,
 correct, authenticated route whose only mention anywhere in `console/app` is its
-own `route.ts` — changes AUTH-24 from `— / NOT-EVALUATED` to **"1,412 records,
+own `route.ts` — changes LEND-2 from `— / NOT-EVALUATED` to **"1,412 records,
 undecided"** (`console/lib/evaluated.ts:113-116`) on the next page load. No
 service, no promotion, no redeploy.
 
@@ -54,8 +54,8 @@ where a machine genuinely cannot decide: **choosing between three readings of a
 word that differ by 47 records.**
 
 **Assumption this plan runs under:** The operator wants the app useful to a product
-owner within one quarter, and is willing to spend a Studio engineer's time on a
-Probe endpoint. If Studio cannot fund that, stop after Phase 2 — everything after
+owner within one quarter, and is willing to spend a consumer engineer's time on a
+Probe endpoint. If the consumer cannot fund that, stop after Phase 2 — everything after
 it is scaffolding around a count that will never arrive.
 
 ---
@@ -65,15 +65,15 @@ it is scaffolding around a count that will never arrive.
 ```
   CUSTOMER ENVIRONMENT                VERCEL (one project, one deploy)
   ─────────────────────               ────────────────────────────────
-  studio-nextjs                       console/            (EXISTS)
+  lending-web                         console/            (EXISTS)
    ├ POST /api/spec/probe    ◀──────── /api/ground/[...path]  (EXISTS, dead)
    ├ POST /api/spec/evaluate           /api/proposal/op       (EXISTS, 1 caller)
    └ GET  /api/spec/health             /api/evaluation        (EXISTS, 0 callers)
-     (holds Studio's DB credential;    /api/overlay           (EXISTS, live)
+     (holds consumer DB credential;    /api/overlay           (EXISTS, live)
       spec holds none)                 /api/derive            (Phase 6 only)
         ▲                             console/agent/     (Phase 5)
         │ x-vercel-oidc-token          ├ grounding-interviewer
-        │ aud = studio host            └ drift-watch      (Phase 6)
+        │ aud = consumer host          └ drift-watch      (Phase 6)
         │                                mounted by withEve() at /eve/v1/*
         │                                     │
   ══════╪═════════════════════════════════════╪══════════════════════
@@ -89,7 +89,7 @@ it is scaffolding around a count that will never arrive.
    ├ //rdf:authoring_gates.bzl     4 gates + 4 measures  ← Phase 4 repairs
    ├ //conformance:conformance_test   evaluation + overlay + STALL (Phase 2)
    ├ //tools/readmodel:emit           derived stall lands here (Phase 2)
-   └ //corpus/studio:proposals_ttl_matches_the_log
+   └ //corpus/lending:proposals_ttl_matches_the_log
 
   AWS FARGATE — nothing, until §4's trigger condition fires.
 ```
@@ -128,14 +128,14 @@ a job only where a deterministic script demonstrably loses.**
 
 ### 3.0 What the script wins, measured
 
-Of Studio's 60 surfaces:
+Of the consumer's 60 surfaces:
 
 | class | surfaces | rows | how a script disposes of it |
 |---|---:|---:|---|
-| colon-form permission tokens (`sponsor:edit`, `deploy:*`, …) | 8 | 38 | exact match against Studio's permission enum |
+| colon-form permission tokens (`hold:place`, `renew:*`, …) | 8 | 38 | exact match against the consumer's permission enum |
 | decomposer noise (`or`, `act`, `rule, not rows`, `deletion`, `intersected`, `at issue time`) | 6 | 6 | `retractTerm` — "this is not a term" |
-| identifier-shaped (`team_memberships`, `sponsor_grants.created_by_id`, `/dev/login`, …) | 9 | 9 | exact match against the schema catalog |
-| **residual — judgement** (`public`, `admin`, `org admins`, `operator admin`, `reseller agreement`, `two-level hierarchy`, …) | **37** | **54** | somebody has to decide |
+| identifier-shaped (`patrons`, `holds.created_by_id`, `/dev/login`, …) | 9 | 9 | exact match against the schema catalog |
+| **residual — judgement** (`public`, `admin`, `org admins`, `branch librarian`, `partner agreement`, `two-level hierarchy`, …) | **37** | **54** | somebody has to decide |
 
 All 38 colon-form rows come from `term_source: "code-span"` — the author's own
 backticks (`tools/import/decompose.py` reads terms off markup and nothing else).
@@ -143,7 +143,7 @@ Exact string matching over an author's deliberate code span is not a task an LLM
 improves. It is replayable, fingerprintable, free, and structurally incapable of
 inventing a count. **23 of 60 surfaces and 53 of 107 rows go to a script**, and
 that fully disposes of **14 of the 46 decomposed requirements — including
-AUTH-24, whose only two terms are `sponsor:edit` and `deploy:*`.**
+LEND-2, whose only two terms are `hold:place` and `renew:*`.**
 
 That is the answer to "is an agent the right tool" for the majority of the named
 work: **no, and the script ships first.** The script is not an agent in
@@ -153,16 +153,16 @@ rows, honestly attributed.
 
 ### 3.1 `console/agent/grounding-interviewer/` — Phase 5
 
-**Job.** The 37 residual surfaces. For `public`, Studio's schema plausibly offers
-`organizations.visibility = 'public'`, `sponsor_grants.public = true`, and a
-`public_sponsor_permissions` column; those are three different populations and
+**Job.** The 37 residual surfaces. For `public`, a consumer's schema plausibly offers
+`organizations.visibility = 'public'`, `items.public = true`, and a
+`public_item_permissions` column; those are three different populations and
 choosing between them is a statement about the business. The agent runs the
 probe, presents the readings with their counts, and parks.
 
 **Deterministic alternative considered:** a ranked candidate list rendered in the
 grounding page with no model at all. It loses on exactly one thing — the residual
 surfaces are the ones where the *right question* is not obvious from the schema
-(`reseller agreement`, `two-level hierarchy`, `Lifecycle management` are not
+(`partner agreement`, `two-level hierarchy`, `Lifecycle management` are not
 columns), and an interview that reads the requirement's prose and proposes
 candidate locators is genuinely language work. That is a narrow win over a
 dropdown, and it is the only win claimed.
@@ -211,7 +211,7 @@ existing refusal tests `population > 0`, never provenance
 **Examples never reach the agent.** `probe_term` strips `examples` inside
 `execute()`, not via `toModelOutput`. `toModelOutput` projects what the *model*
 sees; the durable workflow checkpoints the tool's actual return value so it can
-replay a resumed run, so an un-stripped result puts Studio's customer rows at
+replay a resumed run, so an un-stripped result puts the consumer's customer rows at
 rest in Vercel Workflow storage — inside spec's own plane, where
 `//proto/spec/v1:data_boundary_test` cannot see them. The browser fetches
 examples directly from `POST /api/ground/probe` for rendering. This is the only
@@ -259,7 +259,7 @@ that cannot ask is a drift finding nobody acts on.
 
 **Deterministic alternative considered — and it wins for the detection half.** A
 cron job that re-probes and diffs needs no model. The agent earns only the
-*second* step: turning "sponsor:edit went 1,412 → 1,398" into a question worth a
+*second* step: turning "hold:place went 1,412 → 1,398" into a question worth a
 person's attention, with the requirement text and the 11 claims that wait on it.
 So the schedule's `run()` does the diff deterministically and only invokes the
 model when a threshold is crossed. Ship it that way.
@@ -267,11 +267,11 @@ model when a threshold is crossed. Ship it that way.
 **Hard prerequisite, non-negotiable.** This agent issues aggregate queries
 against a customer's production database on a timer, unattended, with retry
 amplification underneath it (eve steps run up to four attempts; there is no
-per-tool timeout, only `ctx.abortSignal`). It does not ship until Studio's
+per-tool timeout, only `ctx.abortSignal`). It does not ship until the consumer's
 adapter has a `statement_timeout`, a read replica or equivalent, and this
 schedule has a per-night probe budget and a circuit breaker. Absent those, the
-worst realistic incident is that the spec console degrades Studio's production
-database at 03:00 UTC and Studio's on-call is paged for a system they do not
+worst realistic incident is that the spec console degrades the consumer's production
+database at 03:00 UTC and the consumer's on-call is paged for a system they do not
 operate.
 
 ### 3.3 What has no agent, on purpose
@@ -315,13 +315,13 @@ enum Outcome {
 (`console/lib/evaluation.ts:54`), and is in the table's CHECK
 (`0001_schema.sql:128`). It is **not** on the wire. Without this line a
 conforming adapter physically cannot say *"I measured 1,412 records and I refuse
-to decide the implication"* — the one honest answer to AUTH-24. `DisplayExample`
+to decide the implication"* — the one honest answer to LEND-2. `DisplayExample`
 stays declared only in `grounding_adapter.proto` and `invariant.proto` keeps
 importing nothing, so `//proto/spec/v1:data_boundary_test` passes unchanged.
 
 ### 4.2 The adapter — the customer's service, and it is HTTP
 
-`spec.v1.GroundingAdapter.Probe/Evaluate`, implemented in `studio-nextjs` as
+`spec.v1.GroundingAdapter.Probe/Evaluate`, implemented in `lending-web` as
 protobuf-JSON route handlers at `POST /api/spec/probe`, `POST /api/spec/evaluate`,
 `GET /api/spec/health`. The `.proto` stays the schema of record; the transport is
 JSON because `console/app/api/ground/[...path]/route.ts:43` already POSTs to
@@ -329,15 +329,15 @@ exactly `${GROUNDING_ADAPTER_URL}/api/spec/<path>`, and `services/spec/build.rs:
 generates message types only with no `proto_library` in
 `proto/spec/v1/BUILD.bazel` — gRPC here would be new codegen serving no caller.
 
-It runs in Studio's environment because
+It runs in the consumer's environment because
 `grounding_adapter.proto:114-116` says so: *"Implemented BY THE PROJECT, called
 by spec … a project can implement this without granting spec any credential."*
-Hosting it on our Fargate would require Studio's database credential in our
+Hosting it on our Fargate would require the consumer's database credential in our
 account — invariant ① broken at the infrastructure layer while every line of code
 still looks correct.
 
-**Auth, Vercel → Studio.** `getVercelOidcToken({ audience: 'https://<studio-host>' })`,
-verified by Studio against the `oidc.vercel.com` JWKS with `aud` **and**
+**Auth, Vercel → consumer.** `getVercelOidcToken({ audience: 'https://<consumer-host>' })`,
+verified by the consumer against the `oidc.vercel.com` JWKS with `aud` **and**
 `environment:production` pinned. **Not** the default-audience token. Vercel's
 default OIDC `aud` is `https://vercel.com/<team-slug>` and its `sub` is
 `owner:<team>:project:<project>:environment:<env>` — precisely the claims an AWS
@@ -347,11 +347,11 @@ against STS for any role in our account trusting that project. Audience-scoping
 is one parameter and it inverts nothing.
 
 **Probe is the deliverable. Evaluate may never ship, and that is acceptable.**
-Probe is a count over a schema. `Evaluate` for AUTH-24 is a decision procedure
-over Studio's authorization lattice — 25 of 69 Studio predicates use
-implication/lattice language and 0 carry a numeric threshold. If Studio ships
-Probe and stops, every Studio requirement lands on **Examined** forever. Say that
-out loud now: **no Studio requirement can ever read "Enforced" under this plan.**
+Probe is a count over a schema. `Evaluate` for LEND-2 is a decision procedure
+over the consumer's authorization lattice — 25 of 69 consumer predicates use
+implication/lattice language and 0 carry a numeric threshold. If the consumer ships
+Probe and stops, every consumer requirement lands on **Examined** forever. Say that
+out loud now: **no consumer requirement can ever read "Enforced" under this plan.**
 `console/lib/evaluated.ts:94,103` gates `Enforced` on `outcome ∈ {Passes, Fails}`,
 and this plan deliberately forbids the adapter from producing either. A
 stakeholder shown the page will see zero green chips and a column of numbers.
@@ -362,7 +362,7 @@ be told otherwise before funding it.
 
 **Trigger condition.** Build this when *either* holds, and not before:
 (a) the corpus carries ≥ 1 `au:Quantity` with bounds, so a preflight over the
-post-admission graph has something to examine — Studio has **zero**, so
+post-admission graph has something to examine — the consumer has **zero**, so
 `envelope_unrecorded` would preflight nothing today; or (b) the console needs to
 answer *"what would admitting this proposal do to the gates"* interactively for a
 corpus that has grown past the point where CI's answer arrives soon enough.
@@ -445,7 +445,7 @@ the hole list entirely.
 - **Number:** the grounding page reads **"60 not pinned down · 60 total" → "54 not
   pinned down · 54 total"**. `spec.proposal_log` goes 0 → 6 rows, the first in the
   repo's history.
-- **Gate:** `GET /api/overlay` returns `records: 6`; `AUTH-23` — the one
+- **Gate:** `GET /api/overlay` returns `records: 6`; `LEND-23` — the one
   requirement blocked *only* by noise — has an empty term queue.
 - **Cost:** zero code, zero dollars, one person, twenty minutes.
 
@@ -456,7 +456,7 @@ Three things, none of which needs anybody outside this repo.
 1. `OUTCOME_EXAMINED = 5` in `invariant.proto`; `au:Examined` added to
    `vacuous-invariant.rq:24`'s refused set, which today filters only
    `au:Passes`/`au:Fails` and is therefore the weakest of the four zero-refusals.
-2. `tools/import/bind_catalog.py` — reads a Studio-supplied catalog of permission
+2. `tools/import/bind_catalog.py` — reads a consumer-supplied catalog of permission
    tokens and schema identifiers, emits a **reviewable JSON list** of candidate
    `bindTerm` ops for the 8 colon-form and 9 identifier-shaped surfaces, exact
    match only, no fuzzy matching, no model. A human reads the 17 rows once and
@@ -473,7 +473,7 @@ evidence cannot enter the log line, the canonical bytes, or the promoted TTL —
 and a permanent corpus statement would be forever indistinguishable from a guess.
 
 - **Number:** open holes **54 → 37**. Requirements with zero remaining unbound
-  terms: **0 → 14**, AUTH-24 among them.
+  terms: **0 → 14**, LEND-2 among them.
 - **Gate:** extend `check_wiring.py` to parse `console/lib/proposal.ts`'s `OPS`
   and assert 17 there too — today it reads only the Rust file despite that file's
   own comment at `proposal.ts:28-31` claiming otherwise, and the console is the
@@ -504,9 +504,9 @@ This is the whole point of the phase: it converts *"107 unbound terms"* into
 specific, actionable, embarrassing number that creates the demand signal for
 Phase 3.
 
-- **Number:** requirements whose `blocked_on` string changed: **0 → 14**. AUTH-24
-  goes from `"unbound-terms: 2 term(s) named and none confirmed — sponsor:edit,
-  deploy:*"` to `"unmeasured: 2 term(s) bound, no evaluation recorded"`.
+- **Number:** requirements whose `blocked_on` string changed: **0 → 14**. LEND-2
+  goes from `"unbound-terms: 2 term(s) named and none confirmed — hold:place,
+  renew:*"` to `"unmeasured: 2 term(s) bound, no evaluation recorded"`.
 - **Gate:** a new zero-row authoring gate,
   `rdf/lint/authoring/stall-drift.rq`, firing on any claim whose recorded
   `au:stalledOn` differs from the derived one. Two answers with nothing asserting
@@ -514,11 +514,11 @@ Phase 3.
   gate is what stops us introducing it.
 - **Length:** two weeks.
 
-### Phase 3 — Studio's Probe, and the first population. **Weeks 3–6, in parallel with 2.**
+### Phase 3 — The consumer's Probe, and the first population. **Weeks 3–6, in parallel with 2.**
 
-Ship Studio a runnable reference implementation, not a `.proto` and a request:
+Ship the consumer a runnable reference implementation, not a `.proto` and a request:
 the two route handlers stubbed against fixtures, the audience-scoped OIDC
-verifier, and a conformance suite they can run. Then Studio implements Probe
+verifier, and a conformance suite they can run. Then the consumer implements Probe
 against its permission and role tables. `console/app/api/ground/[...path]/route.ts`
 gains the outbound `x-vercel-oidc-token` header and keeps its 15s timeout and its
 503/502 bodies verbatim — the refusal to manufacture `{population: {count: 0}}`
@@ -528,12 +528,12 @@ byte-identical.
 - **Numbers, in order:** `GET /api/health` reports `grounding_adapter: "configured"`
   where it says `"unset"` today; the grounding page renders three candidate
   readings with counts instead of *"No grounding adapter is answering"*;
-  `SELECT count(*) FROM spec.evaluation_log` goes **0 → 1**; **AUTH-24 reads
+  `SELECT count(*) FROM spec.evaluation_log` goes **0 → 1**; **LEND-2 reads
   "1,412 records, undecided"** on the requirements page.
 - **Gate:** an eve-free integration test asserting that a probe returning
   `count: 0` produces `outcome: Vacuous` and never `Examined`, and that a 502
   from the adapter produces `CannotBeGrounded` with `population: null`.
-- **Length:** three weeks of Studio's time, and it is the only item on the
+- **Length:** three weeks of the consumer's time, and it is the only item on the
   critical path this repo cannot unblock. **If no count has arrived six weeks
   after the reference implementation is handed over, stop and call the bet.**
 
@@ -547,7 +547,7 @@ required reviewer, SELECT-only credential, a pinned export (`WHERE seq <=
 $THROUGH`, both pins taken once), `materialize.py` and `emit_readmodel.py` via
 `tools/proposals/promote.sh`, the gates over the result, then `logs/*.jsonl`
 **and** `corpus/*/proposals.ttl` **and** the read model in one commit (or
-`//corpus/studio:proposals_ttl_matches_the_log` goes red), opened as a PR. A
+`//corpus/lending:proposals_ttl_matches_the_log` goes red), opened as a PR. A
 human merges. Alongside it, `materialize.py` becomes total over the
 vocabulary — the `else: continue` at `:139-156` becomes a hard failure naming the
 unhandled kind — and stops erasing attribution: it must emit one `au:Proposal`
@@ -568,7 +568,7 @@ is written in the exact form known to detect nothing. Wire the positive control
 `java_library` targets, so the fixtures can be run adversarially. And add
 `GateStatus.EXAMINED_NOTHING` to the Bazel gate output with an `examined` count —
 `envelope_unrecorded`'s candidate set is `?quantity a au:Quantity`
-(`envelope-unrecorded.rq:16`) and Studio's corpus has **zero** such nodes, so the
+(`envelope-unrecorded.rq:16`) and the consumer's corpus has **zero** such nodes, so the
 load-bearing gate is green having examined nothing, right now, today.
 
 One caution the plan carries openly: an independently-authored
@@ -578,7 +578,7 @@ So `examined` is derived from the gate's own WHERE clause with the HAVING
 stripped, mechanically, not hand-written beside it.
 
 - **Numbers:** `wc -l logs/*.jsonl` non-zero in git for the first time. Gates
-  reporting `EXAMINED_NOTHING` for Studio: named and counted rather than reported
+  reporting `EXAMINED_NOTHING` for the consumer: named and counted rather than reported
   as passes.
 - **Gate:** `//conformance:conformance_test` — which reads `ci.yml` as a source
   and asserts every gate-holding package is named in its explicit lists
@@ -606,7 +606,7 @@ small tool files and never `checkProposal` or `appendEvaluation`.
 
 ### Phase 6 — `drift-watch`, and the Fargate service if its trigger fires. **Conditional.**
 
-Neither is scheduled. `drift-watch` unblocks when Studio's adapter has a
+Neither is scheduled. `drift-watch` unblocks when the consumer's adapter has a
 statement timeout, a read replica, and a probe budget. The Fargate service
 unblocks on §4.3's trigger condition. Both are fully specified so that saying
 "yes" later costs a sprint, not a design.
@@ -627,7 +627,7 @@ unblocks on §4.3's trigger condition. Both are fully specified so that saying
 | ⑤ | nothing is attributed to nobody | an agent has no credential and cannot get one honestly | the author is always the approving human's `google:<sub>` from `ctx.session.auth.current`, never the model; the agent principal is **never constructed**, so `proposal.ts:141-146` stays enforced rather than dead; `drafted_by` is a new NOT-NULL-when-`Agent` column with a CHECK; `au:authoredBy` reaches the corpus in Phase 4 | `console/agent/*/channels/eve.ts`; migration `0004`; `materialize.py` |
 | ⑤ | (in the corpus) | nothing in the current gate suite would fail if agent- and human-authored claims were indistinguishable — `ladder-integrity.rq:17` checks only that `au:promotedBy` **exists** | a new zero-row gate `agent-unattested.rq`: any `au:Proposal` with `au:surface au:Agent` and no `au:authoredBy` resolving to an `au:Principal` | Phase 4, `rdf/lint/authoring/` |
 | ⑤ | (in the evaluation log) | `spec.evaluation_log` has **no `surface` column** (`0001_schema.sql:98-146`) and stores the *email*, not the sub | `drafted_by` added to **both** logs, with the `decomposition_matches_the_line` CHECK extended to cover it | migration `0004` |
-| ⑥ | the corpus is generated | agent-scale volume against a five-command manual promotion; retried eve steps double-appending to a log with no DELETE | `promote.yml` writes both halves in one commit or `//corpus/studio:proposals_ttl_matches_the_log` goes red; every agent write carries an idempotency key `sha256(session_id ‖ canonical)` behind a partial unique index — `meta.id` explicitly does not cover retried steps | Phase 4; migration `0004` |
+| ⑥ | the corpus is generated | agent-scale volume against a five-command manual promotion; retried eve steps double-appending to a log with no DELETE | `promote.yml` writes both halves in one commit or `//corpus/lending:proposals_ttl_matches_the_log` goes red; every agent write carries an idempotency key `sha256(session_id ‖ canonical)` behind a partial unique index — `meta.id` explicitly does not cover retried steps | Phase 4; migration `0004` |
 | ⑥ | (residual) | the idempotency key would also collapse a legitimate identical re-approval in the same session; the schema deliberately has no unique constraint on `line` because "binding a term to the same reading twice is a fact, not a duplicate" | **partially enforced.** The key is scoped per session and the collapse is accepted as the lesser error. Named, not solved. | — |
 
 Three rows in that table say **nothing** or **partially**. Those are the honest
@@ -686,7 +686,7 @@ divergence is real and worth fixing — `emit_readmodel.py:23-29` denies in writ
 a divergence visible in the committed `envelopes.json` — but it is fixed by
 retiring the *rdflib query*, not by adding a third engine.)
 
-**No claim that any Studio requirement will read "Enforced."** It cannot, by
+**No claim that any consumer requirement will read "Enforced."** It cannot, by
 construction, and saying so after funding rather than before is the kind of
 quiet overclaim this whole repo exists to refuse.
 
@@ -694,7 +694,7 @@ quiet overclaim this whole repo exists to refuse.
 
 ## 8. Open questions, each with a default so nothing blocks
 
-1. **Will Studio staff a Probe endpoint, and by when?**
+1. **Will the consumer staff a Probe endpoint, and by when?**
    *Default:* hand over the reference implementation and fixtures in Phase 1 and
    set a six-week clock from that date. If no count has arrived, stop after Phase
    2 and report that the pipeline is complete and unfed. **This is the only
@@ -710,7 +710,7 @@ quiet overclaim this whole repo exists to refuse.
    the reviewer spends less, human approval is not a safety property — it is a
    click. This cost appears in no budget anywhere and it decides whether the agent
    is safe.
-   *Default:* batch by surface, not by row (one decision covers `sponsor:edit`
+   *Default:* batch by surface, not by row (one decision covers `hold:place`
    across all 11 claims it blocks), cap the agent at 5 surfaces per session, and
    measure approval dwell time as a CI-adjacent metric. If median dwell falls
    under 30 seconds, turn the agent off.
@@ -718,7 +718,7 @@ quiet overclaim this whole repo exists to refuse.
 4. **Which Vercel plan is the team on?** Secure Compute / VPC peering is
    Enterprise-only; Static IPs are $100/mo/project.
    *Default:* assume Pro. The plan is designed to need neither — audience-scoped
-   OIDC to Studio, SigV4 to a Lambda Function URL, no private connectivity.
+   OIDC to the consumer, SigV4 to a Lambda Function URL, no private connectivity.
 
 5. **eve model and token budget.** `vercel.com/docs/eve/pricing` was unreachable
    from every research session and is not vendored in the OSS repo, so the
@@ -729,7 +729,7 @@ quiet overclaim this whole repo exists to refuse.
    tokens and 7 days — and read the pricing page from an unblocked network before
    Phase 5 starts.
 
-6. **Does the Fargate trigger condition ever fire?** Studio has zero
+6. **Does the Fargate trigger condition ever fire?** The consumer has zero
    `au:Quantity` nodes and zero conflicts, and its actual conflict class
    (25 of 69 predicates use implication/lattice language; 0 byte-equal predicate
    pairs) has no detector at all.
@@ -746,6 +746,6 @@ quiet overclaim this whole repo exists to refuse.
 
 8. **Who is paged?** For the adapter, for a wedged eve session, and (later) for a
    Fargate task.
-   *Default:* the adapter is Studio's; a wedged session is whoever merged Phase 5;
+   *Default:* the adapter is the consumer's; a wedged session is whoever merged Phase 5;
    there is no Fargate task to page for, which is one more argument for §4.3's
    trigger condition.

@@ -10,8 +10,8 @@
 //
 // Grounding is the only step needing judgement, and the only one a non-technical
 // person is uniquely qualified for — they are the one who knows whether "a
-// sponsor they brought" means the one stamped to the reseller or the one it
-// created. Everything after that is compilation.
+// patron they referred" means the one whose card names their branch or the one
+// they registered. Everything after that is compilation.
 //
 // ## ⛔ This file cannot carry project data, and that is structural
 //
@@ -62,7 +62,7 @@ enum Quantifier {
 // person answering never sees which one was used.
 enum ReferentSource {
   REFERENT_SOURCE_UNSPECIFIED = 0;
-  // The data model: terms naming records. "sponsors stamped to a reseller".
+  // The data model: terms naming records. "patrons registered at a branch".
   REFERENT_SOURCE_DATA_MODEL = 1;
   // The code: terms naming behaviour. Which path actually implements this.
   REFERENT_SOURCE_CODE = 2;
@@ -138,7 +138,7 @@ enum Outcome {
   // Measured, and the predicate deliberately NOT decided.
   //
   // ⛔ Without this an adapter physically cannot say the one honest thing about
-  // AUTH-24: "I measured 1,412 records and I refuse to decide the implication."
+  // LEND-2: "I measured 1,412 records and I refuse to decide the implication."
   // `au:Examined` has existed in the ontology since RFC-002
   // (rdf/ontology/authoring.ttl), is in OUTCOMES in console/lib/evaluation.ts,
   // and is in spec.evaluation_log's CHECK — it was on every layer EXCEPT the
@@ -175,8 +175,8 @@ message Statement {
 message Term {
   // Stable id within the invariant.
   string id = 1;
-  // The words as the author wrote them — "a sponsor they brought onto the
-  // platform". Deliberately not normalized: the person confirming needs to
+  // The words as the author wrote them — "a patron they referred to the
+  // library". Deliberately not normalized: the person confirming needs to
   // recognise their own phrase.
   string phrase = 2;
 }
@@ -204,7 +204,7 @@ message Proposition {
 message Referent {
   ReferentSource source = 1;
   // What was chosen, in the project's own vocabulary:
-  // "sponsors.reseller_organization_id", or a code path, or an external id.
+  // "patrons.home_branch_id", or a code path, or an external id.
   string locator = 2;
   // Content address of the query that defines the population, so a count can be
   // reproduced without storing the query's results.
@@ -265,7 +265,7 @@ message Check {
 
 // One implementation's answer.
 message Binding {
-  // "studio-nextjs", "gnomon". The project names these.
+  // "lending-web", "gnomon". The project names these.
   string implementation = 1;
   ImplementationRole role = 2;
   Outcome outcome = 3;
@@ -281,7 +281,7 @@ message Binding {
 // ============================================================
 
 message Invariant {
-  // Stable id — "AUTH-33". Retired ids are tombstoned, never reused.
+  // Stable id — "LEND-3". Retired ids are tombstoned, never reused.
   string id = 1;
   // Project it belongs to. An invariant always has exactly one.
   string project = 2;

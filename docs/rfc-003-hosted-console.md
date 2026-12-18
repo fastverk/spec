@@ -24,9 +24,9 @@ from an environment variable.
 meant two frontends against one read model, drifting — which is the same failure
 this RFC spends §3 avoiding between Rust and TypeScript, at the UI layer.
 
-The measurement that makes this urgent: **AUTH-24** — *"sponsor:edit never
-implies deploy"* — grounded on the deployer role, examines **0 records** in
-Studio. A check there would report success forever, having examined nothing. The
+The measurement that makes this urgent: an invariant grounded on a population
+that holds **0 records** (LEND-2 stands in for it in the lending fixture). A
+check there would report success forever, having examined nothing. The
 machinery to refuse that exists and nobody outside the repo can see it work.
 
 ## 2. The obstacles, and what each forces
@@ -237,9 +237,9 @@ manufacture `{population: {count: 0}}` — that is indistinguishable from a real
 zero and would fabricate the exact vacuous measurement the door refuses.
 
 This costs less than it looks. The vacuous refusal is a pure function of the
-submitted measurement and does not care where the count came from, so the AUTH-24
+submitted measurement and does not care where the count came from, so the LEND-2
 refusal is demonstrable the moment any measurement source reports zero. Wiring a
-live Studio is one environment variable.
+live consumer is one environment variable.
 
 **Promotion** runs from CI, not from Vercel — `.github/workflows/promote.yml`
 since #49: export with a SELECT-only credential (pinned to a seq, so the two
@@ -249,9 +249,9 @@ regenerated payloads, new `corpus_version` — is the reviewable step between
 "someone clicked a button" and "the specification changed".
 
 **The hole this used to leave, now closed.** Nothing checked that
-`corpus/studio/proposals.ttl` corresponded to any log — every gate ran over it as
+`corpus/lending/proposals.ttl` corresponded to any log — every gate ran over it as
 committed, so a hand-edited one passed all of them and invariant ⑥ was a comment.
-`logs/*.jsonl` is committed and `//corpus/studio:proposals_ttl_matches_the_log`
+`logs/*.jsonl` is committed and `//corpus/lending:proposals_ttl_matches_the_log`
 re-materializes from it, so promotion must update the log and the TTL together in
 one reviewable diff. Shown to reject both ways: editing the TTL fails, and adding
 a log line without promoting it fails.
@@ -291,20 +291,20 @@ spelled a preference inline, Conflicts took `projects[0]` — alphabetical, so
 `ampere` — and Requirements had no notion of a project at all and listed all 133
 rows of both products interleaved, offering all 27 disciplines of two businesses
 that share none. `console/lib/project.ts` is now the one place that decides, and
-`DEFAULT_PROJECT` is `studio`.
+`DEFAULT_PROJECT` is `lending`, the project whose `proposals.ttl` is log-backed.
 
 **The default moved; the data did not.** `ampere` stays in the payloads and stays
 one click away, because dropping it would be a change to what the gates measure
 wearing the clothes of a display change:
 
-| payload | ampere | studio |
+| payload | ampere | lending |
 |---|---|---|
 | conflicts | 12 | **0** |
 | envelopes | 2 | **0** |
 | witness rows | 33 | **0** |
-| requirements | 64 | 69 |
+| requirements | 64 | 8 |
 
-`studio` is prose at R0/R2 with no typed quantities, so nothing in it can produce
+`lending` is prose at R0/R2 with no typed quantities, so nothing in it can produce
 an empty envelope or a modality clash. A corpus without `ampere` would run the
 conflict and envelope gates over rows that cannot trip them — a gate that examines
 nothing and reports success forever, which is invariant ③ inverted.
@@ -312,7 +312,7 @@ nothing and reports success forever, which is invariant ③ inverted.
 Two consequences worth stating rather than discovering:
 
 - **Conflicts now opens empty**, on a pane whose only data is `ampere`'s. That is
-  the honest reading: `studio` has no conflicts because nothing in it is typed
+  the honest reading: `lending` has no conflicts because nothing in it is typed
   enough to have one, and the empty state says so. The picker offers `ampere`.
 - **A row that names no project is shown in every project, never in none.**
   `assertNS` and `bindTerm` both take `project` optionally, and the overlay

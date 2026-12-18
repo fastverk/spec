@@ -162,8 +162,8 @@ on the path an agent asks about.
 ## 4. `EXAMINED_NOTHING`, and why the count is derived rather than written
 
 A zero-row gate over an empty candidate set returns zero rows and reads as PASS.
-`envelope_unrecorded`'s candidate set is `?quantity a au:Quantity`; Studio's
-corpus has **zero** such nodes. That gate is green today having examined nothing.
+`envelope_unrecorded`'s candidate set is `?quantity a au:Quantity`; an imported
+prose corpus has **zero** such nodes. That gate is green today having examined nothing.
 
 A human skims past that. A model reports it as validation. So `GateStatus` is
 three-valued — `PASSED | FAILED | EXAMINED_NOTHING` — with an `examined` count
@@ -180,7 +180,7 @@ through ARQ's AST: clear `HAVING`, project `SELECT *`, count solutions. The
 argument was that a transform of the parsed query cannot describe a WHERE clause
 the gate does not have, while a hand-written sibling can.
 
-**That was implemented, run against Studio's corpus, and is wrong for most gates
+**That was implemented, run against an imported corpus, and is wrong for most gates
 here.** It is recorded rather than quietly deleted, because the failure is the
 useful part.
 

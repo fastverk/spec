@@ -9,14 +9,14 @@
 # The fixture is three records and is adversarial in the way this repo's other
 # fixtures are: it PLANTS defects and fails if they are not detected.
 #
-#   1  bindTerm deploy:* → role='deployer'      Admitted
-#   2  bindTerm deploy:* → role='anyone'        ⛔ REJECTED — the door never
+#   1  bindTerm renew:* → card_status='active'  Admitted
+#   2  bindTerm renew:* → card_status='any'     ⛔ REJECTED — the door never
 #                                                appends a refusal, so this
 #                                                record can only come from a
 #                                                hand-edited or restored log.
-#                                                If it is replayed, "anyone" can
-#                                                deploy and nothing said so.
-#   3  bindTerm publish:* → role='publisher'    no verdict, no address at all —
+#                                                If it is replayed, any card can
+#                                                renew and nothing said so.
+#   3  bindTerm waive:* → card_status='expired' no verdict, no address at all —
 #                                                a record from before the door
 #                                                computed either. It must still
 #                                                replay, or the whole history
@@ -86,20 +86,20 @@ python3 "$replay" --log "$log" --address "$last" --project fixture \
 if [ ! -f "$work/at-first/proposals.ttl" ] || [ ! -f "$work/at-last/proposals.ttl" ]; then
   bad "replays a prefix" "$(cat "$work/first.err" "$work/last.err")"
 else
-  grep -q "deployer" "$work/at-first/proposals.ttl" \
+  grep -q "card_status='active'" "$work/at-first/proposals.ttl" \
     && ok "the first record's binding is in the replay at that point" \
     || bad "the first record's binding" "absent from at-first"
-  grep -q "publisher" "$work/at-first/proposals.ttl" \
-    && bad "a LATER record leaked into an earlier replay" "publish:* must not be here" \
+  grep -q "expired" "$work/at-first/proposals.ttl" \
+    && bad "a LATER record leaked into an earlier replay" "waive:* must not be here" \
     || ok "a later record is not in an earlier replay"
-  grep -q "publisher" "$work/at-last/proposals.ttl" \
+  grep -q "expired" "$work/at-last/proposals.ttl" \
     && ok "replaying through the last record includes every earlier one" \
-    || bad "the last replay" "publish:* missing"
+    || bad "the last replay" "waive:* missing"
 
   # ⛔ THE PLANTED REFUSAL. If this string appears, a proposal the door refused
   # was promoted into the corpus the gates run over.
-  grep -q "anyone" "$work/at-last/proposals.ttl" \
-    && bad "a REJECTED record was promoted" "role='anyone' reached the corpus" \
+  grep -q "card_status='any'" "$work/at-last/proposals.ttl" \
+    && bad "a REJECTED record was promoted" "card_status='any' reached the corpus" \
     || ok "the rejected record is not promoted"
   grep -q "DROPPED" "$work/last.err" \
     && ok "and the drop is reported rather than silent" \
@@ -107,9 +107,9 @@ else
   # The positive control for that drop: the term it tried to overwrite still
   # holds the value the ADMITTED record gave it. A silently-empty corpus would
   # pass the check above for the wrong reason.
-  grep -q "deployer" "$work/at-last/proposals.ttl" \
+  grep -q "card_status='active'" "$work/at-last/proposals.ttl" \
     && ok "and the admitted binding it tried to overwrite still stands" \
-    || bad "the admitted binding" "deploy:* lost its value entirely"
+    || bad "the admitted binding" "renew:* lost its value entirely"
 fi
 
 # ── 3. a record that lies about its own name is a hard error ─────────────────

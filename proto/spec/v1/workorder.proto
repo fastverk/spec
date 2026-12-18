@@ -36,7 +36,7 @@ package spec.v1;
 // R0–R3 claims arrive explicitly marked non-binding" — so `binding` is ON THE
 // WIRE, not something a consumer infers from `rung`. A packet whose every
 // obligation has binding=false is a legal, honest artifact: both real corpora
-// (studio, and the first external consumer) derive exactly that today, and
+// (an imported corpus, and the first external consumer) derive exactly that today, and
 // the near-term value there is the context plus the HumanPrompt path, not a
 // pretense of bindingness.
 message Obligation {

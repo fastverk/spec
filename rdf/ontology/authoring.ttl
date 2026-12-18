@@ -419,8 +419,8 @@ au:verdict a owl:ObjectProperty ; rdfs:domain au:Proposal ; rdfs:range au:Verdic
 # =============================================================================
 #
 # ⛔ The failure this exists to make impossible: an invariant whose grounding
-# matched NOTHING reports PASS. "Every reseller-brought sponsor is shared within
-# cap" is trivially true if the grounding resolved to zero sponsors — a renamed
+# matched NOTHING reports PASS. "Every patron referred by a branch is within the
+# loan cap" is trivially true if the grounding resolved to zero patrons — a renamed
 # column, a filter that silently excludes everything, a field that never existed.
 #
 # That is exactly a green build that tested nothing: same shape, same seduction,

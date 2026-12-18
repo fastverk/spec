@@ -24,7 +24,7 @@ package spec.v1;
 //
 // ⛔ THREE-VALUED ON PURPOSE. A zero-row gate over an EMPTY candidate set returns
 // zero rows and reads as PASSED. `envelope_unrecorded`'s candidates are
-// `?quantity a au:Quantity` and Studio's corpus has zero of those, so that gate
+// `?quantity a au:Quantity` and an imported prose corpus has zero of those, so that gate
 // is green today having examined nothing — as are `vacuous_invariant` and
 // `conflict_hygiene_strict`, three of the four in the authoring suite. A person
 // skims past that. A model reports it as validation. PASSED and

@@ -930,7 +930,7 @@ disagrees with the address of its own body. A third record carries no address an
 no verdict at all, standing for everything written before the door computed
 either; it must still replay, or the whole history disappears.
 
-When the first real promotion lands, `//corpus/studio:proposals_ttl_matches_the_log`
+When the first real promotion lands, `//corpus/lending:proposals_ttl_matches_the_log`
 and a `replay --check` over the last address become the same assertion by two
 routes, and that is the moment P1's gate is genuinely met.
 That would have broken loading of `//rdf` for every consumer, locally as much as
