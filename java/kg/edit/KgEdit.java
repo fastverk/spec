@@ -201,7 +201,7 @@ public final class KgEdit {
 
     private static void usage() {
         System.err.println("""
-            kg_edit — Aion KG authoring CLI
+            kg_edit — Gnomon KG authoring CLI
 
             usage: kg_edit [--json] [--kg-root PATH] [--apply|--dry-run] <subcommand> [args...]
 

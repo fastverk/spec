@@ -169,7 +169,7 @@ def main():
     ap.add_argument("--queries", default="rdf/readmodel",
                     help="the directory of .rq files (shared with the Bazel path)")
     ap.add_argument("--ontology", nargs="*",
-                    default=["rdf/ontology/aion-rfc.ttl", "rdf/ontology/authoring.ttl",
+                    default=["rdf/ontology/gnomon-rfc.ttl", "rdf/ontology/authoring.ttl",
                              "rdf/ontology/tier.ttl"],
                     help="ontology TTLs to fold in")
     args = ap.parse_args()

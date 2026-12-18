@@ -210,7 +210,7 @@ check(f'default="{QUERY_DIR}"' in emitter,
 #
 # ⚠ Recomputed HERE, in stdlib, rather than by running the emitter: the emitter
 # needs rdflib and no CI job installs it.
-_ONTOLOGY = ["rdf/ontology/aion-rfc.ttl", "rdf/ontology/authoring.ttl",
+_ONTOLOGY = ["rdf/ontology/gnomon-rfc.ttl", "rdf/ontology/authoring.ttl",
              "rdf/ontology/tier.ttl"]
 _CORPORA = ["ampere", "studio"]
 

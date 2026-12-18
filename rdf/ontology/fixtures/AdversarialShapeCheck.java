@@ -27,7 +27,7 @@ import org.apache.jena.shacl.validation.ReportEntry;
  * refusal nobody can read is a refusal nobody can act on.
  *
  * java_test (use_testrunner=False): a non-zero exit fails the test.
- * args: shapes.ttl aion-rfc.ttl plain-document.ttl document-profile-violations.ttl
+ * args: shapes.ttl gnomon-rfc.ttl plain-document.ttl document-profile-violations.ttl
  */
 public final class AdversarialShapeCheck {
   static final String FX = "https://gnomon.sh/fixture/documents#";

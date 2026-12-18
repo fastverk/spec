@@ -265,7 +265,7 @@ message Check {
 
 // One implementation's answer.
 message Binding {
-  // "studio-nextjs", "aion". The project names these.
+  // "studio-nextjs", "gnomon". The project names these.
   string implementation = 1;
   ImplementationRole role = 2;
   Outcome outcome = 3;

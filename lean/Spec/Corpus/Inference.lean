@@ -1,5 +1,5 @@
 /-
-Aion.Logic.Inference — narrow-scope Lean-native inference engine.
+Gnomon.Logic.Inference — narrow-scope Lean-native inference engine.
 
 Replaces the spec.md-relevant slice of `kg_reasoner`'s OWL closure.
 The corpus-wide Jena reasoner stays alive for other consumers
@@ -22,7 +22,7 @@ What this engine computes:
       via authored chains.
 
 Soundness of each rule is mechanizable in Lean: the inference
-catalog under `Aion.Logic.InferenceRulesProofs` already proves
+catalog under `Gnomon.Logic.InferenceRulesProofs` already proves
 `subclassInheritance_sound`, `modusPonens_sound`, etc., for the
 spec's reasoning catalog. The engine's rules here are graph-
 shaped and can be proven sound by composing those over the
@@ -114,7 +114,7 @@ def CorpusGraph.extendedBy (g : CorpusGraph) (rfcId : String) : List String :=
 /-! ## Transitive closure of `dependsOn`
 
     `dependsOn` is declared `owl:TransitiveProperty` in
-    `kg/ontology/aion-rfc.ttl`. Compute the closure with a fixed-
+    `kg/ontology/gnomon-rfc.ttl`. Compute the closure with a fixed-
     point iteration: start from authored edges, repeatedly union in
     each neighbor's dependsOn until nothing new is added.
 

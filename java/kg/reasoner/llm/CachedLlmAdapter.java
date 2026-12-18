@@ -5,7 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-import kg.AionPaths;
+import kg.GnomonPaths;
 
 /**
  * Wraps any {@link LlmAdapter} with a content-addressed on-disk cache.
@@ -20,8 +20,8 @@ import kg.AionPaths;
  *     pipelines where determinism matters and any new LLM input must
  *     be pre-cached by an author.
  *
- * Cache location defaults to {@code AionPaths.cacheDir() / "llm"}.
- * Override via {@code AION_CACHE_DIR}. The cache is per-author by
+ * Cache location defaults to {@code GnomonPaths.cacheDir() / "llm"}.
+ * Override via {@code GNOMON_CACHE_DIR}. The cache is per-author by
  * default (XDG/Library); a separate committed-cache layer (e.g.,
  * {@code kg/.llm-cache/}) can be loaded by configuring a different
  * cacheDir at construction time.
@@ -38,9 +38,9 @@ public final class CachedLlmAdapter implements LlmAdapter {
         this.allowMisses = allowMisses;
     }
 
-    /** Default constructor: AionPaths.cacheDir()/llm, miss-on-write allowed. */
+    /** Default constructor: GnomonPaths.cacheDir()/llm, miss-on-write allowed. */
     public static CachedLlmAdapter defaultFor(LlmAdapter inner) {
-        return new CachedLlmAdapter(inner, AionPaths.cacheDir().resolve("llm"), true);
+        return new CachedLlmAdapter(inner, GnomonPaths.cacheDir().resolve("llm"), true);
     }
 
     @Override

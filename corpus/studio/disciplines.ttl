@@ -15,7 +15,7 @@ st:teams a au:Discipline ; rdfs:label "teams and team roles" .
 st:visibility a au:Discipline ; rdfs:label "visibility" .
 st:grants a au:Discipline ; rdfs:label "grants" .
 st:resellers a au:Discipline ; rdfs:label "resellers" .
-st:savvi-access a au:Discipline ; rdfs:label "SAVVI access and staff operations" .
+st:operator-access a au:Discipline ; rdfs:label "Operator access and staff operations" .
 st:deploy a au:Discipline ; rdfs:label "environments and deployment" .
 st:sponsor-orgs a au:Discipline ; rdfs:label "sponsor organizations" .
 st:identity-mapping a au:Discipline ; rdfs:label "identity mapping and audit" .

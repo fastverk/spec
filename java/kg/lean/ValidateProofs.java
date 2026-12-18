@@ -57,7 +57,7 @@ public final class ValidateProofs {
      *  progress (the natural terminator). The iteration limit is a
      *  safety net against pathological loops. The workspace root is
      *  derived from the file path when null (assumes file lives in the
-     *  Aion repo). */
+     *  Gnomon repo). */
     public static Result run(Path file, String leanBin, int maxIter)
             throws IOException, InterruptedException {
         return run(file, leanBin, maxIter, null);
@@ -93,7 +93,7 @@ public final class ValidateProofs {
             throws IOException, InterruptedException {
         // Stage the file under a tmp root so Lean's --root resolves.
         Path tmp = Files.createTempDirectory("lean-validate");
-        Path target = tmp.resolve("Aion/Derivations/Proofs.lean");
+        Path target = tmp.resolve("Gnomon/Derivations/Proofs.lean");
         Files.createDirectories(target.getParent());
         Files.copy(file, target);
 
@@ -113,19 +113,19 @@ public final class ValidateProofs {
             workspace = w;
         }
         Path leanRoot = workspace.resolve("kg/lean");
-        copyTree(leanRoot.resolve("Aion/Spec"), tmp.resolve("Aion/Spec"));
-        copyTree(leanRoot.resolve("Aion/Logic"), tmp.resolve("Aion/Logic"));
+        copyTree(leanRoot.resolve("Gnomon/Spec"), tmp.resolve("Gnomon/Spec"));
+        copyTree(leanRoot.resolve("Gnomon/Logic"), tmp.resolve("Gnomon/Logic"));
 
         // Compile each dep first (Lean wants .olean before import).
-        runLean(leanBin, tmp, "Aion/Spec/Universe.lean");
-        runLean(leanBin, tmp, "Aion/Spec/Predicates.lean");
-        runLean(leanBin, tmp, "Aion/Spec/Kernel.lean");
-        runLean(leanBin, tmp, "Aion/Spec/Axioms.lean");
-        runLean(leanBin, tmp, "Aion/Logic/Core.lean");
-        runLean(leanBin, tmp, "Aion/Logic/InferenceRulesProofs.lean");
+        runLean(leanBin, tmp, "Gnomon/Spec/Universe.lean");
+        runLean(leanBin, tmp, "Gnomon/Spec/Predicates.lean");
+        runLean(leanBin, tmp, "Gnomon/Spec/Kernel.lean");
+        runLean(leanBin, tmp, "Gnomon/Spec/Axioms.lean");
+        runLean(leanBin, tmp, "Gnomon/Logic/Core.lean");
+        runLean(leanBin, tmp, "Gnomon/Logic/InferenceRulesProofs.lean");
 
         ProcessBuilder pb = new ProcessBuilder(leanBin, "--root=" + tmp,
-            "Aion/Derivations/Proofs.lean");
+            "Gnomon/Derivations/Proofs.lean");
         pb.directory(tmp.toFile());
         pb.environment().put("LEAN_PATH", tmp.toString());
         pb.redirectErrorStream(true);

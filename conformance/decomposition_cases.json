@@ -121,7 +121,7 @@
     {
       "name": "AUTH-1, prose with one marked term",
       "why": "A real requirement from the corpus. Long, full of parenthetical citations and commas, and exactly one word the author marked — which is the usual shape and the reason inference would be guesswork.",
-      "predicate": "Every organization kind (§2.1) may authenticate through SSO, email domain, or email invite. Each platform-owning org, reseller, broker, sponsor organization, and SAVVI is a distinct **WorkOS Organization**.",
+      "predicate": "Every organization kind (§2.1) may authenticate through SSO, email domain, or email invite. Each platform-owning org, reseller, broker, sponsor organization, and the operator is a distinct **WorkOS Organization**.",
       "terms": [{ "surface": "WorkOS Organization", "source": "emphasis" }]
     }
   ]

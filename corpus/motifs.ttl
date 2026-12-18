@@ -6,7 +6,7 @@
 # each component. The symmetry-detection pass groups components by their motif
 # signature; the collapse pass (next) factors each orbit to a parametrized
 # template. Uses a ratio extension namespace (rcx:) so it layers over the shared
-# aion-rfc vocabulary without modifying it.
+# gnomon-rfc vocabulary without modifying it.
 
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix rc:   <https://ratio.dev/corpus/> .

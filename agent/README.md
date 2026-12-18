@@ -76,7 +76,7 @@ same `@ai-sdk/provider@4.0.7` that eve's `ai@7` peer resolves, so it needs no sh
 Worth it beyond the billing: the prompt carries a customer's authorization
 vocabulary — their roles, their permission names, their org structure. Invariant ①
 keeps their DATA out of spec; their MODEL still goes to whoever serves the tokens,
-and Bedrock keeps that in an account SAVVI controls. On Fargate or Lambda a task
+and Bedrock keeps that in an account the operator controls. On Fargate or Lambda a task
 role signs the request, so there is no key in an environment variable and nothing
 to rotate.
 
@@ -108,7 +108,7 @@ the log.
 
 ## Why this is not mounted in the console yet
 
-`channels/eve.ts` admits `localDev()` and `vercelOidc()`. Neither admits a SAVVI
+`channels/eve.ts` admits `localDev()` and `vercelOidc()`. Neither admits an operator-side
 person signing in with Google, so an approval has no identity attached to it —
 and an approval anyone can release is not an approval, it is a delay. Mounting
 this into the console with `withEve()` means first reading the console's

@@ -102,7 +102,7 @@ why every install here is pinned. `bazel run --repo_env=JAVA_HOME=<jdk>
 The real cost: `gate_cli` cannot reuse `Loader.loadDataset` and loads its own.
 The alternative — moving all 14 `java_library` targets to 5.2.0 — is the better
 end state and is deliberately not attempted here, because it touches
-`maven_install.json` and every consumer of those libraries in Aion.
+`maven_install.json` and every consumer of those libraries in Gnomon.
 
 **③ The rdflib path is retired, not reconciled.** RFC-004 §7 already says the fix
 is "retiring the rdflib *query*, not adding a third engine." Nothing in this RFC
@@ -228,7 +228,7 @@ judged". It is not a denominator and nothing should divide by it.
   overlap is partial and reconciling it is its own piece of work. This RFC says
   only which one answers when they disagree, and forbids the *new* surface from
   adding a third opinion.
-- **It does not retire `GateHarness`.** It is reachable from Aion, which is
+- **It does not retire `GateHarness`.** It is reachable from Gnomon, which is
   outside this repo's control.
 - **It does not move spec to Jena 5.2.0.** Named in ②, deliberately deferred.
 

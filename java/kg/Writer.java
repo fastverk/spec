@@ -55,7 +55,7 @@ import org.apache.jena.rdf.model.StmtIterator;
  *       prop2 obj2 .
  *
  *   This matches the human-edited Turtle convention used in
- *   {@code kg/ontology/aion-rfc.ttl}.
+ *   {@code kg/ontology/gnomon-rfc.ttl}.
  */
 public final class Writer {
 
@@ -306,7 +306,7 @@ public final class Writer {
      *
      * Note: this is a simple iterative approximation, not a full canonical
      * labelling (which is graph-isomorphism-hard in the worst case). It's
-     * good enough for the Aion corpus where bnode subgraphs are shallow
+     * good enough for the Gnomon corpus where bnode subgraphs are shallow
      * and rarely identical (NormativeStatements differ by predicate text).
      */
     private static Map<String, String> assignBlankLabels(Model model) {

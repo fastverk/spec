@@ -222,8 +222,8 @@
     },
     {
       "requirement_id": "auth-27",
-      "term_id": "term-savvi-admin",
-      "surface": "SAVVI admin",
+      "term_id": "term-operator-admin",
+      "surface": "Operator admin",
       "term_source": "emphasis",
       "bound_to": "",
       "open": true,
@@ -572,28 +572,28 @@
     },
     {
       "requirement_id": "auth-43",
+      "term_id": "term-operator-admin",
+      "surface": "Operator admin",
+      "term_source": "emphasis",
+      "bound_to": "",
+      "open": true,
+      "retired": false,
+      "project": "studio"
+    },
+    {
+      "requirement_id": "auth-43",
+      "term_id": "term-operator-admins",
+      "surface": "Operator admins",
+      "term_source": "emphasis",
+      "bound_to": "",
+      "open": true,
+      "retired": false,
+      "project": "studio"
+    },
+    {
+      "requirement_id": "auth-43",
       "term_id": "term-platform-admins",
       "surface": "Platform admins",
-      "term_source": "emphasis",
-      "bound_to": "",
-      "open": true,
-      "retired": false,
-      "project": "studio"
-    },
-    {
-      "requirement_id": "auth-43",
-      "term_id": "term-savvi-admin",
-      "surface": "SAVVI admin",
-      "term_source": "emphasis",
-      "bound_to": "",
-      "open": true,
-      "retired": false,
-      "project": "studio"
-    },
-    {
-      "requirement_id": "auth-43",
-      "term_id": "term-savvi-admins",
-      "surface": "SAVVI admins",
       "term_source": "emphasis",
       "bound_to": "",
       "open": true,
@@ -912,8 +912,8 @@
     },
     {
       "requirement_id": "auth-60",
-      "term_id": "term-savvi-admin",
-      "surface": "SAVVI admin",
+      "term_id": "term-operator-admin",
+      "surface": "Operator admin",
       "term_source": "emphasis",
       "bound_to": "",
       "open": true,
@@ -1022,8 +1022,8 @@
     },
     {
       "requirement_id": "auth-65",
-      "term_id": "term-savvi-staff",
-      "surface": "SAVVI staff",
+      "term_id": "term-operator-staff",
+      "surface": "Operator staff",
       "term_source": "emphasis",
       "bound_to": "",
       "open": true,
@@ -1071,6 +1071,6 @@
       "project": "studio"
     }
   ],
-  "corpus_version": "corpus:b22cd35e1854ea7d",
+  "corpus_version": "corpus:99b8cf3482f48c06",
   "unreachable_repos": []
 }

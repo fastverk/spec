@@ -7,7 +7,7 @@ load("@rules_shell//shell:sh_test.bzl", "sh_test")
 
 package(default_visibility = ["//visibility:public"])
 
-# STUDIO — SAVVI Studio's authorization requirements, imported from the product's
+# STUDIO — A downstream application's authorization requirements, imported from the product's
 # own AuthRequirements.md. 66 claims across the document's 14 sections, plus 3
 # tombstoned identifiers.
 #
@@ -37,7 +37,7 @@ package(default_visibility = ["//visibility:public"])
 # hand-transcribed, which is exactly the thing that does not survive that.
 #
 # The source document is typed rfc:Document under the rfc:PlainDocument profile
-# (rdf/ontology/aion-rfc.ttl): its rfcId is the filename it already has, not a
+# (rdf/ontology/gnomon-rfc.ttl): its rfcId is the filename it already has, not a
 # minted RFC number, and the plain profile does not demand sections. Before #50
 # it sat untyped — a document the SHACL suite could not see — and the
 # untyped-documents gate now exists so that cannot quietly happen again.

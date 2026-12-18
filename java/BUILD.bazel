@@ -27,12 +27,12 @@ JENA_DEPS = [
 ]
 
 # Shared corpus loader — loads the framework rfc: vocabulary (bundled as a
-# classpath resource, /ontology/aion-rfc.ttl) plus the consumer's domain
+# classpath resource, /ontology/gnomon-rfc.ttl) plus the consumer's domain
 # TBox + corpus (from a kg-root path) into one in-memory Jena Dataset.
 java_library(
     name = "loader",
     srcs = ["kg/Loader.java"],
-    resources = ["//rdf/ontology:aion-rfc.ttl"],
+    resources = ["//rdf/ontology:gnomon-rfc.ttl"],
     resource_strip_prefix = "rdf",
     deps = JENA_DEPS,
 )
@@ -40,8 +40,8 @@ java_library(
 # Platform-correct cache/config/data dirs (XDG / macOS Library /
 # LOCALAPPDATA). Used by the LLM cache layer.
 java_library(
-    name = "aion_paths",
-    srcs = ["kg/AionPaths.java"],
+    name = "gnomon_paths",
+    srcs = ["kg/GnomonPaths.java"],
     deps = ["@spec_maven//:dev_dirs_directories"],
 )
 
@@ -76,7 +76,7 @@ java_library(
 )
 
 # Mutation primitive: load TTL -> mutate Model -> preflight gates ->
-# serialize. The shared core used by kg_edit (Aion) and kg_research
+# serialize. The shared core used by kg_edit (Gnomon) and kg_research
 # (mycelium).
 java_library(
     name = "write_ops",
@@ -93,11 +93,11 @@ java_library(
 java_library(
     name = "llm",
     srcs = glob(["kg/reasoner/llm/*.java"]),
-    deps = JENA_DEPS + [":aion_paths"],
+    deps = JENA_DEPS + [":gnomon_paths"],
 )
 
-# ── Migrated from Aion kg/java: generic spec-stack KG tooling ──────────
-# Libraries only; consumers (Aion) keep the *_sync_test / *_pr_gate
+# ── Migrated from Gnomon kg/java: generic spec-stack KG tooling ──────────
+# Libraries only; consumers (Gnomon) keep the *_sync_test / *_pr_gate
 # java_binary targets that point these mains at their own corpus + data.
 
 # Semantic lint engine — a catalog of Tier-3 corpus checks (one .rq each).
@@ -120,7 +120,7 @@ java_library(
     deps = JENA_DEPS + [
         ":loader",
         ":writer",
-        ":aion_paths",
+        ":gnomon_paths",
         ":llm",
     ],
 )

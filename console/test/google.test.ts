@@ -60,7 +60,7 @@ describe("the tenant gate admits", () => {
   });
 
   it("and lower-cases the address, because the log is forever", () => {
-    const r = check({ email: "Ada@Savvifi.com" });
+    const r = check({ email: "Ada@Example.org" });
     expect(r.ok).toBe(true);
     if (r.ok) expect(r.session.email).toBe("ada@example.org");
   });

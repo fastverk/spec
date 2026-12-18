@@ -3,12 +3,12 @@ package kg.reasoner.llm;
 import java.io.IOException;
 import java.nio.file.Path;
 
-import kg.AionPaths;
+import kg.GnomonPaths;
 
 /**
  * Centralized LLM-adapter selection. Resolves {@code LLM_PROVIDER}
  * env (or auto-detects), wraps the chosen provider with the on-disk
- * cache at {@code AionPaths.cacheDir()/llm}.
+ * cache at {@code GnomonPaths.cacheDir()/llm}.
  *
  * Selection precedence:
  *   1. LLM_PROVIDER=anthropic        → AnthropicLlmAdapter (requires ANTHROPIC_API_KEY).
@@ -28,7 +28,7 @@ public final class LlmProviders {
 
     /** Resolve the configured adapter, wrapped with the system cache. */
     public static LlmAdapter resolve() {
-        Path cacheDir = AionPaths.cacheDir().resolve("llm");
+        Path cacheDir = GnomonPaths.cacheDir().resolve("llm");
         return new CachedLlmAdapter(inner(), cacheDir, /*allowMisses=*/ liveProviderAvailable());
     }
 

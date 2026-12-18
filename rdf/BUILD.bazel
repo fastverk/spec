@@ -16,7 +16,7 @@ exports_files(["authoring_gates.bzl"])
 rdf_dataset(
     name = "vocab",
     srcs = [
-        "//rdf/ontology:aion-rfc.ttl",
+        "//rdf/ontology:gnomon-rfc.ttl",
         "//rdf/ontology:tier.ttl",
     ],
     in_format = "turtle",
@@ -36,7 +36,7 @@ spec_corpus_gates(
 #
 # Deliberately a SEPARATE target from :vocab rather than an addition to it —
 # `authoring.ttl` is additive, but folding it into :vocab would enlarge the graph
-# for every existing consumer (Aion, mycelium) whose corpora do not use it.
+# for every existing consumer (Gnomon, mycelium) whose corpora do not use it.
 # Consumers that want it depend on this instead:
 #
 #   rdf_dataset(name = "corpus", srcs = [...], deps = ["@spec//rdf:authoring_vocab"])
@@ -50,7 +50,7 @@ spec_corpus_gates(
 rdf_dataset(
     name = "authoring_vocab",
     srcs = [
-        "//rdf/ontology:aion-rfc.ttl",
+        "//rdf/ontology:gnomon-rfc.ttl",
         "//rdf/ontology:authoring.ttl",
         "//rdf/ontology:tier.ttl",
     ],
@@ -64,7 +64,7 @@ spec_corpus_gates(
     dataset = ":authoring_vocab",
 )
 
-# ── Migrated from Aion kg/: the generic RFC/spec-KG query + lint + rule
+# ── Migrated from Gnomon kg/: the generic RFC/spec-KG query + lint + rule
 # catalog. Consumers fold these in alongside their corpus (the SPARQL
 # patterns target the rfc: vocab; lints are Tier-3 integrity checks; the
 # rule derives rfc:emits from diagnostic-code mentions in rule text).

@@ -36,7 +36,7 @@ rather than assumed.
 
 ## Verified results
 
-Executed against `rdf/ontology/aion-rfc.ttl` + `rdf/ontology/authoring.ttl` +
+Executed against `rdf/ontology/gnomon-rfc.ttl` + `rdf/ontology/authoring.ttl` +
 the fixture:
 
 **Gates** (zero-row, fail the build):
@@ -131,7 +131,7 @@ python3 - <<'PY'
 from rdflib import Graph
 import glob, os
 g = Graph()
-for f in ['rdf/ontology/aion-rfc.ttl', 'rdf/ontology/authoring.ttl',
+for f in ['rdf/ontology/gnomon-rfc.ttl', 'rdf/ontology/authoring.ttl',
           'rdf/lint/authoring/fixtures/envelope-conflict.ttl']:
     g.parse(f, format='turtle')
 for q in sorted(glob.glob('rdf/lint/authoring/*.rq')):

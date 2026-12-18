@@ -22,7 +22,7 @@ import { defineAgent, defineDynamic } from "eve";
  *   * The prompt carries a customer's authorization vocabulary — their roles,
  *     their permission names, their org structure. Invariant ① keeps their DATA
  *     out of spec; their MODEL still goes to whoever serves the tokens. Bedrock
- *     keeps that inside an account SAVVI already controls, in a chosen region.
+ *     keeps that inside an account the operator already controls, in a chosen region.
  *   * On Fargate or Lambda a task role signs the request, so there is no API key
  *     in an environment variable and nothing to rotate. That is strictly better
  *     than any key-based path, and it is the same

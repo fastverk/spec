@@ -53,7 +53,7 @@ So the plan front-loads the parts that need nobody's permission, and puts eve
 where a machine genuinely cannot decide: **choosing between three readings of a
 word that differ by 47 records.**
 
-**Assumption this plan runs under:** SAVVI wants the app useful to a product
+**Assumption this plan runs under:** The operator wants the app useful to a product
 owner within one quarter, and is willing to spend a Studio engineer's time on a
 Probe endpoint. If Studio cannot fund that, stop after Phase 2 — everything after
 it is scaffolding around a count that will never arrive.
@@ -135,7 +135,7 @@ Of Studio's 60 surfaces:
 | colon-form permission tokens (`sponsor:edit`, `deploy:*`, …) | 8 | 38 | exact match against Studio's permission enum |
 | decomposer noise (`or`, `act`, `rule, not rows`, `deletion`, `intersected`, `at issue time`) | 6 | 6 | `retractTerm` — "this is not a term" |
 | identifier-shaped (`team_memberships`, `sponsor_grants.created_by_id`, `/dev/login`, …) | 9 | 9 | exact match against the schema catalog |
-| **residual — judgement** (`public`, `admin`, `org admins`, `SAVVI admin`, `reseller agreement`, `two-level hierarchy`, …) | **37** | **54** | somebody has to decide |
+| **residual — judgement** (`public`, `admin`, `org admins`, `operator admin`, `reseller agreement`, `two-level hierarchy`, …) | **37** | **54** | somebody has to decide |
 
 All 38 colon-form rows come from `term_source: "code-span"` — the author's own
 backticks (`tools/import/decompose.py` reads terms off markup and nothing else).
@@ -430,7 +430,7 @@ author"); and colocating the JVM and the front door in one task at one replica.
 
 ## 5. The phases
 
-Each phase names a number a SAVVI person can watch move, and the gate that proves
+Each phase names a number a operator person can watch move, and the gate that proves
 it. Phase 0 is measured in hours.
 
 ### Phase 0 — retract the six noise surfaces. **Day 1.**

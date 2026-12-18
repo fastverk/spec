@@ -83,7 +83,7 @@
     {
       "claim_id": "auth-22",
       "rung": "R0",
-      "discipline": "SAVVI access and staff operations",
+      "discipline": "Operator access and staff operations",
       "stalled_on": "modality-unstated: the text states no modal verb, so rfc:MUST is a placeholder awaiting a person",
       "dependent_count": 0,
       "project": "studio"
@@ -91,7 +91,7 @@
     {
       "claim_id": "auth-28",
       "rung": "R0",
-      "discipline": "SAVVI access and staff operations",
+      "discipline": "Operator access and staff operations",
       "stalled_on": "modality-unstated: the text states no modal verb, so rfc:MUST is a placeholder awaiting a person",
       "dependent_count": 0,
       "project": "studio"
@@ -179,7 +179,7 @@
     {
       "claim_id": "auth-54",
       "rung": "R0",
-      "discipline": "SAVVI access and staff operations",
+      "discipline": "Operator access and staff operations",
       "stalled_on": "not-decomposed: modality was pattern-matched from the claim text and nobody has confirmed it; no terms grounded, so nothing can be checked yet",
       "dependent_count": 0,
       "project": "studio"
@@ -283,7 +283,7 @@
     {
       "claim_id": "auth-20",
       "rung": "R2",
-      "discipline": "SAVVI access and staff operations",
+      "discipline": "Operator access and staff operations",
       "stalled_on": "unbound-terms: 4 term(s) named and none confirmed \u2014 sponsor:edit, sponsor:analytics, deploy:nonproduction, deploy:production",
       "dependent_count": 0,
       "project": "studio"
@@ -291,7 +291,7 @@
     {
       "claim_id": "auth-21",
       "rung": "R2",
-      "discipline": "SAVVI access and staff operations",
+      "discipline": "Operator access and staff operations",
       "stalled_on": "unbound-terms: 1 term(s) named and none confirmed \u2014 public",
       "dependent_count": 0,
       "project": "studio"
@@ -299,7 +299,7 @@
     {
       "claim_id": "auth-23",
       "rung": "R2",
-      "discipline": "SAVVI access and staff operations",
+      "discipline": "Operator access and staff operations",
       "stalled_on": "unbound-terms: 1 term(s) named and none confirmed \u2014 rule, not rows",
       "dependent_count": 0,
       "project": "studio"
@@ -331,15 +331,15 @@
     {
       "claim_id": "auth-27",
       "rung": "R2",
-      "discipline": "SAVVI access and staff operations",
-      "stalled_on": "unbound-terms: 1 term(s) named and none confirmed \u2014 SAVVI admin",
+      "discipline": "Operator access and staff operations",
+      "stalled_on": "unbound-terms: 1 term(s) named and none confirmed \u2014 Operator admin",
       "dependent_count": 0,
       "project": "studio"
     },
     {
       "claim_id": "auth-29",
       "rung": "R2",
-      "discipline": "SAVVI access and staff operations",
+      "discipline": "Operator access and staff operations",
       "stalled_on": "unbound-terms: 3 term(s) named and none confirmed \u2014 impersonator, act, session.created",
       "dependent_count": 0,
       "project": "studio"
@@ -428,7 +428,7 @@
       "claim_id": "auth-43",
       "rung": "R2",
       "discipline": "resellers",
-      "stalled_on": "unbound-terms: 10 term(s) named and none confirmed \u2014 sponsor:create, {sponsor:edit}, platform admin, SAVVI admin, reseller agreement, Platform admins, SAVVI admins, or, book team, grant permission set",
+      "stalled_on": "unbound-terms: 10 term(s) named and none confirmed \u2014 sponsor:create, {sponsor:edit}, platform admin, operator admin, reseller agreement, Platform admins, operator admins, or, book team, grant permission set",
       "dependent_count": 0,
       "project": "studio"
     },
@@ -540,7 +540,7 @@
       "claim_id": "auth-60",
       "rung": "R2",
       "discipline": "environments and deployment",
-      "stalled_on": "unbound-terms: 2 term(s) named and none confirmed \u2014 production, SAVVI admin",
+      "stalled_on": "unbound-terms: 2 term(s) named and none confirmed \u2014 production, operator admin",
       "dependent_count": 0,
       "project": "studio"
     },
@@ -572,7 +572,7 @@
       "claim_id": "auth-65",
       "rung": "R2",
       "discipline": "users and organization directory",
-      "stalled_on": "unbound-terms: 2 term(s) named and none confirmed \u2014 SAVVI staff, org admins",
+      "stalled_on": "unbound-terms: 2 term(s) named and none confirmed \u2014 Operator staff, org admins",
       "dependent_count": 0,
       "project": "studio"
     },
@@ -593,6 +593,6 @@
       "project": "studio"
     }
   ],
-  "corpus_version": "corpus:b22cd35e1854ea7d",
+  "corpus_version": "corpus:99b8cf3482f48c06",
   "unreachable_repos": []
 }

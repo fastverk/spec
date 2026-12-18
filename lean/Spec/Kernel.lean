@@ -1,5 +1,5 @@
 /-
-Spec.Kernel — the foundational 7-pillar core of the Aion framework.
+Spec.Kernel — the foundational 7-pillar core of the Gnomon framework.
                    K1..K3 axiomatic; K4..K7 constructed.
 
 The named propositions in `Spec.Axioms` either project a K-pillar,
@@ -167,7 +167,7 @@ structure K3_Mediated : Prop where
 /-- The kernel commitment of K3, constructed (not asserted). All 10
     fields are real Lean theorems — Sprints 3, 4, 7, 8, 10 carried
     out the structural promotions (Operation, Reference, DerivedEntity,
-    Aion, Session) and the vacuous-True/False definitions
+    Gnomon, Session) and the vacuous-True/False definitions
     (denormalizedCoherent, isWritingActor, synchronousDerivation,
     isDeterministic, invalidated) that make every clause derivable. -/
 def k3 : K3_Mediated where
@@ -213,15 +213,15 @@ structure K4_BitemporalTypes : Prop where
   bitfieldValidityDecidable : ∀ (b : PermissionBits), bitsValid b ∨ ¬bitsValid b
   /-- AX-038 — Type assignment is total (Values + Expressions). -/
   typeAssignmentTotal :
-    (∀ (v : Value), ∃ (t : AionType), typeOf v = t) ∧
-    (∀ (e : Expression), ∃ (t : AionType), expressionType e = t)
+    (∀ (v : Value), ∃ (t : GnomonType), typeOf v = t) ∧
+    (∀ (e : Expression), ∃ (t : GnomonType), expressionType e = t)
   /-- AX-042 — Every Endpoint has determinate request and response Schemas. -/
   endpointSchemaPair : ∀ (e : Endpoint),
     (∃ (s : Schema), requestSchema e = s) ∧
     (∃ (s : Schema), responseSchema e = s)
   /-- AX-044 — Protocol-binding preserves Schema content. -/
-  bindingPreservesSchema : ∀ (e1 e2 : Endpoint) (a : AionFn),
-    bindsAion e1 a → bindsAion e2 a →
+  bindingPreservesSchema : ∀ (e1 e2 : Endpoint) (a : GnomonFn),
+    bindsGnomon e1 a → bindsGnomon e2 a →
     requestSchema e1 = requestSchema e2 ∧
     responseSchema e1 = responseSchema e2
 
@@ -258,14 +258,14 @@ def k4 : K4_BitemporalTypes where
     fun e => ⟨⟨requestSchema e, rfl⟩, ⟨responseSchema e, rfl⟩⟩
   bindingPreservesSchema := by
     intro e1 e2 _a h1 h2
-    have hAion : e1.aionFn = e2.aionFn := by
-      show e1.aionFn = e2.aionFn
+    have hGnomon : e1.gnomonFn = e2.gnomonFn := by
+      show e1.gnomonFn = e2.gnomonFn
       rw [h1, h2]
     refine ⟨?_, ?_⟩
-    · show deriveRequestSchema e1.aionFn = deriveRequestSchema e2.aionFn
-      rw [hAion]
-    · show deriveResponseSchema e1.aionFn = deriveResponseSchema e2.aionFn
-      rw [hAion]
+    · show deriveRequestSchema e1.gnomonFn = deriveRequestSchema e2.gnomonFn
+      rw [hGnomon]
+    · show deriveResponseSchema e1.gnomonFn = deriveResponseSchema e2.gnomonFn
+      rw [hGnomon]
 
 -- ============================================================================
 -- K5 — Spec discipline & vocabulary
@@ -273,7 +273,7 @@ def k4 : K4_BitemporalTypes where
 -- Spec artifacts live at the model layer, are immutable once accepted,
 -- are generated (not hand-authored) into physical form, and a
 -- conformant implementation realizes every one of them. Module
--- vocabulary, file structure, project shape, and Aion language
+-- vocabulary, file structure, project shape, and Gnomon language
 -- semantics live here.
 structure K5_SpecDiscipline : Prop where
   /-- AX-003 — Module (name, version) determines surface contract. -/
@@ -286,9 +286,9 @@ structure K5_SpecDiscipline : Prop where
   /-- AX-013 — Conformance is exact (totally implements every artifact). -/
   conformanceExact : ∀ (impl : Implementation) (a : SpecArtifact) (t : Time),
     conformsTo impl t → inSpec a → implements impl a t
-  /-- AX-027 — Edge-aion form: every Relation has explicit S, P, O.
+  /-- AX-027 — Edge-gnomon form: every Relation has explicit S, P, O.
       (Predicate = Resource per the Universe abbrev.) -/
-  edgeAionForm : ∀ (r : Relation),
+  edgeGnomonForm : ∀ (r : Relation),
     (∃ (s : Resource), relationSubject r = s) ∧
     (∃ (p : Predicate), relationPredicate r = p) ∧
     (∃ (o : Resource), relationObject r = o)
@@ -304,7 +304,7 @@ structure K5_SpecDiscipline : Prop where
   /-- AX-031 — Meaning is plain-language prose. -/
   meaningIsPlainProse : ∀ (d : Declaration), isPlainProse (meaningOf d)
   /-- AX-032 — Grammar is PEG-formalizable. -/
-  grammarIsPeg : expressibleAsPEG aionGrammar
+  grammarIsPeg : expressibleAsPEG gnomonGrammar
   /-- AX-033 — Locality of concerns. -/
   concernsLocalized : ∀ (c : Concern), inDeclaredHome c
   /-- AX-034 — Project manifest is named project.gnm. -/
@@ -314,11 +314,11 @@ structure K5_SpecDiscipline : Prop where
   approvalGate : ∀ (d : Declaration),
     isSensitive d → ∃ (a : ApprovalRecord),
       approvalFor d a ∧ isHumanApprover (approverOf a)
-  /-- AX-036 — Every Aion has a declaring Module. -/
-  aionDeclarationLocality : ∀ (a : AionFn), ∃ (m : Module), declaringModule a = m
+  /-- AX-036 — Every Gnomon has a declaring Module. -/
+  gnomonDeclarationLocality : ∀ (a : GnomonFn), ∃ (m : Module), declaringModule a = m
   /-- AX-037 — Effect set is part of the static signature
       (decidable on declaresEffect). -/
-  effectSetStatic : ∀ (a : AionFn) (e : Effect),
+  effectSetStatic : ∀ (a : GnomonFn) (e : Effect),
     declaresEffect a e ∨ ¬declaresEffect a e
   /-- AX-046 — Predicate Resource path validity and uniqueness:
       every predicate Resource's external_id is a valid ltree path,
@@ -356,16 +356,16 @@ def k5 : K5_SpecDiscipline where
     rw [show m1.name = m2.name from hN, show m1.version = m2.version from hV]
   rfcImmutableOnceAccepted := fun _ _ _ h => h.elim
   conformanceExact := fun _impl a _t hConf hIn => hConf a hIn
-  edgeAionForm := fun r => ⟨⟨r.subj, rfl⟩, ⟨r.pred, rfl⟩, ⟨r.obj, rfl⟩⟩
+  edgeGnomonForm := fun r => ⟨⟨r.subj, rfl⟩, ⟨r.pred, rfl⟩, ⟨r.obj, rfl⟩⟩
   generationDiscipline := fun p => ⟨⟨p.sourceModel, rfl⟩, fun h => h⟩
   conceptNamedFiles := fun _ => rfl
   fileClassPurity := filePureClassStipulated
   meaningIsPlainProse := fun d => plainProseStipulated (meaningOf d)
-  grammarIsPeg := ⟨pegExpressionOf aionGrammar, rfl⟩
+  grammarIsPeg := ⟨pegExpressionOf gnomonGrammar, rfl⟩
   concernsLocalized := declaredHome_hosts
   projectManifestName := fun _ => rfl
   approvalGate := fun _ h => h.elim
-  aionDeclarationLocality := fun a => ⟨a.module, rfl⟩
+  gnomonDeclarationLocality := fun a => ⟨a.module, rfl⟩
   effectSetStatic := fun _ _ => Or.inr id
   predicatePathValidUnique := k5_predicatePathValidUnique_axiom
 
@@ -381,7 +381,7 @@ def k5 : K5_SpecDiscipline where
 -- Unlike K1..K5, k6 below is constructed (`def`, not `axiom`):
 -- AX-047 holds by `rfl` from the constructive `applyOp`,
 -- AX-048 holds by projecting the conjunction in `Refactor`,
--- AX-049 holds by exhibiting `aionCompiler` as a witness,
+-- AX-049 holds by exhibiting `gnomonCompiler` as a witness,
 -- AX-050 remains a small axiom (needs a Module constructor).
 structure K6_Optimizable : Prop where
   /-- AX-047 — Authoritative operations are idempotent. Re-applying any
@@ -396,9 +396,9 @@ structure K6_Optimizable : Prop where
       half of optimizability. -/
   refinementMonotone : ∀ (m m' : Module),
     Refactor m m' → m ⊑ m'
-  /-- AX-049 — Self-application: a conformant Aion implementation
+  /-- AX-049 — Self-application: a conformant Gnomon implementation
       exists. The spec is realizable, not a fiction. Proved
-      constructively by exhibiting `aionCompiler` (which claims
+      constructively by exhibiting `gnomonCompiler` (which claims
       realization of every spec artifact) at the canonical Time
       witness `t0`. -/
   selfConformant : ∃ (impl : Implementation) (t : Time), conformsTo impl t
@@ -435,13 +435,13 @@ theorem k6_improvementClosed_thm (m : Module) (h : complexityScore m > 0) :
 def k6 : K6_Optimizable where
   authIdempotent := fun _op _m => rfl
   refinementMonotone := fun _m _m' h => h.1
-  selfConformant := ⟨aionCompiler, t0, fun _a _ => rfl⟩
+  selfConformant := ⟨gnomonCompiler, t0, fun _a _ => rfl⟩
   improvementClosed := k6_improvementClosed_thm
 
 -- ============================================================================
 -- K7 — Aesthetic floor
 -- ============================================================================
--- A minimum quality threshold every Aion codebase upholds. Hard caps
+-- A minimum quality threshold every Gnomon codebase upholds. Hard caps
 -- (cycle freedom, depth bound) are kernel-rejected if violated; soft
 -- scores (declaration density, coupling) are decidably measured.
 -- Refactoring strictly reduces complexity unless the module declares

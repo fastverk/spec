@@ -155,7 +155,7 @@
       "project": "studio"
     },
     {
-      "discipline": "SAVVI access and staff operations",
+      "discipline": "Operator access and staff operations",
       "steward": "",
       "claim_count": 8,
       "typed_count": 0,
@@ -298,6 +298,6 @@
       "project": "studio"
     }
   ],
-  "corpus_version": "corpus:b22cd35e1854ea7d",
+  "corpus_version": "corpus:99b8cf3482f48c06",
   "unreachable_repos": []
 }

@@ -2,7 +2,7 @@
 Spec.Corpus.Schema — shared structures for the per-RFC modules.
 
 Phase 2 of the dep-graph inversion: instead of authoring TTL directly,
-each RFC's content lives in a Lean module under `Aion.Rfc.RfcNNNN`
+each RFC's content lives in a Lean module under `Gnomon.Rfc.RfcNNNN`
 that uses these structures. The committed kg/turtle/RFC-NNNN.ttl
 becomes a build artifact, regenerated from the Lean modules.
 
@@ -63,7 +63,7 @@ inductive SectionKind where
   deriving DecidableEq, Repr
 
 /-- Proof-discharge tier for a NormativeStatement, per the
-    self-application principle in `narrative/aion-roadmap.md`:
+    self-application principle in `narrative/gnomon-roadmap.md`:
 
     • **Structural** — definitionally true from the model's
       construction. Example: "Wires can't carry null" — `WireValue`

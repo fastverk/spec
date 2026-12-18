@@ -52,7 +52,7 @@ sh_test(
         # keep.
         "//corpus/ampere:all_ttl",
         "//corpus/studio:all_ttl",
-        "//rdf/ontology:aion-rfc.ttl",
+        "//rdf/ontology:gnomon-rfc.ttl",
         "//rdf/ontology:authoring.ttl",
         "//rdf/ontology:tier.ttl",
         "//mocks/ux:panels.authoring-form.textproto",

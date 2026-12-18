@@ -49,12 +49,12 @@ filegroup(
 )
 
 # Generic spec-framework Lean modules. Exposed as source labels so cross-repo
-# consumers (Aion's lean_test targets) list them in their own `srcs` —
+# consumers (Gnomon's lean_test targets) list them in their own `srcs` —
 # rules_lean shares Lean source at the file level, not via a LeanInfo provider
 # (same pattern as @rules_postgres//lean). The namespace is neutral `Spec.*`
 # (Spec.{Universe,Predicates,Kernel,Axioms}, Spec.Emit.{TtlEmit,MdEmit},
 # Spec.Corpus.Schema) so any consumer can ground its own corpus on the kernel
-# without inheriting an `Aion`-specific name.
+# without inheriting an `Gnomon`-specific name.
 exports_files([
     "Spec/Universe.lean",
     "Spec/Predicates.lean",

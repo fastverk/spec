@@ -15,7 +15,7 @@
 # Keyed on the ABSENCE of any rdf:type, deliberately not on "not a
 # rfc:Document", and deliberately not on the edge predicates (rfc:dependsOn,
 # rfc:references, …): a reasoner closure that propagates edges onto nodes
-# typed in another file (Aion's kg/inferred/) must not fire this.
+# typed in another file (Gnomon's kg/inferred/) must not fire this.
 #
 # The controls live in rdf/ontology/fixtures/: the exact pre-fix Studio node
 # (expect_untyped_detected counts exactly one row) and the typed corpora

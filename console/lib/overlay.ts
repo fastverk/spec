@@ -73,7 +73,7 @@ const str = (o: Row, k: string): string => {
 //
 // The separator must be NUL and not a space: Rust keys these maps on a
 // `(String, String)` tuple, which cannot collide, and a flattened string key
-// can. Studio's surfaces include `SAVVI admin` and `Grant management`, so with a
+// can. Studio's surfaces include `operator admin` and `Grant management`, so with a
 // space separator `("studio", "a b")` and `("studio a", "b")` are one key. NUL
 // cannot occur in either half: the log-line domain refuses control characters.
 const SEP = "\u0000";

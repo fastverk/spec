@@ -770,7 +770,7 @@
     },
     {
       "requirement_id": "auth-1",
-      "predicate": "Every organization kind (\u00a72.1) may authenticate through SSO, email domain, or email invite. Each platform-owning org, reseller, broker, sponsor organization, and SAVVI is a distinct **WorkOS Organization**. WorkOS Organizations provide authentication (org-scoped sessions), SSO and other auth methods (domains, invitations, MFA where required \u2014 AUTH-54), and memberships with org-level roles such as `admin` (AUTH-53). Studio authorization is layered in the application database (\u00a74.11); it is not WorkOS FGA. On the SAVVI organization, org `admin` also covers AUTH-27.",
+      "predicate": "Every organization kind (\u00a72.1) may authenticate through SSO, email domain, or email invite. Each platform-owning org, reseller, broker, sponsor organization, and the operator is a distinct **WorkOS Organization**. WorkOS Organizations provide authentication (org-scoped sessions), SSO and other auth methods (domains, invitations, MFA where required \u2014 AUTH-54), and memberships with org-level roles such as `admin` (AUTH-53). Studio authorization is layered in the application database (\u00a74.11); it is not WorkOS FGA. On the operator's organization, org `admin` also covers AUTH-27.",
       "discipline": "organizations and identity",
       "modality": "MAY",
       "rung": "R2",
@@ -806,7 +806,7 @@
     },
     {
       "requirement_id": "auth-12",
-      "predicate": "`private`: invisible (not-found) except to members of an assigned team (at their role's level), **org admins** of an org holding the sponsor in its pool (at that org's public baseline, still \u2229 grant \u2014 AUTH-31), and SAVVI staff (\u00a74.8).",
+      "predicate": "`private`: invisible (not-found) except to members of an assigned team (at their role's level), **org admins** of an org holding the sponsor in its pool (at that org's public baseline, still \u2229 grant \u2014 AUTH-31), and operator staff (\u00a74.8).",
       "discipline": "visibility",
       "modality": "MUST",
       "rung": "R2",
@@ -830,7 +830,7 @@
     },
     {
       "requirement_id": "auth-14",
-      "predicate": "Effective permission on a sponsor = union(visibility baseline \u00a74.5.1, team-role permissions \u00a72.5) \u2229 grant set (AUTH-31). The union takes the max tier and keeps any orthogonal permission (`sponsor:analytics`, `deploy:*`) either side confers. Platform-owning org and SAVVI (\u00a74.8) use the full set as the grant cap. One pure function (\u00a74.11) answers point checks, lists, search, and deploy (AUTH-49).",
+      "predicate": "Effective permission on a sponsor = union(visibility baseline \u00a74.5.1, team-role permissions \u00a72.5) \u2229 grant set (AUTH-31). The union takes the max tier and keeps any orthogonal permission (`sponsor:analytics`, `deploy:*`) either side confers. Platform-owning org and the operator (\u00a74.8) use the full set as the grant cap. One pure function (\u00a74.11) answers point checks, lists, search, and deploy (AUTH-49).",
       "discipline": "permissions",
       "modality": "MUST",
       "rung": "R2",
@@ -914,8 +914,8 @@
     },
     {
       "requirement_id": "auth-20",
-      "predicate": "Every sponsor is treated as granted to the SAVVI WorkOS Organization with the full permission set (`sponsor:edit`, `sponsor:analytics`, `deploy:nonproduction`, `deploy:production`, plus future). Owning-org visibility does not constrain SAVVI (\u00a74.5.1).",
-      "discipline": "SAVVI access and staff operations",
+      "predicate": "Every sponsor is treated as granted to the operator's WorkOS Organization with the full permission set (`sponsor:edit`, `sponsor:analytics`, `deploy:nonproduction`, `deploy:production`, plus future). Owning-org visibility does not constrain the operator (\u00a74.5.1).",
+      "discipline": "Operator access and staff operations",
       "modality": "MUST",
       "rung": "R2",
       "implementation": "",
@@ -926,8 +926,8 @@
     },
     {
       "requirement_id": "auth-21",
-      "predicate": "Within SAVVI, auto-granted sponsors follow \u00a74.5 (arrive `public`, AUTH-39); SAVVI admins may tighten visibility and use SAVVI teams normally.",
-      "discipline": "SAVVI access and staff operations",
+      "predicate": "Within the operator org, auto-granted sponsors follow \u00a74.5 (arrive `public`, AUTH-39); operator admins may tighten visibility and use operator teams normally.",
+      "discipline": "Operator access and staff operations",
       "modality": "MAY",
       "rung": "R2",
       "implementation": "",
@@ -939,7 +939,7 @@
     {
       "requirement_id": "auth-22",
       "predicate": "The system grant is not revocable by other orgs; grant listings show it as a system grant (AUTH-34).",
-      "discipline": "SAVVI access and staff operations",
+      "discipline": "Operator access and staff operations",
       "modality": "MUST",
       "rung": "R0",
       "implementation": "",
@@ -951,7 +951,7 @@
     {
       "requirement_id": "auth-23",
       "predicate": "System grant is a **rule, not rows** in the effective-permission function (AUTH-14, \u00a74.11).",
-      "discipline": "SAVVI access and staff operations",
+      "discipline": "Operator access and staff operations",
       "modality": "MUST",
       "rung": "R2",
       "implementation": "",
@@ -998,20 +998,20 @@
     },
     {
       "requirement_id": "auth-27",
-      "predicate": "Platform create, import, and the in-app Impersonate entry point require **SAVVI admin**.",
-      "discipline": "SAVVI access and staff operations",
+      "predicate": "Platform create, import, and the in-app Impersonate entry point require **Operator admin**.",
+      "discipline": "Operator access and staff operations",
       "modality": "MUST",
       "rung": "R2",
       "implementation": "",
       "population": "\u2014",
       "outcome": "NOT-EVALUATED",
-      "blocked_on": "unbound-terms: 1 term(s) named and none confirmed \u2014 SAVVI admin",
+      "blocked_on": "unbound-terms: 1 term(s) named and none confirmed \u2014 Operator admin",
       "project": "studio"
     },
     {
       "requirement_id": "auth-28",
-      "predicate": "Impersonation capability is WorkOS-only (environment opt-in + dashboard seats). The in-app entry point is a UX signal for SAVVI admins only.",
-      "discipline": "SAVVI access and staff operations",
+      "predicate": "Impersonation capability is WorkOS-only (environment opt-in + dashboard seats). The in-app entry point is a UX signal for operator admins only.",
+      "discipline": "Operator access and staff operations",
       "modality": "MUST",
       "rung": "R0",
       "implementation": "",
@@ -1023,7 +1023,7 @@
     {
       "requirement_id": "auth-29",
       "predicate": "Impersonation sessions surface via `impersonator` / `act` claim (in-app banner) and WorkOS `session.created` audit events.",
-      "discipline": "SAVVI access and staff operations",
+      "discipline": "Operator access and staff operations",
       "modality": "MUST",
       "rung": "R2",
       "implementation": "",
@@ -1070,7 +1070,7 @@
     },
     {
       "requirement_id": "auth-30",
-      "predicate": "Who may grant a sponsor to another WorkOS Organization: platform users with `sponsor:edit`, org admins, SAVVI staff (AUTH-20), and **reseller admins** for stamped sponsors (AUTH-51, no escalation). Each grant carries an explicit permission set from \u00a72.4; orthogonal permissions (`sponsor:analytics`, `deploy:*`) only when listed. At most one grant exists per (sponsor, recipient org); granting again updates that grant's permission set (AUTH-32).",
+      "predicate": "Who may grant a sponsor to another WorkOS Organization: platform users with `sponsor:edit`, org admins, operator staff (AUTH-20), and **reseller admins** for stamped sponsors (AUTH-51, no escalation). Each grant carries an explicit permission set from \u00a72.4; orthogonal permissions (`sponsor:analytics`, `deploy:*`) only when listed. At most one grant exists per (sponsor, recipient org); granting again updates that grant's permission set (AUTH-32).",
       "discipline": "grants",
       "modality": "MAY",
       "rung": "R2",
@@ -1226,7 +1226,7 @@
     },
     {
       "requirement_id": "auth-42",
-      "predicate": "Sponsors are created under a platform by users who may create on that platform: any user of the platform-owning organization, SAVVI staff (\u00a74.8), and any user of an org with a **reseller agreement** for the platform (\u00a74.7). There is no per-user create designation. Regardless of who creates it, the sponsor is owned by the platform (AUTH-3). At create time the creator chooses team assignment(s) and the creating org's visibility; after creation, only an **org admin** of that org may change visibility (AUTH-41).",
+      "predicate": "Sponsors are created under a platform by users who may create on that platform: any user of the platform-owning organization, operator staff (\u00a74.8), and any user of an org with a **reseller agreement** for the platform (\u00a74.7). There is no per-user create designation. Regardless of who creates it, the sponsor is owned by the platform (AUTH-3). At create time the creator chooses team assignment(s) and the creating org's visibility; after creation, only an **org admin** of that org may change visibility (AUTH-41).",
       "discipline": "platforms and sponsors",
       "modality": "MAY",
       "rung": "R2",
@@ -1238,14 +1238,14 @@
     },
     {
       "requirement_id": "auth-43",
-      "predicate": "A **platform admin** or **SAVVI admin** may establish a **reseller agreement** between a platform and another WorkOS Organization. **Platform admins** may add a reseller **only by name and domain** (reuse the WorkOS Organization that owns the domain, or create and mirror one); they must not be offered an organization picker that would disclose other platforms' reseller partners. **SAVVI admins** may add by selecting an existing mirrored organization **or** by name and domain. Webhooks never invent agreements. The agreement confers `sponsor:create` (AUTH-42) and specifies a platform-owned **book team** and default **grant permission set** (typically `{sponsor:edit}`). Platform admins see only their agreements; SAVVI admins may manage any platform's.",
+      "predicate": "A **platform admin** or **Operator admin** may establish a **reseller agreement** between a platform and another WorkOS Organization. **Platform admins** may add a reseller **only by name and domain** (reuse the WorkOS Organization that owns the domain, or create and mirror one); they must not be offered an organization picker that would disclose other platforms' reseller partners. **Operator admins** may add by selecting an existing mirrored organization **or** by name and domain. Webhooks never invent agreements. The agreement confers `sponsor:create` (AUTH-42) and specifies a platform-owned **book team** and default **grant permission set** (typically `{sponsor:edit}`). Platform admins see only their agreements; operator admins may manage any platform's.",
       "discipline": "resellers",
       "modality": "MUST_NOT",
       "rung": "R2",
       "implementation": "",
       "population": "\u2014",
       "outcome": "NOT-EVALUATED",
-      "blocked_on": "unbound-terms: 10 term(s) named and none confirmed \u2014 sponsor:create, {sponsor:edit}, platform admin, SAVVI admin, reseller agreement, Platform admins, SAVVI admins, or, book team, grant permission set",
+      "blocked_on": "unbound-terms: 10 term(s) named and none confirmed \u2014 sponsor:create, {sponsor:edit}, platform admin, operator admin, reseller agreement, Platform admins, operator admins, or, book team, grant permission set",
       "project": "studio"
     },
     {
@@ -1382,8 +1382,8 @@
     },
     {
       "requirement_id": "auth-54",
-      "predicate": "SAVVI WorkOS Organization requires MFA.",
-      "discipline": "SAVVI access and staff operations",
+      "predicate": "The operator's WorkOS Organization requires MFA.",
+      "discipline": "Operator access and staff operations",
       "modality": "MUST",
       "rung": "R0",
       "implementation": "",
@@ -1406,7 +1406,7 @@
     },
     {
       "requirement_id": "auth-56",
-      "predicate": "Authorization-data changes are recorded in `authz_audit_log`. The log is append-only; reading it is reserved to SAVVI admins.",
+      "predicate": "Authorization-data changes are recorded in `authz_audit_log`. The log is append-only; reading it is reserved to operator admins.",
       "discipline": "identity mapping and audit",
       "modality": "MUST",
       "rung": "R2",
@@ -1418,7 +1418,7 @@
     },
     {
       "requirement_id": "auth-57",
-      "predicate": "Sponsor attribute edits require effective `sponsor:edit` (AUTH-14). Sponsor **deletion** is reserved to users of the platform-owning organization and SAVVI staff, and removes downstream data. There is no sponsor archive state \u2014 retirement is modeled by archiving plan years (story 33). A stamped reseller's lifecycle authority (AUTH-51) covers archival/offboarding workflows, not deletion.",
+      "predicate": "Sponsor attribute edits require effective `sponsor:edit` (AUTH-14). Sponsor **deletion** is reserved to users of the platform-owning organization and operator staff, and removes downstream data. There is no sponsor archive state \u2014 retirement is modeled by archiving plan years (story 33). A stamped reseller's lifecycle authority (AUTH-51) covers archival/offboarding workflows, not deletion.",
       "discipline": "platforms and sponsors",
       "modality": "MUST",
       "rung": "R2",
@@ -1430,7 +1430,7 @@
     },
     {
       "requirement_id": "auth-58",
-      "predicate": "**Task templates** are platform-scoped, optionally audienced to a reseller. Managing them (create/edit/delete) requires SAVVI staff or an org admin of the platform-owning organization. Instantiating a template follows normal task-creation rules (effective `sponsor:edit` on the target sponsor), and the template's platform/reseller audience must match the sponsor.",
+      "predicate": "**Task templates** are platform-scoped, optionally audienced to a reseller. Managing them (create/edit/delete) requires operator staff or an org admin of the platform-owning organization. Instantiating a template follows normal task-creation rules (effective `sponsor:edit` on the target sponsor), and the template's platform/reseller audience must match the sponsor.",
       "discipline": "platforms and sponsors",
       "modality": "MUST",
       "rung": "R2",
@@ -1442,7 +1442,7 @@
     },
     {
       "requirement_id": "auth-59",
-      "predicate": "**Platform visibility**: a platform is visible to its owning org (as owner) and \u2014 as non-owner viewer \u2014 to orgs holding a \u00a74.6 grant on any of its sponsors or a reseller agreement for it. SAVVI sees all platforms as owner. **Environment visibility** follows platform visibility.",
+      "predicate": "**Platform visibility**: a platform is visible to its owning org (as owner) and \u2014 as non-owner viewer \u2014 to orgs holding a \u00a74.6 grant on any of its sponsors or a reseller agreement for it. Operator members sees all platforms as owner. **Environment visibility** follows platform visibility.",
       "discipline": "environments and deployment",
       "modality": "MUST",
       "rung": "R2",
@@ -1466,14 +1466,14 @@
     },
     {
       "requirement_id": "auth-60",
-      "predicate": "Platform create requires **SAVVI admin** (AUTH-27). Platform attribute edits and environment management (create/edit/delete) are reserved to the platform-owning organization (SAVVI acts as owner everywhere). Platform deletion requires SAVVI admin. An environment is **production** iff its stage is `production` (AUTH-25).",
+      "predicate": "Platform create requires **Operator admin** (AUTH-27). Platform attribute edits and environment management (create/edit/delete) are reserved to the platform-owning organization (the operator acts as owner everywhere). Platform deletion requires operator admin. An environment is **production** iff its stage is `production` (AUTH-25).",
       "discipline": "environments and deployment",
       "modality": "MUST",
       "rung": "R2",
       "implementation": "",
       "population": "\u2014",
       "outcome": "NOT-EVALUATED",
-      "blocked_on": "unbound-terms: 2 term(s) named and none confirmed \u2014 production, SAVVI admin",
+      "blocked_on": "unbound-terms: 2 term(s) named and none confirmed \u2014 production, operator admin",
       "project": "studio"
     },
     {
@@ -1502,7 +1502,7 @@
     },
     {
       "requirement_id": "auth-63",
-      "predicate": "A user's **collaborating organizations** are: their own org, the platform-owning org and every grant-holding org of each sponsor in their org's pool, and SAVVI (AUTH-23). The user directory lists active members of collaborating orgs only (default scope) or own-org members only (team pickers, AUTH-6); an all-users scope is SAVVI-staff-only. The directory is never a vehicle to enumerate unrelated organizations' users.",
+      "predicate": "A user's **collaborating organizations** are: their own org, the platform-owning org and every grant-holding org of each sponsor in their org's pool, and the operator (AUTH-23). The user directory lists active members of collaborating orgs only (default scope) or own-org members only (team pickers, AUTH-6); an all-users scope is operator-staff-only. The directory is never a vehicle to enumerate unrelated organizations' users.",
       "discipline": "users and organization directory",
       "modality": "MUST_NOT",
       "rung": "R2",
@@ -1514,7 +1514,7 @@
     },
     {
       "requirement_id": "auth-64",
-      "predicate": "Direct user lookup succeeds for SAVVI staff, for active members of a collaborating org, and for users referenced on an entity the viewer can already see (plan-year contact/implementor/broker, task assignee/delegate); otherwise not-found (AUTH-17).",
+      "predicate": "Direct user lookup succeeds for operator staff, for active members of a collaborating org, and for users referenced on an entity the viewer can already see (plan-year contact/implementor/broker, task assignee/delegate); otherwise not-found (AUTH-17).",
       "discipline": "users and organization directory",
       "modality": "MUST",
       "rung": "R0",
@@ -1526,14 +1526,14 @@
     },
     {
       "requirement_id": "auth-65",
-      "predicate": "The full organization catalog is browsable by **SAVVI staff** (including selecting existing orgs as resellers, AUTH-43) and by **org admins** of reseller orgs under agreement or holding stamped sponsors (grant recipient pickers). **Platform-owning org admins do not** receive the full catalog \u2014 they add resellers by name and domain only (AUTH-43) so other platforms' reseller partners are not disclosed. Everyone else sees only organizations they belong to.",
+      "predicate": "The full organization catalog is browsable by **Operator staff** (including selecting existing orgs as resellers, AUTH-43) and by **org admins** of reseller orgs under agreement or holding stamped sponsors (grant recipient pickers). **Platform-owning org admins do not** receive the full catalog \u2014 they add resellers by name and domain only (AUTH-43) so other platforms' reseller partners are not disclosed. Everyone else sees only organizations they belong to.",
       "discipline": "users and organization directory",
       "modality": "MUST",
       "rung": "R2",
       "implementation": "",
       "population": "\u2014",
       "outcome": "NOT-EVALUATED",
-      "blocked_on": "unbound-terms: 2 term(s) named and none confirmed \u2014 SAVVI staff, org admins",
+      "blocked_on": "unbound-terms: 2 term(s) named and none confirmed \u2014 Operator staff, org admins",
       "project": "studio"
     },
     {
@@ -1550,7 +1550,7 @@
     },
     {
       "requirement_id": "auth-67",
-      "predicate": "SAVVI org admins can list and manage teams across all organizations (membership stays constrained to the team's own org, AUTH-6). SAVVI members see sponsor\u2013team assignments across organizations (stories 23, 27\u201329).",
+      "predicate": "Operator org admins can list and manage teams across all organizations (membership stays constrained to the team's own org, AUTH-6). Operator members see sponsor\u2013team assignments across organizations (stories 23, 27\u201329).",
       "discipline": "visibility",
       "modality": "MUST",
       "rung": "R0",
@@ -1597,6 +1597,6 @@
       "project": "studio"
     }
   ],
-  "corpus_version": "corpus:b22cd35e1854ea7d",
+  "corpus_version": "corpus:99b8cf3482f48c06",
   "unreachable_repos": []
 }

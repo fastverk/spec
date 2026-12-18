@@ -10,8 +10,8 @@
 # =============================================================================
 # Authoring / Coherence Ontology (TBox) — v1 · RFC-002 §6
 #
-# A DOMAIN-NEUTRAL profile layered on the Aion RFC ontology
-# (rdf/ontology/aion-rfc.ttl). It adds the five things RFC-002 §2.2 identifies as
+# A DOMAIN-NEUTRAL profile layered on the Gnomon RFC ontology
+# (rdf/ontology/gnomon-rfc.ttl). It adds the five things RFC-002 §2.2 identifies as
 # missing, and nothing else:
 #
 #   1. the proposal    — a content-addressed delta with provenance (au:Proposal)
@@ -38,9 +38,9 @@
 # =============================================================================
 
 <https://gnomon.sh/ontology/authoring> a owl:Ontology ;
-    rdfs:label "Aion Authoring & Coherence Ontology" ;
-    dcterms:title "Aion Authoring & Coherence Ontology" ;
-    dcterms:description "Proposals, the formalization ladder, witnessed cross-discipline conflict, and the quantity/scope typing that makes cross-domain incoherence machine-detectable. A domain-neutral profile over the Aion RFC ontology." ;
+    rdfs:label "Gnomon Authoring & Coherence Ontology" ;
+    dcterms:title "Gnomon Authoring & Coherence Ontology" ;
+    dcterms:description "Proposals, the formalization ladder, witnessed cross-discipline conflict, and the quantity/scope typing that makes cross-domain incoherence machine-detectable. A domain-neutral profile over the Gnomon RFC ontology." ;
     owl:imports <https://gnomon.sh/ontology/rfc> ;
     owl:versionInfo "1.0.0" .
 

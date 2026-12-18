@@ -45,7 +45,7 @@ pkg_tar(
         "//corpus/studio:proposals.ttl",
         "//corpus/studio:terms.ttl",
         "//rdf/lint/authoring:queries",
-        "//rdf/ontology:aion-rfc.ttl",
+        "//rdf/ontology:gnomon-rfc.ttl",
         "//rdf/ontology:authoring.ttl",
         "//rdf/ontology:tier.ttl",
     ],
@@ -69,7 +69,7 @@ oci_image(
         # rather than forking it; derivation.rs admissibility counts only
         # FAILED deltas.
         "--gate=tier_rung_coherence=/corpus/tier-rung-coherence.rq",
-        "/corpus/aion-rfc.ttl",
+        "/corpus/gnomon-rfc.ttl",
         "/corpus/authoring.ttl",
         "/corpus/tier.ttl",
         "/corpus/corpus.ttl",

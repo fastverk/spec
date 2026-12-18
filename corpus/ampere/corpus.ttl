@@ -1,7 +1,7 @@
 # corpus.ttl — the AMPERE seed graph: 14 documents across 12 disciplines.
 #
 # Companion to disciplines.ttl (registries) and conflicts.ttl (planted conflicts
-# + resolutions). Loaded together with rdf/ontology/aion-rfc.ttl and
+# + resolutions). Loaded together with rdf/ontology/gnomon-rfc.ttl and
 # rdf/ontology/authoring.ttl.
 #
 # CITATION POSTURE: see the banner in disciplines.ttl. Every clause number and

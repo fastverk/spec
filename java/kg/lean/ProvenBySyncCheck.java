@@ -28,8 +28,8 @@ import kg.Loader;
  * Forward direction:
  *   For every {@code <ns> rfc:provenBy "X"} triple, verify that
  *   identifier `X` exists somewhere in
- *   {@code lean/Aion/Spec/Theorems.lean} or
- *   {@code lean/Aion/Derivations/Proofs.lean} as a {@code theorem X}
+ *   {@code lean/Gnomon/Spec/Theorems.lean} or
+ *   {@code lean/Gnomon/Derivations/Proofs.lean} as a {@code theorem X}
  *   declaration whose theorem block does NOT contain `sorry`. A
  *   missing or sorry'd theorem fails the gate — we never claim
  *   "proven" without a real proof.
@@ -56,10 +56,10 @@ public final class ProvenBySyncCheck {
     public static void main(String[] args) throws IOException {
         Path kgRoot = Loader.resolveKgRoot();
         Path workspace = kgRoot.getParent();
-        Path theoremsRoot = workspace.resolve("lean/Aion/Spec");
-        Path proofsFile = workspace.resolve("lean/Aion/Derivations/Proofs.lean");
+        Path theoremsRoot = workspace.resolve("lean/Gnomon/Spec");
+        Path proofsFile = workspace.resolve("lean/Gnomon/Derivations/Proofs.lean");
 
-        // Gather every Theorems.lean under lean/Aion/Spec/** (the monolith was
+        // Gather every Theorems.lean under lean/Gnomon/Spec/** (the monolith was
         // split into per-area files on 2026-05-30). Each file is scanned the
         // same way; we union the results.
         java.util.List<Path> theoremsFiles = new java.util.ArrayList<>();

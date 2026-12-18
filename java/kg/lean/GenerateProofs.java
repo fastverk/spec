@@ -31,7 +31,7 @@ import kg.reasoner.llm.LlmTask;
  * theorem (with a real proof, not sorry) that derives the NS's
  * propositional content from the cited axioms via the cited rule.
  *
- * Output: {@code lean/Aion/Derivations/Proofs.lean} — one
+ * Output: {@code lean/Gnomon/Derivations/Proofs.lean} — one
  * {@code theorem} per derivation. Some compile, some don't (degrade
  * to sorry-with-comment). The CI's {@code lean_test} verifies what
  * compiles; coverage % shows in {@code kg_metrics}.
@@ -39,7 +39,7 @@ import kg.reasoner.llm.LlmTask;
  * Honest scope: this is best-effort. Many NSes are domain-specific
  * (specific diagnostic codes, specific algorithmic behaviors) and
  * don't map cleanly to the universe types/predicates in
- * {@code Aion.Spec.Universe}/{@code Predicates}. Those degrade to
+ * {@code Gnomon.Spec.Universe}/{@code Predicates}. Those degrade to
  * sorry. Each successful proof is one more kernel-verified theorem.
  *
  * Cost: ~$0.02 per derivation under Sonnet 4.6 (each prompt ~3k
@@ -57,7 +57,7 @@ public final class GenerateProofs {
     private static final String RULE_PREFIX = "https://gnomon.sh/rfc/rule/";
 
     private static final String SYSTEM_PROMPT = """
-        You are a Lean 4 proof engineer for the Aion spec's audit \
+        You are a Lean 4 proof engineer for the Gnomon spec's audit \
         layer. Given:
           - The natural-language statement of a normative rule (NS).
           - A small library of axioms, each a real Lean 4 Prop \
@@ -93,7 +93,7 @@ public final class GenerateProofs {
           {"kind":"defer",
            "reason":"<short explanation of why no real proof is possible>"}
 
-        The Aion namespace is open — refer to predicates and types \
+        The Gnomon namespace is open — refer to predicates and types \
         by short name (e.g. `kindOf`, `Resource`). Refer to axioms \
         by their `ax_AX_NNN` short name.
 
@@ -132,7 +132,7 @@ public final class GenerateProofs {
         }
         if (kgRoot == null) kgRoot = Loader.resolveKgRoot();
         if (outFile == null) outFile = kgRoot.getParent().resolve(
-            "lean/Aion/Derivations/Proofs.lean");
+            "lean/Gnomon/Derivations/Proofs.lean");
 
         Dataset ds = Loader.loadDataset(kgRoot);
         String axiomCatalog = readAxiomsCatalog(kgRoot);
@@ -225,7 +225,7 @@ public final class GenerateProofs {
     private static String buildUserPromptPrefix(String universeBlock, String predicatesBlock) {
         StringBuilder sb = new StringBuilder();
         sb.append("# Universe types & predicates available\n\n");
-        sb.append("All identifiers below are open under `namespace Aion.Spec`.\n\n");
+        sb.append("All identifiers below are open under `namespace Gnomon.Spec`.\n\n");
         sb.append("```lean\n");
         sb.append(universeBlock);
         sb.append("\n-- Predicates / functions over those types:\n");
@@ -325,7 +325,7 @@ public final class GenerateProofs {
     }
 
     private static String readAxiomsCatalog(Path kgRoot) throws IOException {
-        Path p = kgRoot.getParent().resolve("lean/Aion/Spec/Axioms.lean");
+        Path p = kgRoot.getParent().resolve("lean/Gnomon/Spec/Axioms.lean");
         return Files.readString(p, StandardCharsets.UTF_8);
     }
 
@@ -334,7 +334,7 @@ public final class GenerateProofs {
      *  type to Universe.lean automatically appears in the LLM prompt
      *  without code changes here. */
     private static String readUniverseBlock(Path kgRoot) throws IOException {
-        Path p = kgRoot.getParent().resolve("lean/Aion/Spec/Universe.lean");
+        Path p = kgRoot.getParent().resolve("lean/Gnomon/Spec/Universe.lean");
         StringBuilder sb = new StringBuilder();
         for (String line : Files.readAllLines(p, StandardCharsets.UTF_8)) {
             String t = line.trim();
@@ -348,7 +348,7 @@ public final class GenerateProofs {
     /** Extract every {@code axiom <name> : <signature>} declaration from
      *  Predicates.lean. Signatures are kept; comments are skipped. */
     private static String readPredicatesBlock(Path kgRoot) throws IOException {
-        Path p = kgRoot.getParent().resolve("lean/Aion/Spec/Predicates.lean");
+        Path p = kgRoot.getParent().resolve("lean/Gnomon/Spec/Predicates.lean");
         StringBuilder sb = new StringBuilder();
         for (String line : Files.readAllLines(p, StandardCharsets.UTF_8)) {
             String t = line.trim();
@@ -361,7 +361,7 @@ public final class GenerateProofs {
 
     private static Map<String, String> readInferenceRulesCatalog() {
         // Hard-coded summaries of the 5 rule soundness theorems (matches
-        // lean/Aion/Logic/InferenceRulesProofs.lean signatures).
+        // lean/Gnomon/Logic/InferenceRulesProofs.lean signatures).
         Map<String, String> m = new TreeMap<>();
         m.put("typeInstantiation",
             "theorem typeInstantiation_sound :\n" +
@@ -387,7 +387,7 @@ public final class GenerateProofs {
 
     private static void emitHeader(StringBuilder buf) {
         buf.append("/-\n");
-        buf.append("Aion.Derivations.Proofs — DO NOT EDIT.\n\n");
+        buf.append("Gnomon.Derivations.Proofs — DO NOT EDIT.\n\n");
         buf.append("Generated by kg.lean.GenerateProofs from the live corpus.\n");
         buf.append("For each :Derivation, the LLM proposed a Lean theorem with a\n");
         buf.append("real proof composing the cited axioms via the cited rule. Some\n");
@@ -402,8 +402,8 @@ public final class GenerateProofs {
         buf.append("set_option linter.unusedSectionVars false\n\n");
         buf.append("open _root_.Spec\n");
         buf.append("open _root_.Spec.Logic\n");
-        buf.append("open Aion\n\n");
-        buf.append("namespace Aion.Derivations.Proofs\n\n");
+        buf.append("open Gnomon\n\n");
+        buf.append("namespace Gnomon.Derivations.Proofs\n\n");
     }
 
     private static void emitTheorem(StringBuilder buf, Derivation d, String prop, String proof) {
@@ -436,7 +436,7 @@ public final class GenerateProofs {
     }
 
     private static void emitFooter(StringBuilder buf, int proved, int deferred, int errors) {
-        buf.append("end Aion.Derivations.Proofs\n\n");
+        buf.append("end Gnomon.Derivations.Proofs\n\n");
         buf.append("-- Generated summary:\n");
         buf.append("--   Proved   : ").append(proved).append("\n");
         buf.append("--   Deferred : ").append(deferred).append("\n");

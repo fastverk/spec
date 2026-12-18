@@ -100,7 +100,7 @@ message EvaluateRequest {
 
 message EvaluateResponse {
   string invariant_id = 1;
-  // Which implementation answered — "studio-nextjs", "aion".
+  // Which implementation answered — "studio-nextjs", "gnomon".
   string implementation = 2;
   Outcome outcome = 3;
   Population population = 4;
