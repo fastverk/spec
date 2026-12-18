@@ -1,7 +1,7 @@
 # ratio-corpus.ttl — the materialized ratio spec corpus (Phase 0 seed graph).
 #
 # The crank-001 corpus (the conservation kernel + the 16 advertised components),
-# expressed as instances of the shared spec vocabulary (rdf/ontology/aion-rfc.ttl)
+# expressed as instances of the shared spec vocabulary (rdf/ontology/gnomon-rfc.ttl)
 # so it loads into Jena and is gated by spec_corpus_gates (SHACL shapes + the four
 # consistency invariants). This is the first reverse-diffusion step materialized
 # as a real graph: every prior crank measurement (claims, edges, hubs) now has a
@@ -11,13 +11,13 @@
 # (core-12) are the kernel hubs; portfolio-accounting (RFC-0901) is the
 # read-projection hub; every component dependsOn the kernel, forming the
 # near-star. Documents carry RFC-09xx ids (the vocabulary's Document id form);
-# these are ratio-corpus docs, not Aion RFCs.
+# these are ratio-corpus docs, not Gnomon RFCs.
 #
 # Densification note: this seed carries one primary motif claim per component
 # (~18 NormativeStatements, ~24 edges) — the well-formed skeleton. Crank-002
 # densifies toward the full 73 claims / 64 edges.
 
-@prefix :   <https://aion.savvi.io/ontology/rfc#> .
+@prefix :   <https://gnomon.sh/ontology/rfc#> .
 @prefix rc: <https://ratio.dev/corpus/> .
 
 # =============================================================================

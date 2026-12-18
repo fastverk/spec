@@ -15,15 +15,18 @@ import type { Row } from "./overlay";
  * and stays one click away in the picker, because dropping one would be a change
  * to what the gates measure wearing the clothes of a display change: `ampere`
  * carries every conflict (12), every envelope (2) and every witness row (33) in
- * the corpus, and `studio` has none of any of them — being prose at R0/R2 with no
+ * the corpus, and `lending` has none of any of them — being prose at R0/R2 with no
  * typed quantities, nothing in it can produce an empty envelope or a modality
  * clash. A corpus without `ampere` would run the conflict and envelope gates over
  * rows that cannot trip them: a gate that examines nothing and reports success
  * forever, which is the shape this repo exists to refuse (invariant ③).
  *
- * So the default moves and the data stays.
+ * So the default moves and the data stays. It names `lending` because that is
+ * the project whose proposals.ttl is materialized from the authoring log
+ * (tools/proposals/promote.sh PROJECTS) — a pane should open on the corpus its
+ * writes will actually land in.
  */
-export const DEFAULT_PROJECT = "studio";
+export const DEFAULT_PROJECT = "lending";
 
 /** The projects named by a set of rows, deduplicated and in a stable order. */
 export function projectsIn(rows: readonly Row[]): string[] {

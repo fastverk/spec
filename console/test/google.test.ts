@@ -2,7 +2,7 @@
  * The tenant gate, shown to REJECT.
  *
  * ⛔ RFC-003 §10, verbatim: *"The OAuth flow has since been run end to end
- * against the live deployment by a `savvifi.com` account. What is still
+ * against the live deployment by an `example.org` account. What is still
  * unverified is the refusal: no sign-in has been attempted from outside the
  * hosted domain, so `GOOGLE_ALLOWED_DOMAIN` is proved to admit and not yet
  * proved to reject."*
@@ -31,15 +31,15 @@ const cfg: GoogleConfig = {
   clientId: "cid",
   clientSecret: "secret",
   redirectUri: "https://console.example/api/auth/callback",
-  allowedDomain: "savvifi.com",
+  allowedDomain: "example.org",
 };
 
 /** A verified Workspace account — the positive control every case is measured against. */
 const good: IdClaims = {
   sub: "110452103958871",
-  email: "ada@savvifi.com",
+  email: "ada@example.org",
   email_verified: true,
-  hd: "savvifi.com",
+  hd: "example.org",
   name: "Ada",
   nonce: NONCE,
 };
@@ -55,20 +55,20 @@ describe("the tenant gate admits", () => {
     expect(r.ok).toBe(true);
     if (r.ok) {
       expect(r.session.sub).toBe("110452103958871");
-      expect(r.session.email).toBe("ada@savvifi.com");
+      expect(r.session.email).toBe("ada@example.org");
     }
   });
 
   it("and lower-cases the address, because the log is forever", () => {
-    const r = check({ email: "Ada@Savvifi.com" });
+    const r = check({ email: "Ada@Example.org" });
     expect(r.ok).toBe(true);
-    if (r.ok) expect(r.session.email).toBe("ada@savvifi.com");
+    if (r.ok) expect(r.session.email).toBe("ada@example.org");
   });
 
   it("and falls back to the address when Google sends no name", () => {
     const r = check({ name: undefined });
     expect(r.ok).toBe(true);
-    if (r.ok) expect(r.session.name).toBe("ada@savvifi.com");
+    if (r.ok) expect(r.session.name).toBe("ada@example.org");
   });
 });
 
@@ -76,11 +76,11 @@ describe("the tenant gate refuses", () => {
   it("⛔ a consumer account wearing the right address and no `hd`", () => {
     // THE CASE THE MODULE HEADER EXISTS FOR: "a consumer Google account can carry
     // an arbitrary alternate address, and `email` alone would let one in."
-    // Anyone can add ada@savvifi.com as an alternate on a personal account; only
+    // Anyone can add ada@example.org as an alternate on a personal account; only
     // Google can assert `hd`. This is the attack, and until now nothing ran it.
     const r = check({ hd: undefined });
     expect(r.ok).toBe(false);
-    if (!r.ok) expect(r.message).toContain("limited to savvifi.com");
+    if (!r.ok) expect(r.message).toContain("limited to example.org");
   });
 
   it("⛔ an account from another Workspace entirely", () => {
@@ -92,20 +92,20 @@ describe("the tenant gate refuses", () => {
   it("⛔ the other half of the belt: the right `hd`, an address somewhere else", () => {
     // Neither check substitutes for the other, so each must be shown to refuse
     // on its own. Without this case, deleting the suffix check would pass.
-    const r = check({ hd: "savvifi.com", email: "ada@example.com" });
+    const r = check({ hd: "example.org", email: "ada@example.com" });
     expect(r.ok).toBe(false);
   });
 
   it("⛔ an address that merely ENDS with the domain", () => {
-    // `ada@notsavvifi.com` ends with the substring `savvifi.com`. The suffix
+    // `ada@notexample.org` ends with the substring `example.org`. The suffix
     // check includes the `@` and this is the case that says so — with `hd` set
     // CORRECTLY, so the hd check cannot be what refuses it and the assertion is
     // about the suffix and nothing else.
-    const r = check({ hd: "savvifi.com", email: "ada@notsavvifi.com" });
+    const r = check({ hd: "example.org", email: "ada@notexample.org" });
     expect(r.ok).toBe(false);
     // The same address with a real `@` boundary is admitted, which is what makes
     // the case above a statement about the boundary rather than about the string.
-    expect(check({ hd: "savvifi.com", email: "ada@savvifi.com" }).ok).toBe(true);
+    expect(check({ hd: "example.org", email: "ada@example.org" }).ok).toBe(true);
   });
 
   it("an unverified address", () => {

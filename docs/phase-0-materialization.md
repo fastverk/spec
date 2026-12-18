@@ -14,8 +14,8 @@ real data, not estimates.
 - **Seed graph** — [`corpus/ratio-corpus.ttl`](../corpus/ratio-corpus.ttl): the
   conservation kernel + the 16 advertised components as `:Document`s /
   `:NormativeStatement`s in the shared vocabulary
-  ([`rdf/ontology/aion-rfc.ttl`](../rdf/ontology/aion-rfc.ttl)). No new vocabulary
-  was needed — the existing Aion RFC ontology + gates already speak claims,
+  ([`rdf/ontology/gnomon-rfc.ttl`](../rdf/ontology/gnomon-rfc.ttl)). No new vocabulary
+  was needed — the existing Gnomon RFC ontology + gates already speak claims,
   modalities, and `dependsOn`/`refines` edges, and its semantic lints
   (`claim-contradiction`, `modality-conflict`, `dead-depends-on`, `grounding`,
   `term-drift`) map onto the `E(G)` terms.

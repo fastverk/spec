@@ -38,7 +38,7 @@ import kg.reasoner.llm.LlmRule;
  *
  * Loads the authored corpus (kg/turtle/, kg/turtle-domain/, kg/turtle-claims/),
  * wraps it with Jena's OWL-MICRO reasoner, materializes the *new* triples
- * (closure - authored), and writes them to {@code kg/inferred/aion-inferred.ttl}
+ * (closure - authored), and writes them to {@code kg/inferred/gnomon-inferred.ttl}
  * with provenance markers ({@code rfc:inferredBy "OWL-MICRO"}).
  *
  * The Loader unions inferred + authored graphs so kg_lint, kg_metrics,
@@ -53,7 +53,7 @@ import kg.reasoner.llm.LlmRule;
  */
 public final class KgReasoner {
 
-    private static final String RFC_NS = "https://aion.savvi.io/ontology/rfc#";
+    private static final String RFC_NS = "https://gnomon.sh/ontology/rfc#";
     private static final String OWL_MICRO_TAG = "OWL-MICRO";
 
     static {
@@ -73,7 +73,7 @@ public final class KgReasoner {
 
         Path kgRoot = Loader.resolveKgRoot();
         Path inferredDir = kgRoot.resolve("inferred");
-        Path target = inferredDir.resolve("aion-inferred.ttl");
+        Path target = inferredDir.resolve("gnomon-inferred.ttl");
 
         ComputeResult cr = computeInferredWithContext(kgRoot, enableLlm);
         byte[] bytes = Writer.writeStable(cr.inferred, cr.context);
@@ -81,7 +81,7 @@ public final class KgReasoner {
         if (checkOnly) {
             byte[] existing = Files.exists(target) ? Files.readAllBytes(target) : new byte[0];
             if (!java.util.Arrays.equals(existing, bytes)) {
-                System.err.println("kg/inferred/aion-inferred.ttl is out of sync with the reasoner.");
+                System.err.println("kg/inferred/gnomon-inferred.ttl is out of sync with the reasoner.");
                 System.err.println("Run: bazel run //kg/java/reasoner:kg_reasoner");
                 System.exit(1);
             }
@@ -171,7 +171,7 @@ public final class KgReasoner {
         }
 
         // Layer 3 — LLM-gated rules. Strictly opt-in via --enable-llm.
-        // Off by default so the committed kg/inferred/aion-inferred.ttl
+        // Off by default so the committed kg/inferred/gnomon-inferred.ttl
         // stays purely deterministic (OWL-MICRO + Jena rules only) and
         // CI's reasoner_sync_test always reproduces it byte-for-byte
         // without an LLM cache or API key. With --enable-llm an author
@@ -229,7 +229,7 @@ public final class KgReasoner {
 
     /** Resolve the configured LLM adapter via {@link LlmProviders}.
      *  Provider selection (LLM_PROVIDER env, or auto-detect) and cache
-     *  location (AionPaths.cacheDir/llm) live in one place there. */
+     *  location (GnomonPaths.cacheDir/llm) live in one place there. */
     private static LlmAdapter buildLlmAdapter() {
         return LlmProviders.resolve();
     }
@@ -277,34 +277,34 @@ public final class KgReasoner {
     }
 
     /** Triples worth keeping in the inferred graph: those whose
-     *  predicate is in Aion namespaces and whose subject and object
-     *  (when a Resource) are either Aion-namespaced or blank nodes
+     *  predicate is in Gnomon namespaces and whose subject and object
+     *  (when a Resource) are either Gnomon-namespaced or blank nodes
      *  defined within the corpus. This drops RDFS/OWL housekeeping
      *  (every Document being inferred to be an owl:Thing) but keeps
      *  rule-derived triples like {@code _:rule_b1 :emits rfc:M36010}
      *  even when the rule itself is a blank node — the deterministic
      *  Writer assigns content-hash labels so byte-stability survives. */
     private static boolean isInteresting(Statement s) {
-        if (!isAionPredicate(s.getPredicate())) return false;
-        if (!isAionOrBlank(s.getSubject())) return false;
-        if (s.getObject().isResource() && !isAionOrBlank(s.getObject().asResource())) return false;
+        if (!isGnomonPredicate(s.getPredicate())) return false;
+        if (!isGnomonOrBlank(s.getSubject())) return false;
+        if (s.getObject().isResource() && !isGnomonOrBlank(s.getObject().asResource())) return false;
         // Skip self-edges (e.g., owl:sameAs reflexive triples).
         if (s.getObject().isResource() && s.getSubject().equals(s.getObject().asResource())) return false;
         return true;
     }
 
-    private static boolean isAionPredicate(Resource r) {
+    private static boolean isGnomonPredicate(Resource r) {
         if (r == null || r.isAnon()) return false;
         String iri = r.getURI();
-        return iri.startsWith("https://aion.savvi.io/");
+        return iri.startsWith("https://gnomon.sh/");
     }
 
-    private static boolean isAionOrBlank(RDFNode node) {
+    private static boolean isGnomonOrBlank(RDFNode node) {
         if (node == null || !node.isResource()) return false;
         Resource r = node.asResource();
         if (r.isAnon()) return true;
         String iri = r.getURI();
-        return iri.startsWith("https://aion.savvi.io/");
+        return iri.startsWith("https://gnomon.sh/");
     }
 
     // -----------------------------------------------------------------------
@@ -317,8 +317,8 @@ public final class KgReasoner {
         // resource (via the //kg/java:loader dep); domain TBox is kg-root.
         Loader.loadFrameworkVocab(into);
         for (Path p : List.of(
-                kgRoot.resolve("ontology/aion-domain.ttl"),
-                kgRoot.resolve("ontology/aion-claims.ttl"))) {
+                kgRoot.resolve("ontology/gnomon-domain.ttl"),
+                kgRoot.resolve("ontology/gnomon-claims.ttl"))) {
             if (Files.isRegularFile(p)) RDFDataMgr.read(into, p.toUri().toString());
         }
     }
@@ -348,12 +348,12 @@ public final class KgReasoner {
             to.setNsPrefix(e.getKey(), e.getValue());
         }
         // The authored corpus has prefix collisions (the empty `:` prefix
-        // is claimed by aion-claims, but aion-rfc.ttl uses it too). Force
+        // is claimed by gnomon-claims, but gnomon-rfc.ttl uses it too). Force
         // explicit prefixes for the three ontology namespaces so the
         // inferred output is unambiguous.
-        to.setNsPrefix("rfco",   "https://aion.savvi.io/ontology/rfc#");
-        to.setNsPrefix("dom",    "https://aion.savvi.io/ontology/domain#");
-        to.setNsPrefix("claim",  "https://aion.savvi.io/ontology/claims#");
+        to.setNsPrefix("rfco",   "https://gnomon.sh/ontology/rfc#");
+        to.setNsPrefix("dom",    "https://gnomon.sh/ontology/domain#");
+        to.setNsPrefix("claim",  "https://gnomon.sh/ontology/claims#");
         if (!to.getNsPrefixMap().containsKey("rdf")) {
             to.setNsPrefix("rdf", "http://www.w3.org/1999/02/22-rdf-syntax-ns#");
         }

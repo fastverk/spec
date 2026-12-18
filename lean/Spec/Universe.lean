@@ -7,7 +7,7 @@ and Statements have constructible raw input shapes and locally certified
 value types. Shared population constraints require explicit admission
 certificates. The axioms in Spec.Axioms state properties at these boundaries.
 
-Why opaque? We are not trying to fully formalize Aion's runtime
+Why opaque? We are not trying to fully formalize Gnomon's runtime
 in Lean — that would require a complete operational semantics
 (months of work). What we ARE doing is making the axioms
 *structurally manipulable*: each axiom becomes a real Lean Prop
@@ -43,19 +43,19 @@ abbrev Time : Type := Nat
     trivially provable as `rfl` (a Resource's id is the projection
     of its `rawId` field, identical at any time).
 
-    Naming note: the framework uses "aion" in two senses (see
+    Naming note: the framework uses "gnomon" in two senses (see
     docs/rfc-0036/rationale.md alignment note and
-    docs/rfc-0007/rationale.md). The lowercase "aion" is the
+    docs/rfc-0007/rationale.md). The lowercase "gnomon" is the
     universal carrier of the graph: Resource and Statement together,
     "two physical tables, conceptually one primitive". The uppercase
-    `Aion` declared further down (RFC-0007 sense) is the
+    `Gnomon` declared further down (RFC-0007 sense) is the
     *computational* unit (typed, identity-bearing function with
     declared effects). They overlap but are not identical:
-    - Every `Aion` is backed by a `Resource` (its identity row).
-    - Not every `Resource` is an `Aion` (e.g., a derived data row).
-    - Edge-relations are `Statement`s, not `Aion`s.
+    - Every `Gnomon` is backed by a `Resource` (its identity row).
+    - Not every `Resource` is an `Gnomon` (e.g., a derived data row).
+    - Edge-relations are `Statement`s, not `Gnomon`s.
     AX-011 (resourceId ≠ statementId) operationalizes the
-    "one ID space, two table types" half of the lowercase-aion
+    "one ID space, two table types" half of the lowercase-gnomon
     definition — proved structurally because `EntityId` has disjoint
     constructors for Resource ids and Statement ids. -/
 structure RawResource where
@@ -113,8 +113,8 @@ structure RawStatement.LocalValidity (s : RawStatement) : Prop where
   intervalOk : s.validFrom ≤ s.validTo
 
 /-- A Statement — the triple (subject, predicate, object) plus
-    bitemporal extent. The other half of the lowercase "aion"
-    primitive (edge-aion form). See `Resource` doc for the naming
+    bitemporal extent. The other half of the lowercase "gnomon"
+    primitive (edge-gnomon form). See `Resource` doc for the naming
     convention.
 
     Promoted from opaque to a structure carrying its SPO references,
@@ -338,10 +338,10 @@ inductive SpecArtifact where
   | k4_endpointSchemaPair | k4_bindingPreservesSchema
   -- K5 — Spec discipline & vocabulary (15)
   | k5_moduleSurfaceUnique | k5_rfcImmutableOnceAccepted
-  | k5_conformanceExact | k5_edgeAionForm | k5_generationDiscipline
+  | k5_conformanceExact | k5_edgeGnomonForm | k5_generationDiscipline
   | k5_conceptNamedFiles | k5_fileClassPurity | k5_meaningIsPlainProse
   | k5_grammarIsPeg | k5_concernsLocalized | k5_projectManifestName
-  | k5_approvalGate | k5_aionDeclarationLocality | k5_effectSetStatic
+  | k5_approvalGate | k5_gnomonDeclarationLocality | k5_effectSetStatic
   | k5_predicatePathValidUnique
   -- K6 — Optimizable substrate (4)
   | k6_authIdempotent | k6_refinementMonotone | k6_selfConformant
@@ -353,7 +353,7 @@ inductive SpecArtifact where
   | k7_boundedDeclarationDensity | k7_boundedCoupling
 deriving DecidableEq
 
-/-- An implementation of the Aion spec — the artifact that
+/-- An implementation of the Gnomon spec — the artifact that
     "conforms" or "doesn't" per AX-013. Promoted from opaque to a
     structure carrying a `realizes` map: an implementation says, for
     each `SpecArtifact`, whether it claims realization of that
@@ -371,7 +371,7 @@ structure Implementation where
 structure Boundary where
 deriving Inhabited
 
-/-- A declaration of an Aion entity (aion, relation, projection,
+/-- A declaration of an Gnomon entity (gnomon, relation, projection,
     etc.). AX-024 constrains where these may live. -/
 opaque Declaration : Type
 
@@ -419,7 +419,7 @@ opaque Concept : Type
 axiom defaultConcept : Concept
 noncomputable instance : Inhabited Concept := ⟨defaultConcept⟩
 
-/-- A source file in an Aion module. AX-030 constrains what
+/-- A source file in an Gnomon module. AX-030 constrains what
     declarations may appear together in one file. Promoted to a
     structure so K5.AX-029 (concept-named) is provable. -/
 structure File where
@@ -614,7 +614,7 @@ opaque EpistemicStatus : Type
 axiom defaultEpistemicStatus : EpistemicStatus
 noncomputable instance : Inhabited EpistemicStatus := ⟨defaultEpistemicStatus⟩
 
-/-- A semantic Kind — the declared semantic type tag every Aion
+/-- A semantic Kind — the declared semantic type tag every Gnomon
     instance references per RFC-0007 (b17). Opaque; runtime
     classifier owns membership. -/
 opaque Kind : Type
@@ -622,16 +622,16 @@ opaque Kind : Type
 axiom defaultKind : Kind
 noncomputable instance : Inhabited Kind := ⟨defaultKind⟩
 
-/-- An Aion instance — the universal-graph atomic record.
+/-- An Gnomon instance — the universal-graph atomic record.
     Promoted to a structure carrying its `kind` (RFC-0007 b17),
     its `epistemicStatus` (b62), and its optional `lineage`
     reference (b8 MAY-clause). These projections make the
     corresponding RFC-0007 NSes provable by `rfl` over the
     structural fields. -/
-structure Aion where
+structure Gnomon where
   kind : Kind
   epistemicStatus : EpistemicStatus
-  /-- The Actor that wrote this Aion. RFC-0007 b34 states the
+  /-- The Actor that wrote this Gnomon. RFC-0007 b34 states the
       epistemic status MUST be set by the writing actor (not by a
       post-hoc process); carrying the writing actor on the same
       record makes the "set-by" projection equal the field by
@@ -639,16 +639,16 @@ structure Aion where
   writingActor : Actor
   lineage : Option Lineage
 
-noncomputable instance : Inhabited Aion :=
+noncomputable instance : Inhabited Gnomon :=
   ⟨{ kind := defaultKind
    , epistemicStatus := defaultEpistemicStatus
    , writingActor := defaultActor
    , lineage := none }⟩
 
-/-- A relation between two entities — encoded as an edge-aion per
+/-- A relation between two entities — encoded as an edge-gnomon per
     AX-027 (subject + predicate + object), never as a joined column.
     Promoted to a structure carrying its S, P, O so K5.AX-027
-    (edgeAionForm) is provable by field projection. -/
+    (edgeGnomonForm) is provable by field projection. -/
 structure Relation where
   subj : Resource
   pred : Resource    -- Predicate := Resource
@@ -659,7 +659,7 @@ deriving Inhabited
     explaining the concept's purpose. AX-031 constrains its content. -/
 opaque MeaningField : Type
 
-/-- The Aion grammar — a formal language definition. AX-032 says
+/-- The Gnomon grammar — a formal language definition. AX-032 says
     it's expressible as a PEG. -/
 opaque Grammar : Type
 
@@ -690,47 +690,47 @@ opaque ApprovalRecord : Type
 
 -- ============================================================================
 -- Tier 1 — computational substrate (the runtime nouns)
--- Most of the corpus's deferred derivations talk about Aions invoking
+-- Most of the corpus's deferred derivations talk about Gnomons invoking
 -- Operations, Effects flowing through type-checked Values, Expressions
 -- evaluating, etc. None of that vocabulary existed before this batch.
 -- ============================================================================
 
-/-- An Aion — the central addressable computation unit of the framework.
+/-- An Gnomon — the central addressable computation unit of the framework.
     Declared in a Module, has typed inputs/outputs and a declared effect
     set. Promoted to a structure carrying its declaring Module, which
-    makes K5.AX-036 (aionDeclarationLocality — every Aion has a
+    makes K5.AX-036 (gnomonDeclarationLocality — every Gnomon has a
     determinate declaring Module) provable by field projection. -/
-structure AionFn where
-  /-- The Module that declares this AionFn per AX-036. -/
+structure GnomonFn where
+  /-- The Module that declares this GnomonFn per AX-036. -/
   module : Module
 
-noncomputable instance : Inhabited AionFn := ⟨{ module := default }⟩
+noncomputable instance : Inhabited GnomonFn := ⟨{ module := default }⟩
 
-/-- A canonical AionFn witness for downstream Inhabited needs.
-    Naming note: the framework's prose still calls these "Aions"
+/-- A canonical GnomonFn witness for downstream Inhabited needs.
+    Naming note: the framework's prose still calls these "Gnomons"
     (RFC-0007's typed-function sense — see the Resource doc above
     for the lowercase/uppercase convention). The Lean type is named
-    `AionFn` to disambiguate from `Aion.Spec.Algebra.Aion` (the
+    `GnomonFn` to disambiguate from `Gnomon.Spec.Algebra.Gnomon` (the
     universal carrier from RFC-0036). -/
-noncomputable def defaultAionFn : AionFn := default
+noncomputable def defaultGnomonFn : GnomonFn := default
 
-/-- An Effect — a declared side-effect attribution on an Aion.
+/-- An Effect — a declared side-effect attribution on an Gnomon.
     Examples (per RFC-0007 / RFC-0024): mutation of named state, IO,
-    network egress. Effects are part of an Aion's signature and are
+    network egress. Effects are part of an Gnomon's signature and are
     enforced at compile time, not at runtime. -/
 opaque Effect : Type
 
-/-- An AionType — the Aion-language type primitive. Named with the
-    `Aion` prefix because Lean's built-in `Type` would shadow.
-    Per RFC-0006, AionType is structural identity over named shapes
+/-- An GnomonType — the Gnomon-language type primitive. Named with the
+    `Gnomon` prefix because Lean's built-in `Type` would shadow.
+    Per RFC-0006, GnomonType is structural identity over named shapes
     plus their semantic constraints. -/
-opaque AionType : Type
+opaque GnomonType : Type
 
-/-- A Value — a runtime inhabitant of some AionType. The carrier of
-    data flowing through Aion invocations. -/
+/-- A Value — a runtime inhabitant of some GnomonType. The carrier of
+    data flowing through Gnomon invocations. -/
 opaque Value : Type
 
-/-- An Expression — a node in the Aion language's AST (RFC-0008) or
+/-- An Expression — a node in the Gnomon language's AST (RFC-0008) or
     canonical IR (RFC-0010). Distinguished from Value: an Expression
     *evaluates to* a Value. Pure expressions evaluate identically
     across time. -/
@@ -795,7 +795,7 @@ noncomputable instance : Inhabited Operation :=
 
     Promoted from opaque to a structure carrying its `permitsOp`
     predicate field. The structural form makes the capability
-    lattice (`Aion.Spec.CapabilityLattice`) provable: ordering
+    lattice (`Gnomon.Spec.CapabilityLattice`) provable: ordering
     by authority, intersection / bottom / top, refl/trans/antisym
     (extensional), GLB property — each derived from `permitsOp`
     rather than stipulated axiomatically.
@@ -830,13 +830,13 @@ axiom kindOpaqueStipulated :
 -- ============================================================================
 
 /-- A Schema — a typed shape for a Request or Response, defined as
-    a set of named Fields with AionTypes. Per RFC-0024 (I/O Operations
+    a set of named Fields with GnomonTypes. Per RFC-0024 (I/O Operations
     Primitive), every IOOperation has a determinate request schema and
     response schema; protocol bindings preserve the schema's content. -/
 opaque Schema : Type
 
 /-- A Field — a named, typed component of a Schema. Per RFC-0028
-    (OpenAPI Adapter), fields have a stable identity and AionType
+    (OpenAPI Adapter), fields have a stable identity and GnomonType
     across all protocol bindings of an Endpoint. -/
 opaque Field : Type
 
@@ -844,16 +844,16 @@ opaque Field : Type
     Per RFC-0024 the same logical IOOperation may have multiple
     Endpoints (HTTP, gRPC, GraphQL); the Endpoint carries the
     protocol-specific routing + the abstract Schema. Promoted to a
-    structure carrying the Aion it binds — this makes K4.AX-042
+    structure carrying the Gnomon it binds — this makes K4.AX-042
     (endpoint has request/response schemas) and K4.AX-044 (binding
     preserves schema) provable since the schemas are derived from
-    the Aion. -/
+    the Gnomon. -/
 structure Endpoint where
-  /-- The AionFn this Endpoint binds. (Field was `aion : Aion`;
-      renamed alongside the structure rename Aion → AionFn.) -/
-  aionFn : AionFn
+  /-- The GnomonFn this Endpoint binds. (Field was `gnomon : Gnomon`;
+      renamed alongside the structure rename Gnomon → GnomonFn.) -/
+  gnomonFn : GnomonFn
 
-noncomputable instance : Inhabited Endpoint := ⟨{ aionFn := defaultAionFn }⟩
+noncomputable instance : Inhabited Endpoint := ⟨{ gnomonFn := defaultGnomonFn }⟩
 
 /-- A Request — a value flowing INTO an Endpoint, validated against
     the Endpoint's request Schema before the operation executes. -/
@@ -865,7 +865,7 @@ opaque Response : Type
 
 -- ============================================================================
 -- Tier 4 — Optimizable substrate + aesthetic floor (K6 / K7)
--- Vocabulary for committing that Aion is improvable over time and that
+-- Vocabulary for committing that Gnomon is improvable over time and that
 -- a minimum quality floor holds for every codebase. AX-047..AX-055 live
 -- in Kernel.lean; this Tier supplies the carrier types and measurement
 -- functions they range over.

@@ -9,8 +9,8 @@
 # ---
 # Corpus stats — high-level counts across both phases.
 
-PREFIX rfc: <https://aion.savvi.io/ontology/rfc#>
-PREFIX d:   <https://aion.savvi.io/ontology/domain#>
+PREFIX rfc: <https://gnomon.sh/ontology/rfc#>
+PREFIX d:   <https://gnomon.sh/ontology/domain#>
 
 SELECT
   (COUNT(DISTINCT ?doc)  AS ?docs)

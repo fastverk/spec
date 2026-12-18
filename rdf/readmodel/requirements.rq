@@ -6,8 +6,8 @@
 # rationale: "The console's main table. `population` and `outcome` arrive from the evaluation log rather than the corpus, so the shaper leaves them as the never-evaluated sentinel here."
 # ---
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX rfc:  <https://aion.savvi.io/ontology/rfc#>
-PREFIX au:   <https://aion.savvi.io/ontology/authoring#>
+PREFIX rfc:  <https://gnomon.sh/ontology/rfc#>
+PREFIX au:   <https://gnomon.sh/ontology/authoring#>
 
 SELECT ?claim ?predicate ?discipline ?modality ?rung ?stall ?impl ?population ?outcome
 WHERE {

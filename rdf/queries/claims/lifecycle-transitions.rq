@@ -11,9 +11,9 @@
 # Reveals the state machines embedded in the spec: install lifecycle,
 # session lifecycle, claim lifecycle, etc.
 
-PREFIX c:    <https://aion.savvi.io/ontology/claims#>
-PREFIX d:    <https://aion.savvi.io/ontology/domain#>
-PREFIX rfc:  <https://aion.savvi.io/ontology/rfc#>
+PREFIX c:    <https://gnomon.sh/ontology/claims#>
+PREFIX d:    <https://gnomon.sh/ontology/domain#>
+PREFIX rfc:  <https://gnomon.sh/ontology/rfc#>
 
 SELECT ?subjectFqn ?predicate ?value ?text ?rfcId
 WHERE {

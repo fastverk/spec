@@ -152,7 +152,7 @@ sparql_query(
 
 # ── NAV grounding (RFC-001 §6 full derivation form) ────────────────────────
 # The lightweight rcx:groundedIn dependency layer in nav-sec-2a4.ttl, reified
-# into the aion-rfc proof vocabulary (derivations.ttl): each non-axiom NAV
+# into the gnomon-rfc proof vocabulary (derivations.ttl): each non-axiom NAV
 # claim gets a :Derivation whose :premise edges are its groundedIn targets, so
 # the proof tree is walkable by (rfc:derivedVia/rfc:premise)+. The dataset
 # carries the NAV standard + its derivations alongside the corpus.

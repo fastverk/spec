@@ -3,8 +3,8 @@
   "orders": [
     {
       "order_id": "wo-smoke-oem",
-      "scope": "https://aion.savvi.io/fixture/envelope-clean#scope-oem",
-      "discipline": "https://aion.savvi.io/fixture/envelope-clean#thermal",
+      "scope": "https://gnomon.sh/fixture/envelope-clean#scope-oem",
+      "discipline": "https://gnomon.sh/fixture/envelope-clean#thermal",
       "write_paths": ["src/thermal/**"],
       "forbidden": ["src/market/**"],
       "max_tokens": 500000,

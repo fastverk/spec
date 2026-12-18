@@ -27,14 +27,14 @@ const run = (args: string[], over: Record<string, string>) =>
 
 describe("tools/mint-machine-token.mjs", () => {
   it("mints a token the verifier accepts, and names its jti", async () => {
-    const r = run(["--implementation", "studio-nextjs", "--days", "1"], { SPEC_MACHINE_TOKEN_SECRET: SECRET });
+    const r = run(["--implementation", "lending-web", "--days", "1"], { SPEC_MACHINE_TOKEN_SECRET: SECRET });
     expect(r.status, r.stderr).toBe(0);
     const token = r.stdout.trim();
     const who = await verifyMachineToken(token, new TextEncoder().encode(SECRET), new Set());
-    expect(who?.sub).toBe("machine:studio-nextjs");
-    expect(who?.implementation).toBe("studio-nextjs");
+    expect(who?.sub).toBe("machine:lending-web");
+    expect(who?.implementation).toBe("lending-web");
     const meta = JSON.parse(r.stderr) as { sub: string; jti: string; exp: number };
-    expect(meta.sub).toBe("machine:studio-nextjs");
+    expect(meta.sub).toBe("machine:lending-web");
     expect(meta.jti).toBe(who?.jti);
     // Revoking the jti it printed revokes the token it printed.
     expect(await verifyMachineToken(token, new TextEncoder().encode(SECRET), new Set([meta.jti]))).toBeNull();

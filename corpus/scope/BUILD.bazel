@@ -13,7 +13,7 @@ package(default_visibility = ["//visibility:public"])
 #   bazel test  //corpus/scope/...
 #   bazel build //corpus/scope:measure && cat bazel-bin/corpus/scope/measure.tsv
 #
-# Like //corpus/studio, it arrives at R0 with a dark fraction of 100%. A Scope
+# Like //corpus/lending, it arrives at R0 with a dark fraction of 100%. A Scope
 # spec marked `status: implemented`, or a ticked task-list box, is its author's
 # statement and is recorded as such (scs:authoredStatus, scs:authoredChecked).
 # It is not evidence and moves nothing on the ladder.
@@ -38,7 +38,7 @@ package(default_visibility = ["//visibility:public"])
 # dcterms:isReplacedBy. The importer refuses an alias for a live key, an unknown
 # key, a missing decider, or a second successor.
 
-# ⛔ ONE LIST, TWO READERS — see //corpus/studio. //tools/readmodel:
+# ⛔ ONE LIST, TWO READERS — see //corpus/lending. //tools/readmodel:
 # corpus_is_the_corpus_test compares this list against glob(["*.ttl"]).
 SCOPE_CORPUS = [
     "corpus.ttl",

@@ -1,7 +1,7 @@
 @prefix sh:    <http://www.w3.org/ns/shacl#> .
 @prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix :      <https://aion.savvi.io/ontology/rfc#> .
+@prefix :      <https://gnomon.sh/ontology/rfc#> .
 
 # =============================================================================
 # SHACL Shapes — structural validation of the RFC knowledge graph
@@ -10,7 +10,7 @@
 
 # ── Documents ────────────────────────────────────────────────────────────────
 #
-# A Document is validated against a PROFILE. Two exist (rdf/ontology/aion-rfc.ttl):
+# A Document is validated against a PROFILE. Two exist (rdf/ontology/gnomon-rfc.ttl):
 #
 #   rfc:RfcDocument   THE DEFAULT — an rfcId of the form RFC-NNNN and at least
 #                     one section. A Document with no rfc:documentProfile is
@@ -128,7 +128,7 @@
     ] ;
     # Optional: absent means UNTIERED, not Structural. sh:class rather than
     # sh:in, so the allowed set lives only in the Lean inductive that emits
-    # rdf/ontology/tier.ttl — the same way sh:class :Modality leans on aion-rfc.ttl.
+    # rdf/ontology/tier.ttl — the same way sh:class :Modality leans on gnomon-rfc.ttl.
     sh:property [
         sh:path :tier ;
         sh:class :Tier ;

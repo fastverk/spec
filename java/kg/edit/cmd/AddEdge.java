@@ -30,8 +30,8 @@ import kg.edit.WriteOps;
  */
 public final class AddEdge {
 
-    private static final String RFC_NS = "https://aion.savvi.io/ontology/rfc#";
-    private static final String RFC_INST = "https://aion.savvi.io/rfc/";
+    private static final String RFC_NS = "https://gnomon.sh/ontology/rfc#";
+    private static final String RFC_INST = "https://gnomon.sh/rfc/";
 
     private static final List<String> ALLOWED_PREDICATES = List.of(
         "dependsOn", "extends", "extendedBy", "supersedes", "refines", "closes", "references"

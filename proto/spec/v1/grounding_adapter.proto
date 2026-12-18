@@ -4,8 +4,8 @@
 // ## The shape, and why it is this shape
 //
 // Grounding has to show a person what each reading would actually match —
-// populations, not schemas. "Three fields could mean *a sponsor they brought*,
-// and they disagree by 47 sponsors" is a question anyone can answer; "pick a
+// populations, not schemas. "Three fields could mean *a patron they referred*,
+// and they disagree by 47 patrons" is a question anyone can answer; "pick a
 // column" is not. That needs counts, and to be useful it needs a few example
 // rows.
 //
@@ -75,8 +75,8 @@ message Candidate {
   string query_fingerprint = 3;
   // For display while choosing. Discarded after.
   repeated DisplayExample examples = 4;
-  // Anything the project wants the person to know — "misses 47 sponsors a
-  // platform admin created", "self-reported and updated late".
+  // Anything the project wants the person to know — "misses 47 patrons a
+  // branch librarian registered", "self-reported and updated late".
   string caveat = 5;
 }
 
@@ -100,7 +100,7 @@ message EvaluateRequest {
 
 message EvaluateResponse {
   string invariant_id = 1;
-  // Which implementation answered — "studio-nextjs", "aion".
+  // Which implementation answered — "lending-web", "gnomon".
   string implementation = 2;
   Outcome outcome = 3;
   Population population = 4;

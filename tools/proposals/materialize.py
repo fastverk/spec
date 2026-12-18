@@ -20,7 +20,7 @@ gates would be checking a document nobody read.
 ## What it will not do
 
 **Invent a rung.** A bound term does NOT promote its claims to R3. R3 means
-*every* term in a claim resolves; binding one of nine terms in AUTH-31 moves
+*every* term in a claim resolves; binding one of a claim's several terms moves
 nothing, and a promotion computed from a partial binding would report progress
 that does not exist. Rungs stay where the evidence puts them; this tool records
 bindings and lets `ladder-integrity` see what follows.
@@ -31,7 +31,7 @@ proposal, not an edit here.
 
 Usage:
     python3 tools/proposals/materialize.py \\
-        --log /tmp/spec-proposals.jsonl --corpus corpus/studio --project studio
+        --log /tmp/spec-proposals.jsonl --corpus corpus/lending --project lending
     python3 tools/proposals/materialize.py ... --check    # exit 1 if stale
 """
 
@@ -181,13 +181,13 @@ def main() -> int:
 # is responsible for it, not the importer.
 #
 # ⛔ A bound term does NOT promote its claims. R3 means every term in a claim
-# resolves; binding one of AUTH-31's nine moves nothing. Rungs stay where the
+# resolves; binding one of a claim's several moves nothing. Rungs stay where the
 # evidence puts them.
 
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix rfc:  <https://aion.savvi.io/ontology/rfc#> .
-@prefix au:   <https://aion.savvi.io/ontology/authoring#> .
-@prefix st:   <https://aion.savvi.io/corpus/PROJECT#> .
+@prefix rfc:  <https://gnomon.sh/ontology/rfc#> .
+@prefix au:   <https://gnomon.sh/ontology/authoring#> .
+@prefix st:   <https://gnomon.sh/corpus/PROJECT#> .
 
 st:authoring a au:Proposal ;
     au:proposalId "p:PROJECT-authoring-log" ;

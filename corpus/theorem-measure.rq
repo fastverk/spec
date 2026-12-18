@@ -1,7 +1,7 @@
 # Measure the §6 materialization over the reasoned graph (normative-is-theorem
 # applied): how many claims are now theorems, how many regulatory axioms ground
 # them, and whether every grounding edge resolves (no dangling premise).
-PREFIX :    <https://aion.savvi.io/ontology/rfc#>
+PREFIX :    <https://gnomon.sh/ontology/rfc#>
 PREFIX rcx: <https://ratio.dev/corpus/ext#>
 
 SELECT ?metric ?value WHERE {

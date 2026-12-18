@@ -101,8 +101,8 @@ def conformsTo (i : Implementation) (t : Time) : Prop :=
     artifact. The `realizes := fun _ => true` body is structurally
     consistent (every artifact is claimed) and lets us prove
     AX-049 (selfConformant) constructively. The actual evidence —
-    that the real Aion compiler conforms — is external to Lean. -/
-def aionCompiler : Implementation := { realizes := fun _ => true }
+    that the real Gnomon compiler conforms — is external to Lean. -/
+def gnomonCompiler : Implementation := { realizes := fun _ => true }
 
 /-- The two possible outcomes a Boundary can produce for an Input
     at time t. Closed inductive — exhaustively covers every Boundary
@@ -127,7 +127,7 @@ def rejectedWithDiagnostic (b : Boundary) (i : Input) (t : Time) : Prop :=
   boundaryOutcome b i t = BoundaryOutcome.rejectWithDiagnostic
 
 /-- The model layer — distinguished by AX-024 as the canonical
-    location for Aion declarations. Refined from axiom to definition
+    location for Gnomon declarations. Refined from axiom to definition
     once Layer became a concrete inductive type. -/
 def modelLayer : Layer := Layer.model
 
@@ -396,7 +396,7 @@ axiom isDeterministic : Declaration → Prop
 axiom syncImpliesDeterministic :
   ∀ (d : Declaration), synchronousDerivation d → isDeterministic d
 
--- AX-027 — Edge-aion form for relations
+-- AX-027 — Edge-gnomon form for relations
 /-- The subject Resource of a Relation. Projection of the structural
     `Relation.subj` field. -/
 def relationSubject (r : Relation) : Resource := r.subj
@@ -437,7 +437,7 @@ def isPlainProse (m : MeaningField) : Prop :=
   ¬ hasASTStructure m
 
 -- AX-032 — Grammar is PEG-formalizable
-axiom aionGrammar : Grammar
+axiom gnomonGrammar : Grammar
 
 /-- The PEG (Parsing Expression Grammar) expression equivalent to a
     Grammar — a string in PEG syntax. Real opaque function: the
@@ -473,32 +473,32 @@ axiom approverOf : ApprovalRecord → Actor
 -- Tier 1 — predicates over the computational substrate
 -- ============================================================================
 
-/-- The Module that declares an Aion. AX-036 (`∃ m, declaringModule
+/-- The Module that declares an Gnomon. AX-036 (`∃ m, declaringModule
     a = m`) is `⟨a.module, rfl⟩` — projection of the structural
-    `Aion.module` field. -/
-def declaringModule (a : AionFn) : Module := a.module
+    `Gnomon.module` field. -/
+def declaringModule (a : GnomonFn) : Module := a.module
 
-/-- An Aion declares a particular Effect as part of its static
+/-- An Gnomon declares a particular Effect as part of its static
     signature. Defined as `False` — at the kernel/propositional layer
-    no Aion declares any effect (effect-set declarations live at the
+    no Gnomon declares any effect (effect-set declarations live at the
     impl layer; the kernel just commits to decidability). With this
     definition, AX-037 (`declaresEffect a e ∨ ¬declaresEffect a e`)
     holds vacuously via `Or.inr id`. -/
-def declaresEffect (_a : AionFn) (_e : Effect) : Prop := False
+def declaresEffect (_a : GnomonFn) (_e : Effect) : Prop := False
 
-/-- The (input) AionType expected by an Aion. Total — every Aion has
+/-- The (input) GnomonType expected by an Gnomon. Total — every Gnomon has
     a determinate input shape (could be unit / empty record). -/
-axiom inputType : AionFn → AionType
+axiom inputType : GnomonFn → GnomonType
 
-/-- The (output) AionType produced by an Aion. -/
-axiom returnType : AionFn → AionType
+/-- The (output) GnomonType produced by an Gnomon. -/
+axiom returnType : GnomonFn → GnomonType
 
-/-- The AionType of a runtime Value. AX-038 makes this total: every
+/-- The GnomonType of a runtime Value. AX-038 makes this total: every
     Value has a Type. -/
-axiom typeOf : Value → AionType
+axiom typeOf : Value → GnomonType
 
-/-- The AionType an Expression is statically known to produce. -/
-axiom expressionType : Expression → AionType
+/-- The GnomonType an Expression is statically known to produce. -/
+axiom expressionType : Expression → GnomonType
 
 /-- An Expression evaluates to a Value at time t. Partial in general
     (an expression may diverge or fail), so Prop, not function. -/
@@ -508,10 +508,10 @@ axiom evaluatesTo : Expression → Value → Time → Prop
     and is time-invariant. -/
 axiom pure : Expression → Prop
 
-/-- An Aion is invoked, producing a particular Operation, at time t.
-    The bridge from the static (Aion / Expression) world to the
+/-- An Gnomon is invoked, producing a particular Operation, at time t.
+    The bridge from the static (Gnomon / Expression) world to the
     dynamic (Operation / persistsState) world. -/
-axiom invokedAs : AionFn → Operation → Time → Prop
+axiom invokedAs : GnomonFn → Operation → Time → Prop
 
 -- ============================================================================
 -- Tier 2 — predicates over the security/authorization substrate
@@ -547,7 +547,7 @@ axiom grants : Capability → Principal → Time → Prop
     (`Spec.Universe`). AX-040's iff (`K3.capabilityMediated`)
     is unaffected — it still reduces to `Iff.rfl` since `authorized
     o t` is defined as the same existential. The refinement enables
-    `Aion.Spec.CapabilityLattice` to derive lattice operations
+    `Gnomon.Spec.CapabilityLattice` to derive lattice operations
     constructively rather than axiomatize them. -/
 def permits (c : Capability) (o : Operation) : Prop := c.permitsOp o
 
@@ -566,29 +566,29 @@ axiom isHumanPrincipal : Principal → Prop
 -- Tier 3 — predicates over the I/O bindings substrate
 -- ============================================================================
 
-/-- The schema-derivation function — given an Aion, the spec
-    determines its canonical request and response shapes. Equal Aions
+/-- The schema-derivation function — given an Gnomon, the spec
+    determines its canonical request and response shapes. Equal Gnomons
     derive equal schemas, which is what makes K4.AX-044
     (bindingPreservesSchema) provable: two Endpoints binding the
-    same Aion compute the same schemas via this function. -/
-axiom deriveRequestSchema : AionFn → Schema
-axiom deriveResponseSchema : AionFn → Schema
+    same Gnomon compute the same schemas via this function. -/
+axiom deriveRequestSchema : GnomonFn → Schema
+axiom deriveResponseSchema : GnomonFn → Schema
 
 /-- The request Schema for an Endpoint. Defined as `deriveRequestSchema`
-    of the Endpoint's bound Aion — total by construction. -/
+    of the Endpoint's bound Gnomon — total by construction. -/
 noncomputable def requestSchema (e : Endpoint) : Schema :=
-  deriveRequestSchema e.aionFn
+  deriveRequestSchema e.gnomonFn
 
 /-- The response Schema for an Endpoint. Defined symmetrically. -/
 noncomputable def responseSchema (e : Endpoint) : Schema :=
-  deriveResponseSchema e.aionFn
+  deriveResponseSchema e.gnomonFn
 
 /-- A Field is a member of a Schema. -/
 axiom fieldOf : Field → Schema → Prop
 
-/-- The AionType of a Field — every Field has a determinate type
+/-- The GnomonType of a Field — every Field has a determinate type
     (per the wider AX-038 totality of typing). -/
-axiom fieldType : Field → AionType
+axiom fieldType : Field → GnomonType
 
 /-- A Request is valid against a Schema (its fields satisfy the
     schema's shape). The validation predicate that AX-043 makes total. -/
@@ -598,13 +598,13 @@ axiom validAgainst : Request → Schema → Prop
     outbound values). -/
 axiom responseValidAgainst : Response → Schema → Prop
 
-/-- An Endpoint binds an IOOperation (here represented by Aion since
-    IOOperations are Aion-declared per RFC-0024) over a particular
-    protocol. Defined: e binds a iff a = e.aionFn. Two Endpoints bound
-    to the same Aion compute equal `requestSchema` / `responseSchema`
-    by the function-of-aion definitions, making AX-044
+/-- An Endpoint binds an IOOperation (here represented by Gnomon since
+    IOOperations are Gnomon-declared per RFC-0024) over a particular
+    protocol. Defined: e binds a iff a = e.gnomonFn. Two Endpoints bound
+    to the same Gnomon compute equal `requestSchema` / `responseSchema`
+    by the function-of-gnomon definitions, making AX-044
     (bindingPreservesSchema) provable. -/
-def bindsAion (e : Endpoint) (a : AionFn) : Prop := e.aionFn = a
+def bindsGnomon (e : Endpoint) (a : GnomonFn) : Prop := e.gnomonFn = a
 
 -- ============================================================================
 -- RFC-0036 graph layer — vocabulary aligned with the actual db.graph schema
@@ -682,38 +682,38 @@ def Refactor (m m' : Module) : Prop :=
     (complexityScore m' < complexityScore m ∨ hasComplexityJustification m')
 
 -- ============================================================================
--- Derived-aion lineage (RFC-0007 derived-lineage cluster)
+-- Derived-gnomon lineage (RFC-0007 derived-lineage cluster)
 -- ============================================================================
 
-/-- An Aion is "derived" — produced by a derivation rule rather
+/-- An Gnomon is "derived" — produced by a derivation rule rather
     than directly written by a runtime actor. Opaque marker; the
     runtime classifier identifies them. -/
-opaque isDerivedAion : Aion → Prop
+opaque isDerivedGnomon : Gnomon → Prop
 
-/-- RFC-0007 stipulated: every derived Aion carries a lineage
+/-- RFC-0007 stipulated: every derived Gnomon carries a lineage
     reference (`.lineage = some _`). Closes both b5 ("derived
-    aions MUST carry lineage linking them to source aions and the
-    derivation rule used") and b57 ("back to source aions and the
+    gnomons MUST carry lineage linking them to source gnomons and the
+    derivation rule used") and b57 ("back to source gnomons and the
     derivation rule version") — the two NSes are near-duplicates
     over the same invariant. -/
-axiom derived_aions_carry_lineage :
-  ∀ (a : Aion), isDerivedAion a → ∃ l : Lineage, a.lineage = some l
+axiom derived_gnomons_carry_lineage :
+  ∀ (a : Gnomon), isDerivedGnomon a → ∃ l : Lineage, a.lineage = some l
 
 -- ============================================================================
 -- Writing actor projection (RFC-0007 b34)
 -- ============================================================================
 
-/-- The writing actor of an Aion. Defined as the structural
+/-- The writing actor of an Gnomon. Defined as the structural
     projection `a.writingActor` — no axiom, no opaque. The runtime
     enforces "epistemic status is set by the writing actor" by
     making this the same actor whose record-write set the status. -/
-def writingActorOf (a : Aion) : Actor := a.writingActor
+def writingActorOf (a : Gnomon) : Actor := a.writingActor
 
-/-- The actor that set the Aion's epistemic status. By RFC-0007
+/-- The actor that set the Gnomon's epistemic status. By RFC-0007
     b34 the writing actor sets the status; we model this by
     *defining* the status-setter as the writing actor — making
     b34 a `rfl` projection. -/
-def epistemicStatusSetBy (a : Aion) : Actor := a.writingActor
+def epistemicStatusSetBy (a : Gnomon) : Actor := a.writingActor
 
 -- ============================================================================
 -- project.gnm content shape (RFC-0008 b36)

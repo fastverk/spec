@@ -11,8 +11,8 @@
 # Sections heavy in (Constraint, Exclusion, Enforcement) are normative;
 # sections heavy in (Behavior, Mapping, Composition) are descriptive.
 
-PREFIX c:    <https://aion.savvi.io/ontology/claims#>
-PREFIX rfc:  <https://aion.savvi.io/ontology/rfc#>
+PREFIX c:    <https://gnomon.sh/ontology/claims#>
+PREFIX rfc:  <https://gnomon.sh/ontology/rfc#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT ?rfcId ?secNum

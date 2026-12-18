@@ -21,7 +21,7 @@ import org.apache.jena.rdf.model.ModelFactory;
  * java_test (use_testrunner=False): a non-zero exit fails the test.
  */
 public final class AdversarialGateCheck {
-  static final String RFC = "https://aion.savvi.io/ontology/rfc#";
+  static final String RFC = "https://gnomon.sh/ontology/rfc#";
   static final String RC = "https://ratio.dev/corpus/";
   static final String RDF = "http://www.w3.org/1999/02/22-rdf-syntax-ns#";
   static final String PREFIXES = "PREFIX rfc: <" + RFC + ">\nPREFIX rc: <" + RC + ">\n";

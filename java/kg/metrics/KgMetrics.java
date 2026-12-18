@@ -38,7 +38,7 @@ import kg.lint.LintCheck;
  */
 public final class KgMetrics {
 
-    private static final String RFC_PREFIX = "https://aion.savvi.io/ontology/rfc#";
+    private static final String RFC_PREFIX = "https://gnomon.sh/ontology/rfc#";
 
     public static void main(String[] args) throws Exception {
         boolean checkOnly = false;
@@ -94,7 +94,7 @@ public final class KgMetrics {
 
     // -----------------------------------------------------------------------
     // Per-RFC proof coverage — which RFCs are "proven" and how close are
-    // the foundational models. Parses Aion/Derivations/Proofs.lean directly:
+    // the foundational models. Parses Gnomon/Derivations/Proofs.lean directly:
     // each derivation block is preceded by a `-- RFC-NNNN — ...` comment,
     // and the block is "kernel-verified" iff it contains no `sorry`.
     // -----------------------------------------------------------------------
@@ -105,8 +105,8 @@ public final class KgMetrics {
     private static final List<String> FOUNDATIONAL_RFCS = List.of(
         "RFC-0001", // Module Authoring Format
         "RFC-0006", // Semantic Type Model
-        "RFC-0007", // Aion Primitive and Storage Model
-        "RFC-0008"  // Aion Language Surface
+        "RFC-0007", // Gnomon Primitive and Storage Model
+        "RFC-0008"  // Gnomon Language Surface
     );
 
     private static void renderPerRfcProofCoverage(Path kgRoot, StringBuilder out) throws IOException {
@@ -120,12 +120,12 @@ public final class KgMetrics {
         out.append("> *foundational* RFCs (RFC-0001, RFC-0006, RFC-0007, RFC-0008) are\n");
         out.append("> the proof-of-concept target.\n\n");
 
-        Path proofsFile = kgRoot.getParent().resolve("lean/Aion/Derivations/Proofs.lean");
-        Path theoremsRoot = kgRoot.getParent().resolve("lean/Aion/Spec");
+        Path proofsFile = kgRoot.getParent().resolve("lean/Gnomon/Derivations/Proofs.lean");
+        Path theoremsRoot = kgRoot.getParent().resolve("lean/Gnomon/Spec");
         Map<String, int[]> stats = parseProofsLean(proofsFile);
 
         // Add hand-written worked theorems from every Theorems.lean under
-        // lean/Aion/Spec/** (the monolith was split into per-area files on
+        // lean/Gnomon/Spec/** (the monolith was split into per-area files on
         // 2026-05-30). Each `-- RFC-NNNN ...` block credits one additional
         // kernel-verified proof against the RFC's deferred set. Capped at
         // the deferred count so coverage never exceeds 100% (hand theorems
@@ -197,7 +197,7 @@ public final class KgMetrics {
         return s[0] == 0 ? 0.0 : (double) s[1] / s[0];
     }
 
-    /** Parse {@code lean/Aion/Spec/Theorems.lean} for hand-written
+    /** Parse {@code lean/Gnomon/Spec/Theorems.lean} for hand-written
      *  worked theorems tagged with `-- RFC-NNNN ...` headers. Returns
      *  per-RFC counts of distinct hand-proven derivations. Each
      *  RFC-tagged comment block in Theorems.lean credits one
@@ -221,7 +221,7 @@ public final class KgMetrics {
         return counts;
     }
 
-    /** Parse {@code lean/Aion/Derivations/Proofs.lean} into per-RFC
+    /** Parse {@code lean/Gnomon/Derivations/Proofs.lean} into per-RFC
      *  {total, kernel-verified} counts. A "block" begins at a
      *  {@code -- RFC-NNNN ...} comment and ends just before the next
      *  such comment (or EOF). The block is kernel-verified iff no line
@@ -324,7 +324,7 @@ public final class KgMetrics {
     // -----------------------------------------------------------------------
     // NS tier breakdown — Structural / Derivational / Implemented.
     //
-    // Per the self-application principle in narrative/aion-roadmap.md, the
+    // Per the self-application principle in narrative/gnomon-roadmap.md, the
     // existing "% proven" metric over-counts: many "proven" NSes are
     // *constructed-to-be-true* (definitionally inevitable from the model's
     // shape — Tier-1 Structural) rather than the result of non-trivial
@@ -340,7 +340,7 @@ public final class KgMetrics {
         out.append("> TTL means UNTIERED, not Structural: the Lean default is a\n");
         out.append("> compile-time convenience for records that exist in the schema, and\n");
         out.append("> an unasserted tier is not a claim about the proof. See\n");
-        out.append("> [aion-roadmap.md](../aion-roadmap.md) §self-application.\n\n");
+        out.append("> [gnomon-roadmap.md](../gnomon-roadmap.md) §self-application.\n\n");
         out.append("| Tier | Count | Share |\n|---|---:|---:|\n");
 
         int total = count(ds,
@@ -402,7 +402,7 @@ public final class KgMetrics {
             "PREFIX rfc: <" + RFC_PREFIX + "> SELECT (COUNT(DISTINCT ?t) AS ?n) WHERE { ?t a rfc:Term }");
         int citedTerms = count(ds,
             "PREFIX rfc: <" + RFC_PREFIX + ">\n" +
-            "PREFIX claim: <https://aion.savvi.io/ontology/claims#>\n" +
+            "PREFIX claim: <https://gnomon.sh/ontology/claims#>\n" +
             "SELECT (COUNT(DISTINCT ?t) AS ?n) WHERE {\n" +
             "  ?t a rfc:Term ; rfc:name ?name .\n" +
             "  ?c a claim:Claim .\n" +
@@ -443,7 +443,7 @@ public final class KgMetrics {
         out.append("> (OWL-MICRO closure today; rule-based and LLM-gated layers in v2.1+).\n");
         out.append("> Each derived triple carries a `rfc:inferredBy` provenance marker.\n\n");
 
-        Path inferredFile = kgRoot.resolve("inferred").resolve("aion-inferred.ttl");
+        Path inferredFile = kgRoot.resolve("inferred").resolve("gnomon-inferred.ttl");
         if (!Files.isRegularFile(inferredFile)) {
             out.append("_(reasoner has not been run; run `bazel run //kg/java/reasoner:kg_reasoner`)_\n\n");
             return;
@@ -472,7 +472,7 @@ public final class KgMetrics {
     /** Load just the inferred file as a standalone Dataset for query. */
     private static Dataset ds_loadInferred(Path kgRoot) {
         org.apache.jena.rdf.model.Model m = org.apache.jena.rdf.model.ModelFactory.createDefaultModel();
-        Path f = kgRoot.resolve("inferred").resolve("aion-inferred.ttl");
+        Path f = kgRoot.resolve("inferred").resolve("gnomon-inferred.ttl");
         if (Files.isRegularFile(f)) {
             org.apache.jena.riot.RDFDataMgr.read(m, f.toUri().toString());
         }

@@ -1,8 +1,8 @@
 # Positive control for DocumentShape: four documents, each breaking the profile
 # rule a different way. AdversarialShapeCheck.java asserts the validator names
 # EXACTLY these four focus nodes and no other.
-@prefix rfc: <https://aion.savvi.io/ontology/rfc#> .
-@prefix fx:  <https://aion.savvi.io/fixture/documents#> .
+@prefix rfc: <https://gnomon.sh/ontology/rfc#> .
+@prefix fx:  <https://gnomon.sh/fixture/documents#> .
 
 # (i) An RFC-NNNN id with no sections and no marker: fails the RFC branch (no
 #     section) AND the plain branch (no marker), so the sh:or fires.

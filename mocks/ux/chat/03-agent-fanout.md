@@ -214,9 +214,9 @@ mechanisms, each with a visible consequence above:
 | agents write **R0 only** | `a-7714` reports; it cannot promote, and the promote it needed went to counsel |
 
 And the honest one, from RFC-002 §7.1: **"an agent cannot promote a claim" is
-currently a code property, not a theorem.** The natural mechanism — Aion's proved
+currently a code property, not a theorem.** The natural mechanism — Gnomon's proved
 row-level permission machinery — is unavailable because `spec` is *upstream* of
-`aion` (§3.1). Until an equivalent exists in `spec`, the door enforces capability
+`gnomon` (§3.1). Until an equivalent exists in `spec`, the door enforces capability
 in ordinary Rust and Java. Filed as §13 item 1, the largest open gap in the plan,
 and it bites exactly here.
 

@@ -10,7 +10,7 @@
 # Circular dependsOn — should always return 0 rows. If any rows
 # appear, the RFC dependency DAG has a cycle and needs to be fixed.
 
-PREFIX rfc: <https://aion.savvi.io/ontology/rfc#>
+PREFIX rfc: <https://gnomon.sh/ontology/rfc#>
 
 SELECT ?aId ?bId
 WHERE {

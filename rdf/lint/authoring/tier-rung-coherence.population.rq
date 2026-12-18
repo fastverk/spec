@@ -14,8 +14,8 @@
 # than silence. gate_cli refuses a population smaller than the violation count;
 # that is a guard, not a proof. Review this file and its gate together or not at
 # all.
-PREFIX rfc: <https://aion.savvi.io/ontology/rfc#>
-PREFIX au:  <https://aion.savvi.io/ontology/authoring#>
+PREFIX rfc: <https://gnomon.sh/ontology/rfc#>
+PREFIX au:  <https://gnomon.sh/ontology/authoring#>
 SELECT ?claim
 WHERE {
   ?claim a rfc:NormativeStatement ; rfc:tier ?tier ; au:rung ?rung .

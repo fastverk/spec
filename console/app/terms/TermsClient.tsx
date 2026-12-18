@@ -27,7 +27,7 @@ import { useProjectView } from "../useProjectView";
  * becomes something you do to one rather than a place you visit.
  *
  * ⚠ Ordered by how many claims wait on each. That ordering is the entire value
- * of the view: `sponsor:edit` is ONE decision that unblocks eleven requirements,
+ * of the view: `hold:place` is ONE decision that unblocks eleven requirements,
  * and a list sorted alphabetically would hide that.
  */
 export function TermsClient({ corpusTerms, projects }: { corpusTerms: Row[]; projects: string[] }) {

@@ -7,8 +7,8 @@
  *
  *   SPEC_CONSOLE_URL=https://spec.example.com \
  *   SPEC_EVALUATION_TOKEN=… \
- *   node post_evaluation.mjs --claim auth-24 --implementation studio-nextjs \
- *       --project studio --population "$POP" --sql-file checks/auth-24.sql
+ *   node post_evaluation.mjs --claim lend-2 --implementation lending-web \
+ *       --project lending --population "$POP" --sql-file checks/lend-2.sql
  *
  * What crosses the wire: a count, a hash of the query that produced it, and an
  * outcome. Never the SQL, never a row. spec has no data access to any project

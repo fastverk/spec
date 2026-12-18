@@ -18,9 +18,9 @@ import java.util.regex.Pattern;
  */
 public final class Handles {
 
-    public static final String RFC_PREFIX = "https://aion.savvi.io/rfc/";
-    public static final String RFC_ONT_PREFIX = "https://aion.savvi.io/ontology/rfc#";
-    public static final String KP_PREFIX = "https://aion.savvi.io/kp/";
+    public static final String RFC_PREFIX = "https://gnomon.sh/rfc/";
+    public static final String RFC_ONT_PREFIX = "https://gnomon.sh/ontology/rfc#";
+    public static final String KP_PREFIX = "https://gnomon.sh/kp/";
 
     private static final Pattern RFC_PAT  = Pattern.compile("RFC-\\d{4}");
     private static final Pattern DIAG_PAT = Pattern.compile("[A-Z]\\d{4,6}");

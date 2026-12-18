@@ -5,8 +5,8 @@
 # tier: 3
 # rationale: "The load-bearing gate of RFC-002 had no positive control. envelope-conflict.ttl records its infeasibility with fx:conflict-envelope, so the gate is correctly silent there and that silence proves nothing; envelope-clean.ttl proves the same thing a second time. Nothing anywhere asked the gate to say yes — which is how it went unnoticed that it was also written in the flat BIND(IF(...)) + HAVING(MAX > MIN) form that returns zero rows under ARQ for every input. This is the missing direction, in the same counted zero-row idiom as expect-detections.rq: run the gate's body over a fixture built to trip it and emit a row if the count is not 1. If you change the gate's body, this file must change with it — that coupling is the point."
 # ---
-PREFIX rfc: <https://aion.savvi.io/ontology/rfc#>
-PREFIX au:  <https://aion.savvi.io/ontology/authoring#>
+PREFIX rfc: <https://gnomon.sh/ontology/rfc#>
+PREFIX au:  <https://gnomon.sh/ontology/authoring#>
 
 SELECT ?check ?expected ?actual
 WHERE {

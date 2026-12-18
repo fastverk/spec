@@ -9,15 +9,16 @@
 # that no SHACL shape requires and that every branch of ladder-integrity.rq
 # is itself keyed on, so no gate could see it either.
 #
-# Not hypothetical: spec's own Studio corpus keeps 46 of its 69 rungs in a
-# separately generated terms.ttl, so a dataset listing corpus.ttl alone drops
-# two thirds of its claims out of every closure, silently and green.
+# Not hypothetical: an imported corpus keeps the rungs of every decomposed
+# claim in a separately generated terms.ttl (see corpus/lending), so a dataset
+# listing corpus.ttl alone drops those claims out of every closure, silently
+# and green.
 #
 # The claim below is scoped s-market-b (wo-042's own scope) and made a party
 # to INV-05, which is OPEN and which wo-042 does not otherwise touch. With the
 # fix, wo-042 gains the obligation AND the hold. Without it, both vanish.
-@prefix rfc: <https://aion.savvi.io/ontology/rfc#> .
-@prefix au:  <https://aion.savvi.io/ontology/authoring#> .
+@prefix rfc: <https://gnomon.sh/ontology/rfc#> .
+@prefix au:  <https://gnomon.sh/ontology/authoring#> .
 @prefix amp: <https://ampere.example/corpus#> .
 
 amp:mkt-quiet-hours a rfc:NormativeStatement ;

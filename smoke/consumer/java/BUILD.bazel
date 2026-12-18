@@ -6,7 +6,7 @@ load("@rules_java//java:defs.bzl", "java_library")
 java_library(
     name = "corpus_toolkit",
     exports = [
-        "@spec//java:aion_paths",
+        "@spec//java:gnomon_paths",
         "@spec//java:loader",
         "@spec//java:writer",
     ],

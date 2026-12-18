@@ -48,8 +48,8 @@ export const OPS: OpSpec[] = [
   { kind: "alignTerm", required: ["term", "aligns_to"], optional: ["discipline", "project"],
     exactlyOneOf: [], capability: "Author" },
   // The 17th. Decomposition is machine work that can be WRONG: reading terms off
-  // the author's markup pulled `or`, `act` and `rule, not rows` into Studio's
-  // queue. Deliberately NOT alignTerm to a sentinel — aligning asserts two things
+  // the author's markup has pulled words like `or` and `act` into a corpus's
+  // grounding queue. Deliberately NOT alignTerm to a sentinel — aligning asserts two things
   // mean the same, this asserts one of them means nothing.
   { kind: "retractTerm", required: ["term"], optional: ["reason", "discipline", "project"],
     exactlyOneOf: [], capability: "Author" },

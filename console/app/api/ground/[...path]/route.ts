@@ -47,7 +47,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ path: string[]
       signal: AbortSignal.timeout(15_000),
     });
     // ⚠ 400 is NOT an outage. It is "no reading has been proposed for this term",
-    // which is the honest state for 57 of Studio's 60 surfaces. Pass the status
+    // which is the honest state for most surfaces in a freshly imported corpus. Pass the status
     // through and let the client tell the two apart.
     return new NextResponse(await upstream.text(), {
       status: upstream.status,

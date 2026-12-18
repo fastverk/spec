@@ -29,7 +29,7 @@ pnpm install
 # (Cloudflare Access in production) so writes have someone to be attributed to — invariant ⑤ is that
 # nothing is attributed to nobody, and without this every write is refused
 # rather than recorded anonymously.
-export SPEC_AUTHOR='you@savvifi.com'
+export SPEC_AUTHOR='you@example.org'
 
 # The append-only log, as a file. Point this at a scratch path, NOT at
 # logs/proposals.jsonl — that file is committed and gated, and the promotion
@@ -86,11 +86,11 @@ deployment described in `console/DEPLOY.md`; nothing new should use it.
 
 ```sh
 export SPEC_MACHINE_TOKEN_SECRET=$(openssl rand -hex 32)   # set BEFORE pnpm dev; must differ from SESSION_SECRET
-TOKEN=$(node tools/mint-machine-token.mjs --implementation studio-nextjs)
+TOKEN=$(node tools/mint-machine-token.mjs --implementation lending-web)
 curl -s -X POST localhost:5175/api/evaluation \
   -H "authorization: Bearer $TOKEN" -H 'content-type: application/json' \
-  -d '{"claim":"auth-24","implementation":"studio-nextjs","outcome":"Examined","population":1412}'
-# 202 {"recorded":true,…,"author":"machine:studio-nextjs"}
+  -d '{"claim":"lend-2","implementation":"lending-web","outcome":"Examined","population":1412}'
+# 202 {"recorded":true,…,"author":"machine:lending-web"}
 tail -1 /tmp/spec-proposals-evaluations.jsonl
 ```
 
@@ -104,8 +104,8 @@ that forgot the secret reads as one.
 
 ```sh
 curl -s -X POST localhost:5175/api/proposal -H 'content-type: application/json' \
-  -d '{"parent":"corpus:studio@today","ops":[
-        {"op":"bindTerm","term":"session","definition":"a row in auth.sessions","project":"studio"}]}'
+  -d '{"parent":"corpus:lending@today","ops":[
+        {"op":"bindTerm","term":"session","definition":"a row in auth.sessions","project":"lending"}]}'
 # 202 {"verdict":"Admitted","address":"sha256:…","address_pre_image":"{\"author\":…}","log_seq":1}
 ```
 
@@ -114,8 +114,8 @@ compare the two addresses:
 
 ```sh
 curl -s -X POST localhost:5175/api/proposal/op -H 'content-type: application/json' \
-  -d '{"parent":"corpus:studio@today","surface":"Chat","op":"bindTerm",
-       "term":"session","definition":"a row in auth.sessions","project":"studio"}'
+  -d '{"parent":"corpus:lending@today","surface":"Chat","op":"bindTerm",
+       "term":"session","definition":"a row in auth.sessions","project":"lending"}'
 ```
 
 Same `address`, different `canonical`. That is RFC-002 §9.1: one proposal, two
@@ -125,7 +125,7 @@ nothing else, so the surface and the intent are recorded and do not vote. Then:
 ```sh
 python3 tools/proposals/replay.py --log /tmp/spec-proposals.jsonl --list
 python3 tools/proposals/replay.py --log /tmp/spec-proposals.jsonl \
-    --address sha256:… --project studio --out /tmp/replayed
+    --address sha256:… --project lending --out /tmp/replayed
 ```
 
 ⚠ The plugin's `POST /proposal` answers **410 Gone** and names these routes. Two
@@ -138,17 +138,17 @@ not coerce at all).
 | | |
 |---|---|
 | `/requirements` | the list, with each row's grounding fraction |
-| `/requirements/auth-24` | **the one to look at.** The motivating claim, its two words highlighted by whether they point at anything, and the walkthrough |
+| `/requirements/lend-2` | **the one to look at.** The motivating claim, its two words highlighted by whether they point at anything, and the walkthrough |
 | `/requirements/new` | write a requirement and watch the decomposition preview as you type |
 | `/terms` | the same words as entities, ordered by how many claims each unblocks |
-| `/terms/studio/sponsor:edit` | one word, and the 11 claims waiting on it |
+| `/terms/lending/fines_due` | one word, and the claims waiting on it |
 
 A five-minute pass that exercises the whole loop:
 
-1. Open `/requirements/auth-24` — *"2 of 2 terms not pinned down"*, both words amber.
-2. Record a reading for `deploy:*` — say `permissions.key = 'deploy:*'`.
+1. Open `/requirements/lend-2` — *"2 of 2 terms not pinned down"*, both words amber.
+2. Record a reading for `fines_due` — say `patrons.fines_due`.
 3. It turns green in the sentence, the bar moves to 1/2, and it leaves the walkthrough.
-4. `/terms/studio/deploy:*` now shows what it reads as, and every claim that waited on it.
+4. `/terms/lending/fines_due` now shows what it reads as, and every claim that waited on it.
 5. `cat $SPEC_PROPOSAL_LOG` — one record, with your author, the parent read point, and canonical bytes.
 
 Nothing there has been *adopted*. Pending means differs-from-the-corpus, and
@@ -256,7 +256,7 @@ authenticates fine (`GET /v1/models` returns 200).
 ```sh
 SID=$(curl -s -X POST localhost:3000/eve/v1/session \
   -H 'content-type: application/json' \
-  -d '{"message":"Which words carry weight in AUTH-24, and why?"}' | jq -r .sessionId)
+  -d '{"message":"Which words carry weight in LEND-2, and why?"}' | jq -r .sessionId)
 
 curl -N "localhost:3000/eve/v1/session/$SID/stream"          # NDJSON events
 ```

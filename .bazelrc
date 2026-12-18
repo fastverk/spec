@@ -12,7 +12,7 @@ common --registry=https://bcr.bazel.build/
 
 
 # Apache Jena 5.x is compiled for Java 17+. Pin a remote 21 JDK for both
-# target and tool builds (same pin as the Aion + mycelium repos).
+# target and tool builds (same pin as the Gnomon + mycelium repos).
 build --java_runtime_version=remotejdk_21
 build --tool_java_runtime_version=remotejdk_21
 build --java_language_version=21

@@ -11,7 +11,7 @@
             "source": "config"
           }
         ],
-        "as_of": "sha256:5297acc11c42511e",
+        "as_of": "sha256:b01b72dde473acd1",
         "budget": {
           "max_probes": 40,
           "max_tokens": 2000000
@@ -229,7 +229,7 @@
             "source": "config"
           }
         ],
-        "as_of": "sha256:5297acc11c42511e",
+        "as_of": "sha256:b01b72dde473acd1",
         "budget": {
           "max_probes": 20,
           "max_tokens": 1500000
@@ -368,7 +368,7 @@
             "source": "config"
           }
         ],
-        "as_of": "sha256:5297acc11c42511e",
+        "as_of": "sha256:b01b72dde473acd1",
         "budget": {
           "max_probes": 20,
           "max_tokens": 1500000
@@ -551,7 +551,7 @@
             "source": "config"
           }
         ],
-        "as_of": "sha256:5297acc11c42511e",
+        "as_of": "sha256:b01b72dde473acd1",
         "budget": {
           "max_probes": 10,
           "max_tokens": 1000000

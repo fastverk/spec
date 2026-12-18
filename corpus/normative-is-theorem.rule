@@ -7,7 +7,7 @@
 # assertion derive from axioms?" The regulatory root claims are marked
 # :isAxiom true and stay axioms (excluded by the noValue guard).
 
-@prefix rfc: <https://aion.savvi.io/ontology/rfc#>.
+@prefix rfc: <https://gnomon.sh/ontology/rfc#>.
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
 

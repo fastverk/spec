@@ -630,8 +630,8 @@ if m is not None and fixture_positive:
 #
 # It matters because the console PREVIEWS this rule while an author is still
 # typing, and a preview that disagreed with the decomposer would be worse than no
-# preview: it would be believed. 22 of Studio's 23 undecomposed requirements
-# carry no markup at all, and nothing has ever told their authors that.
+# preview: it would be believed. most undecomposed requirements in an imported
+# corpus carry no markup at all, and nothing has ever told their authors that.
 import importlib.util
 
 DEC_CASES = "conformance/decomposition_cases.json"
@@ -644,8 +644,8 @@ check(len(dec_cases) >= 10, f"{DEC_CASES}: only {len(dec_cases)} cases")
 # Both directions, or the suite is passed trivially by a decomposer that marks
 # everything — or by one that marks nothing, which is the actual failure mode.
 check(any(not c.get("terms") for c in dec_cases),
-      f"{DEC_CASES}: no case expects an EMPTY decomposition — the state 22 of "
-      f"Studio's 23 undecomposed requirements are in")
+      f"{DEC_CASES}: no case expects an EMPTY decomposition — the state most "
+      f"undecomposed requirements in an imported corpus are in")
 check(any(c.get("terms") for c in dec_cases),
       f"{DEC_CASES}: no case expects any terms")
 for c in dec_cases:

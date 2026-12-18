@@ -34,7 +34,7 @@ _CONSISTENCY_GATES = {
     "inverse_edges": Label("//rdf/queries/consistency:inverse-edges.rq"),
     # A node carrying document identity or provenance with no rdf:type at all.
     # SHACL targets by class, so an untyped document is a document nothing
-    # checks — Studio's sat that way, green, until this existed.
+    # checks — an imported corpus's sat that way, green, until this existed.
     "untyped_documents": Label("//rdf/queries/consistency:untyped-documents.rq"),
 }
 

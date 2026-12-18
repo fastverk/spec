@@ -143,7 +143,7 @@ tier**.
   `graph.proto` profile). `agora` and `decomposer` import rather than redefine.
 - Lift `agora.OntologyValidator` grounding into mycelium's `GroundingService`.
 - Point `agora.ClaimCache` and the projection at the one canonical hash.
-- Generalize `aion-rfc.ttl` → a `normative` ontology that `aion-rfc` becomes a
+- Generalize `gnomon-rfc.ttl` → a `normative` ontology that `gnomon-rfc` becomes a
   profile of (§6).
 
 ---
@@ -160,7 +160,7 @@ tier**.
 | Parallel trajectories | Beam fan-out → RunPod vLLM autoscale | **exists** (DirectRunner; Dataflow-ready) |
 | Frontier expansion | `research_closure` multi-hop BFS | **exists** (re-point at standards) |
 | Crystal store + Lean proofs | `spec` (Jena + Lean + `CorpusToLean` + emit) | **exists** |
-| RFC formalization | `Schema.lean` (`Modality`, `Tier`), `aion-rfc.ttl`, `normative-is-theorem.rule` | **exists** (Aion RFCs) |
+| RFC formalization | `Schema.lean` (`Modality`, `Tier`), `gnomon-rfc.ttl`, `normative-is-theorem.rule` | **exists** (Gnomon RFCs) |
 | **Deterministic projection kernel** | symmetry / redundancy / compaction + `E(G)` | **← build (§5)** |
 | **Typed spec ontology edges** (`refines / dependsOn / conflictsWith / realizes / livesIn…`) | extend `Schema.lean` | **← build** |
 | **External normative-doc ingest** | mycelium front-end (§6) | **← build** |
@@ -207,7 +207,7 @@ families already compute most terms: `dangling-references.rq` → `D`,
 > *Point mycelium at RFC / ANSI / IEEE / ISO / SEC documents and fully formalize
 > them.*
 
-The spine already formalizes **Aion's own** RFCs: each `:NormativeStatement` is
+The spine already formalizes **Gnomon's own** RFCs: each `:NormativeStatement` is
 materialized as a `:Theorem` (`normative-is-theorem.rule`), grounded, and
 discharged at a `Tier` (`Structural` / `Derivational` / `Implemented`).
 Generalizing to *external* normative documents is an ingest + ontology-profile
@@ -236,13 +236,13 @@ Tier.* Because the `Tier` ladder is explicit, formalization is **progressive and
 measurable** (most clauses land `Structural` first; the frontier is the set not
 yet `Derivational`/`Implemented`) — not an all-or-nothing claim.
 
-**Ontology delta:** generalize `aion-rfc.ttl` into a reusable `normative`
+**Ontology delta:** generalize `gnomon-rfc.ttl` into a reusable `normative`
 ontology (`:Document`, `:Section`, `:NormativeStatement`, `:Term`, `:Grammar`,
-`:CrossReference`, …) with `aion-rfc` as one profile and `ietf-rfc`,
+`:CrossReference`, …) with `gnomon-rfc` as one profile and `ietf-rfc`,
 `ieee`, `iso`, `ansi` as additional profiles (each adding its document-numbering
 + section conventions).
 
-The first profile landed in #50, inside `aion-rfc.ttl` rather than as a new
+The first profile landed in #50, inside `gnomon-rfc.ttl` rather than as a new
 ontology: `rfc:documentProfile` with `rfc:RfcDocument` (the default — RFC-NNNN
 numbering plus at least one section) and `rfc:PlainDocument` (any stable id the
 source already carries, sections optional). A requirements document now types
@@ -338,7 +338,7 @@ first milestone = seed graph + compaction on the 17 specs, local.
 - **Internalize-gate policy.** Exact thresholds for relevance + marginal-`E`;
   human-in-the-loop for accept/reject at the frontier vs. fully automatic.
 - **Ontology generalization.** Naming/namespace for the generic `normative`
-  ontology and how `aion-rfc` becomes a profile of it without breaking Aion.
+  ontology and how `gnomon-rfc` becomes a profile of it without breaking Gnomon.
 - **Symmetry detection cost.** Subgraph isomorphism is expensive in general;
   scope to typed-motif templates + bounded neighborhoods first.
 - **Lean proof surface.** Which projection invariants are worth full Lean proofs

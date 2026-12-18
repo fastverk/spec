@@ -5,19 +5,19 @@
 @prefix dcterms:<http://purl.org/dc/terms/> .
 @prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
 @prefix prov:   <http://www.w3.org/ns/prov#> .
-@prefix :       <https://aion.savvi.io/ontology/rfc#> .
-@prefix rfc:    <https://aion.savvi.io/rfc/> .
+@prefix :       <https://gnomon.sh/ontology/rfc#> .
+@prefix rfc:    <https://gnomon.sh/rfc/> .
 
 # =============================================================================
-# Aion RFC Ontology (TBox) — v1
-# Captures the structural content of an Aion RFC document so the entire RFC
+# Gnomon RFC Ontology (TBox) — v1
+# Captures the structural content of an Gnomon RFC document so the entire RFC
 # corpus can be loaded into a triplestore and reasoned over.
 # =============================================================================
 
-<https://aion.savvi.io/ontology/rfc> a owl:Ontology ;
-    rdfs:label "Aion RFC Ontology" ;
-    dcterms:title "Aion RFC Ontology" ;
-    dcterms:description "An ontology for the structural content of Aion RFC documents." ;
+<https://gnomon.sh/ontology/rfc> a owl:Ontology ;
+    rdfs:label "Gnomon RFC Ontology" ;
+    dcterms:title "Gnomon RFC Ontology" ;
+    dcterms:description "An ontology for the structural content of Gnomon RFC documents." ;
     owl:versionInfo "1.0.0" .
 
 # -----------------------------------------------------------------------------
@@ -49,7 +49,7 @@
     rdfs:comment "A diagnostic code introduced by an RFC (e.g., M36010)." .
 
 :Declaration a owl:Class ;
-    rdfs:label "Aion Declaration Kind or Named Declaration" ;
+    rdfs:label "Gnomon Declaration Kind or Named Declaration" ;
     rdfs:comment "Either a declaration kind (e.g., 'entity', 'projection') or a named declaration introduced (e.g., 'Resource', 'core.provenance')." .
 
 :DeclarationKind a owl:Class ;
@@ -126,7 +126,7 @@
 
 # -----------------------------------------------------------------------------
 # Document profiles — which identifier + structure conventions a Document
-# follows. The first instance of RFC-001 §6's "aion-rfc as one profile" framing:
+# follows. The first instance of RFC-001 §6's "gnomon-rfc as one profile" framing:
 # the RFC-NNNN numbering and the section structure are ONE profile, not the
 # definition of a document.
 # -----------------------------------------------------------------------------
@@ -466,7 +466,7 @@
     rdfs:domain :Grammar ;
     rdfs:range  xsd:string ;
     rdfs:label "Grammar language" ;
-    rdfs:comment "EBNF | BNF | JSONSchema | TypeScript | SQL | aion-syntax | etc." .
+    rdfs:comment "EBNF | BNF | JSONSchema | TypeScript | SQL | gnomon-syntax | etc." .
 
 :source a owl:DatatypeProperty ;
     rdfs:domain :Grammar ;
@@ -557,12 +557,12 @@
 :mechanizedAs a owl:DatatypeProperty ;
     rdfs:range  xsd:string ;
     rdfs:label "Mechanized as" ;
-    rdfs:comment "Name of the Lean 4 theorem (in Aion namespace) that proves this rule sound. Cross-reference into kg/lean/Aion/Logic/InferenceRulesProofs.lean. Actual existence of the theorem is enforced by //kg/lean:proofs_test (the Lean compiler resolves #check references generated from this catalog); this predicate exists so kg_lint and kg_metrics can report mechanization coverage without scanning Lean source." .
+    rdfs:comment "Name of the Lean 4 theorem (in Gnomon namespace) that proves this rule sound. Cross-reference into kg/lean/Gnomon/Logic/InferenceRulesProofs.lean. Actual existence of the theorem is enforced by //kg/lean:proofs_test (the Lean compiler resolves #check references generated from this catalog); this predicate exists so kg_lint and kg_metrics can report mechanization coverage without scanning Lean source." .
 
 :provenBy a owl:DatatypeProperty ;
     rdfs:range  xsd:string ;
     rdfs:label "Proven by" ;
-    rdfs:comment "Name of a Lean 4 theorem (in Aion.Spec.Theorems or Aion.Derivations.Proofs) that kernel-verifies the propositional content of this NormativeStatement. Bidirectional sync test //kg/java/lean:provenby_sync_test enforces both directions: (a) every :provenBy value resolves to a non-sorry theorem, (b) every RFC-tagged theorem in Theorems.lean is referenced by some NS. The presence of this predicate is the authoritative signal for 'this NS is kernel-verified' — kg_metrics and Kg2md (the spec.md renderer) consult :provenBy rather than scanning Lean text, eliminating a class of drift between the spec page and the proof artifact." .
+    rdfs:comment "Name of a Lean 4 theorem (in Gnomon.Spec.Theorems or Gnomon.Derivations.Proofs) that kernel-verifies the propositional content of this NormativeStatement. Bidirectional sync test //kg/java/lean:provenby_sync_test enforces both directions: (a) every :provenBy value resolves to a non-sorry theorem, (b) every RFC-tagged theorem in Theorems.lean is referenced by some NS. The presence of this predicate is the authoritative signal for 'this NS is kernel-verified' — kg_metrics and Kg2md (the spec.md renderer) consult :provenBy rather than scanning Lean text, eliminating a class of drift between the spec page and the proof artifact." .
 
 # -----------------------------------------------------------------------------
 # Logical-form vocabulary — structural shape of a Theorem or Axiom.

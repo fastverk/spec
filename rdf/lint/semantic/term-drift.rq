@@ -5,7 +5,7 @@
 # tier: 3
 # rationale: "Definitions should be defined once and referenced. When two RFCs both define 'Subgraph' and the text differs (even slightly), one is stale. The fix: pick a canonical definer, demote the others to references."
 # ---
-PREFIX rfc: <https://aion.savvi.io/ontology/rfc#>
+PREFIX rfc: <https://gnomon.sh/ontology/rfc#>
 
 SELECT ?name ?defA ?defB ?docA ?docB
 WHERE {

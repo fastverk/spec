@@ -5,7 +5,7 @@
 # tier: 3
 # rationale: "If RFC-A says MUST X and RFC-B says MUST NOT X (with byte-equal predicate text), one of them is wrong. Free-text predicates make this an exact-match starting point — once the corpus moves to structured predicates, this query gets sharper."
 # ---
-PREFIX rfc: <https://aion.savvi.io/ontology/rfc#>
+PREFIX rfc: <https://gnomon.sh/ontology/rfc#>
 
 SELECT ?text ?modA ?modB ?docA ?docB
 WHERE {

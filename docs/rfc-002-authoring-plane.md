@@ -72,7 +72,7 @@ not around.
 
 | Component | Path | Role in the authoring plane |
 |---|---|---|
-| Ontology + SHACL | `rdf/ontology/{aion-rfc,shapes}.ttl` | The schema authoring is typed against |
+| Ontology + SHACL | `rdf/ontology/{gnomon-rfc,shapes}.ttl` | The schema authoring is typed against |
 | Semantic gates | `rdf/lint/semantic/*.rq` (10) | The pre-commit gate set |
 | Structural queries | `rdf/queries/**` (48) | Navigation, coverage, frontier |
 | Gate harness | `java/kg/{Gates,GateHarness,Loader,Writer}.java` | The single validation entry point |
@@ -110,21 +110,21 @@ Four facts about this estate were checked against the source and each one rules
 out an otherwise-attractive design. They are recorded here because getting any of
 them wrong produces a plan that cannot ship.
 
-### 3.1 `spec` is *upstream* of `aion`, not downstream
+### 3.1 `spec` is *upstream* of `gnomon`, not downstream
 
 `lean/BUILD.bazel` exports the `Spec.*` modules as source labels precisely so
-"cross-repo consumers (Aion's `lean_test` targets)" can list them, and the
+"cross-repo consumers (Gnomon's `lean_test` targets)" can list them, and the
 namespace is deliberately neutral `Spec.*` "so any consumer can ground its own
-corpus on the kernel without inheriting an `Aion`-specific name." `MODULE.bazel`
-has **no `aion` dependency**.
+corpus on the kernel without inheriting an `Gnomon`-specific name." `MODULE.bazel`
+has **no `gnomon` dependency**.
 
-**Consequence.** The authoring plane cannot use Aion's permission machinery —
-`lean/Aion/Db/Policies.lean`, `hasPermission_emit_iff_kernelImpl`, the
+**Consequence.** The authoring plane cannot use Gnomon's permission machinery —
+`lean/Gnomon/Db/Policies.lean`, `hasPermission_emit_iff_kernelImpl`, the
 `PermissionBounds`/`PermissionSecurity`/`PermissionCache` trio. Those are the
 natural place to enforce "an agent may not promote a claim," and they are
 unavailable by dependency direction. Write capability must be enforced inside
 `spec` on its own terms, and new modules are `Spec.Authoring.*`, never
-`Aion.Authoring.*`.
+`Gnomon.Authoring.*`.
 
 ### 3.2 `rules_rust` is present — `docs/compaction.md` is stale on this point
 
@@ -395,7 +395,7 @@ expired-waiver are all gate failures.
 ## 6. Ontology and schema delta
 
 Landed in `rdf/ontology/authoring.ttl` — a domain-neutral profile over
-`aion-rfc.ttl`, additive only, so the 55 per-RFC diff gates and the existing
+`gnomon-rfc.ttl`, additive only, so the 55 per-RFC diff gates and the existing
 corpus are unaffected. 15 classes, 51 properties, 31 vocabulary individuals.
 
 | Group | Terms | Why |
@@ -554,7 +554,7 @@ reachable. See RFC-006 and RFC-003 §8.
   quantities with comparable time bases — that grows as the corpus is typed. The
   dark fraction (§8) is the published measure of what is outside it.
 - **That an agent cannot promote a claim.** This is the design's intent, but §3.1
-  removes the natural mechanism: Aion's proved permission machinery is
+  removes the natural mechanism: Gnomon's proved permission machinery is
   unavailable by dependency direction. Until an equivalent exists in `spec`,
   capability is enforced by the door in ordinary Rust/Java, and that is a code
   property, not a theorem. Filed in §13 as the largest open gap.
@@ -930,7 +930,7 @@ disagrees with the address of its own body. A third record carries no address an
 no verdict at all, standing for everything written before the door computed
 either; it must still replay, or the whole history disappears.
 
-When the first real promotion lands, `//corpus/studio:proposals_ttl_matches_the_log`
+When the first real promotion lands, `//corpus/lending:proposals_ttl_matches_the_log`
 and a `replay --check` over the last address become the same assertion by two
 routes, and that is the moment P1's gate is genuinely met.
 That would have broken loading of `//rdf` for every consumer, locally as much as
@@ -967,9 +967,9 @@ runs where a bazel is not provisioned, which is most agent sessions.
 
 ## 13. Open questions
 
-1. **Capability enforcement without Aion's permission proofs (§3.1, §7.1).** The
+1. **Capability enforcement without Gnomon's permission proofs (§3.1, §7.1).** The
    largest gap. Options: build a minimal proved policy layer in `Spec.Authoring`;
-   invert the dependency so the permission tier lives in `spec` and Aion consumes
+   invert the dependency so the permission tier lives in `spec` and Gnomon consumes
    it; or accept a code-level property and say so. This should be decided before
    P7, since fanout is where it bites.
 2. **Claim ⇄ theorem correspondence.** Is generating theorem signatures from claim

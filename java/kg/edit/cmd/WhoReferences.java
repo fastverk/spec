@@ -32,7 +32,7 @@ public final class WhoReferences {
     public static Output.Result run(Dataset ds, String handle) {
         String bind = Handles.bindPattern(handle, "?target");
         String q = """
-            PREFIX rfc: <https://aion.savvi.io/ontology/rfc#>
+            PREFIX rfc: <https://gnomon.sh/ontology/rfc#>
             SELECT DISTINCT ?predicate ?source ?sourceRfc WHERE {
               %s
               ?source ?predicate ?target .

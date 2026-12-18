@@ -62,8 +62,8 @@ const lines = (): ProposalRecord[] =>
     .filter((l) => l.trim() !== "")
     .map((l) => JSON.parse(l) as ProposalRecord);
 
-const PARENT = "corpus:studio@2026-08-20";
-const OP = { op: "assertNS", subject: "auth-24", text: "Sessions MUST expire", discipline: "security", rung: "R0" };
+const PARENT = "corpus:lending@2026-08-20";
+const OP = { op: "assertNS", subject: "lend-2", text: "Sessions MUST expire", discipline: "security", rung: "R0" };
 const FLAT = { parent: PARENT, ...OP };
 const NESTED = { parent: PARENT, ops: [OP] };
 
@@ -114,16 +114,16 @@ describe("POST /api/proposal — the door", () => {
     const res = await post(postProposalOp, "/api/proposal/op", {
       parent: PARENT,
       op: "amendNS",
-      subject: "auth-24",
-      text: "A `sponsor:edit` grant MUST NOT imply `deploy:*`.",
+      subject: "lend-2",
+      text: "A `hold:place` grant MUST NOT imply `renew:*`.",
     });
     expect(res.status).toBe(202);
 
     const pending = Pending.fromRecords(lines());
-    const rows = [{ requirement_id: "auth-24", predicate: "Old wording" }];
+    const rows = [{ requirement_id: "lend-2", predicate: "Old wording" }];
     pending.applyRequirements(rows);
     expect(rows[0]).toMatchObject({
-      predicate: "A `sponsor:edit` grant MUST NOT imply `deploy:*`.",
+      predicate: "A `hold:place` grant MUST NOT imply `renew:*`.",
       pending: true,
       pending_by: AUTHOR,
     });
@@ -133,7 +133,7 @@ describe("POST /api/proposal — the door", () => {
     const missing = await post(postProposalOp, "/api/proposal/op", {
       parent: PARENT,
       op: "retractNS",
-      subject: "auth-24",
+      subject: "lend-2",
     });
     expect(missing.status).toBe(422);
     expect(existsSync(proposalLog())).toBe(false);
@@ -141,13 +141,13 @@ describe("POST /api/proposal — the door", () => {
     const admitted = await post(postProposalOp, "/api/proposal/op", {
       parent: PARENT,
       op: "retractNS",
-      subject: "auth-24",
+      subject: "lend-2",
       reason: "Superseded by the organization-wide deployment policy.",
     });
     expect(admitted.status).toBe(202);
 
     const pending = Pending.fromRecords(lines());
-    const rows = [{ requirement_id: "auth-24", predicate: "Old wording" }];
+    const rows = [{ requirement_id: "lend-2", predicate: "Old wording" }];
     pending.applyRequirements(rows);
     expect(rows[0]).toMatchObject({
       retracted: true,
@@ -170,7 +170,7 @@ describe("POST /api/proposal — the door", () => {
 
   it("a proposal against another read point is a different proposal", async () => {
     const a = await json(await post(postProposal, "/api/proposal", NESTED));
-    const b = await json(await post(postProposal, "/api/proposal", { ...NESTED, parent: "corpus:studio@2026-08-19" }));
+    const b = await json(await post(postProposal, "/api/proposal", { ...NESTED, parent: "corpus:lending@2026-08-19" }));
     expect(b["address"]).not.toBe(a["address"]);
   });
 

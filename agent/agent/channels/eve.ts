@@ -6,7 +6,7 @@ import { localDev, vercelOidc } from "eve/channels/auth";
  *
  * ⛔ THERE IS NO BROWSER-USER AUTH HERE YET, AND THAT IS WHY THIS IS NOT MOUNTED
  * IN THE CONSOLE. `localDev()` admits localhost and `vercelOidc()` admits
- * Vercel-issued deployment tokens; neither admits a SAVVI person signing in with
+ * Vercel-issued deployment tokens; neither admits a operator person signing in with
  * Google. Wiring that means reading the console's `spec_session` cookie and
  * turning it into a principal, so that an approval is releasable only by the
  * human it is shown to — and an approval that anyone can release is not an

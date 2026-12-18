@@ -36,20 +36,20 @@
       "apply": "terms",
       "log": [
         { "ops": [
-          { "op": "bindTerm", "term": "deploy:*", "definition": "team_memberships.role='deployer'", "project": "studio" }
+          { "op": "bindTerm", "term": "renew:*", "definition": "patrons.card_status='active'", "project": "lending" }
         ] }
       ],
       "corpus": {
-        "terms": [ { "project": "studio", "surface": "deploy:*", "open": true } ]
+        "terms": [ { "project": "lending", "surface": "renew:*", "open": true } ]
       },
       "expect": {
         "rows": [
           {
-            "where": { "surface": "deploy:*" },
+            "where": { "surface": "renew:*" },
             "fields": {
               "open": false,
               "pending": true,
-              "bound_to": "team_memberships.role='deployer'"
+              "bound_to": "patrons.card_status='active'"
             }
           }
         ]
@@ -61,19 +61,19 @@
       "apply": "terms",
       "log": [
         { "ops": [
-          { "op": "bindTerm", "term": "deploy:*", "definition": "role='deployer'", "project": "studio" }
+          { "op": "bindTerm", "term": "renew:*", "definition": "card_status='active'", "project": "lending" }
         ] }
       ],
       "corpus": {
         "terms": [
-          { "project": "studio", "surface": "deploy:*", "open": false, "bound_to": "role='deployer'" }
+          { "project": "lending", "surface": "renew:*", "open": false, "bound_to": "card_status='active'" }
         ]
       },
       "expect": {
         "rows": [
           {
-            "where": { "surface": "deploy:*" },
-            "fields": { "bound_to": "role='deployer'" },
+            "where": { "surface": "renew:*" },
+            "fields": { "bound_to": "card_status='active'" },
             "absent": ["pending", "pending_by"]
           }
         ]
@@ -85,18 +85,18 @@
       "apply": "terms",
       "log": [
         { "ops": [
-          { "op": "bindTerm", "term": "public", "definition": "x", "project": "studio" }
+          { "op": "bindTerm", "term": "public", "definition": "x", "project": "lending" }
         ] }
       ],
       "corpus": {
         "terms": [
-          { "project": "studio", "surface": "public", "open": true },
+          { "project": "lending", "surface": "public", "open": true },
           { "project": "ampere", "surface": "public", "open": true }
         ]
       },
       "expect": {
         "rows": [
-          { "where": { "project": "studio", "surface": "public" }, "fields": { "open": false } },
+          { "where": { "project": "lending", "surface": "public" }, "fields": { "open": false } },
           {
             "where": { "project": "ampere", "surface": "public" },
             "fields": { "open": true },
@@ -110,16 +110,16 @@
       "why": "Re-deciding is how a judgement is corrected; the current answer is the recent one.",
       "apply": "requirements",
       "log": [
-        { "ops": [ { "op": "amendNS", "subject": "auth-24", "text": "first" } ] },
-        { "ops": [ { "op": "amendNS", "subject": "auth-24", "text": "second" } ] }
+        { "ops": [ { "op": "amendNS", "subject": "lend-2", "text": "first" } ] },
+        { "ops": [ { "op": "amendNS", "subject": "lend-2", "text": "second" } ] }
       ],
       "corpus": {
-        "requirements": [ { "requirement_id": "auth-24", "predicate": "original" } ]
+        "requirements": [ { "requirement_id": "lend-2", "predicate": "original" } ]
       },
       "expect": {
         "rows": [
           {
-            "where": { "requirement_id": "auth-24" },
+            "where": { "requirement_id": "lend-2" },
             "fields": { "predicate": "second", "pending": true }
           }
         ]
@@ -130,15 +130,15 @@
       "why": "Same rule as bindTerm, on the requirements side: pending is a DIFFERENCE.",
       "apply": "requirements",
       "log": [
-        { "ops": [ { "op": "amendNS", "subject": "auth-24", "text": "original" } ] }
+        { "ops": [ { "op": "amendNS", "subject": "lend-2", "text": "original" } ] }
       ],
       "corpus": {
-        "requirements": [ { "requirement_id": "auth-24", "predicate": "original" } ]
+        "requirements": [ { "requirement_id": "lend-2", "predicate": "original" } ]
       },
       "expect": {
         "rows": [
           {
-            "where": { "requirement_id": "auth-24" },
+            "where": { "requirement_id": "lend-2" },
             "fields": { "predicate": "original" },
             "absent": ["pending", "pending_by"]
           }
@@ -151,18 +151,18 @@
       "apply": "requirements",
       "log": [
         { "ops": [
-          { "op": "assertNS", "subject": "auth-24", "text": "shadow", "discipline": "d", "rung": "R0" },
-          { "op": "assertNS", "subject": "auth-99", "text": "brand new", "discipline": "d", "rung": "R0" }
+          { "op": "assertNS", "subject": "lend-2", "text": "shadow", "discipline": "d", "rung": "R0" },
+          { "op": "assertNS", "subject": "lend-99", "text": "brand new", "discipline": "d", "rung": "R0" }
         ] }
       ],
       "corpus": {
-        "requirements": [ { "requirement_id": "auth-24", "predicate": "original" } ]
+        "requirements": [ { "requirement_id": "lend-2", "predicate": "original" } ]
       },
       "expect": {
         "row_count": 2,
         "rows": [
-          { "where": { "requirement_id": "auth-24" }, "fields": { "predicate": "original" } },
-          { "where": { "requirement_id": "auth-99" }, "fields": { "pending": true } }
+          { "where": { "requirement_id": "lend-2" }, "fields": { "predicate": "original" } },
+          { "where": { "requirement_id": "lend-99" }, "fields": { "pending": true } }
         ]
       }
     },
@@ -172,7 +172,7 @@
       "apply": "requirements",
       "log": [
         { "ops": [
-          { "op": "assertNS", "subject": "auth-99", "text": "brand new", "discipline": "d", "rung": "R0" }
+          { "op": "assertNS", "subject": "lend-99", "text": "brand new", "discipline": "d", "rung": "R0" }
         ] }
       ],
       "corpus": { "requirements": [] },
@@ -180,7 +180,7 @@
         "row_count": 1,
         "rows": [
           {
-            "where": { "requirement_id": "auth-99" },
+            "where": { "requirement_id": "lend-99" },
             "fields": { "population": "—", "outcome": "NOT-EVALUATED", "pending": true }
           }
         ]
@@ -195,7 +195,7 @@
         { "ops": [ { "op": "retractTerm", "term": "or", "reason": "not a term" } ] }
       ],
       "corpus": {
-        "terms": [ { "project": "studio", "surface": "or", "open": true } ]
+        "terms": [ { "project": "lending", "surface": "or", "open": true } ]
       },
       "expect": {
         "records": 1,
@@ -213,20 +213,20 @@
       "apply": "proposals",
       "log": [
         { "ops": [
-          { "op": "bindTerm", "term": "deploy:*", "definition": "role='deployer'", "project": "studio" },
-          { "op": "bindTerm", "term": "public", "definition": "sponsors.visibility='public'", "project": "studio" }
+          { "op": "bindTerm", "term": "renew:*", "definition": "card_status='active'", "project": "lending" },
+          { "op": "bindTerm", "term": "public", "definition": "items.visibility='public'", "project": "lending" }
         ] }
       ],
       "corpus": {
         "terms": [
-          { "surface": "deploy:*", "bound_to": "role='deployer'" },
+          { "surface": "renew:*", "bound_to": "card_status='active'" },
           { "surface": "public", "bound_to": "" }
         ],
         "requirements": []
       },
       "expect": {
         "rows": [
-          { "where": { "subject": "deploy:*" }, "fields": { "adopted": true } },
+          { "where": { "subject": "renew:*" }, "fields": { "adopted": true } },
           { "where": { "subject": "public" }, "fields": { "adopted": false } }
         ]
       }
@@ -237,18 +237,18 @@
       "apply": "proposals",
       "log": [
         { "ops": [
-          { "op": "assertNS", "subject": "auth-99", "text": "brand new", "discipline": "d", "rung": "R0" },
-          { "op": "assertNS", "subject": "auth-98", "text": "still waiting", "discipline": "d", "rung": "R0" }
+          { "op": "assertNS", "subject": "lend-99", "text": "brand new", "discipline": "d", "rung": "R0" },
+          { "op": "assertNS", "subject": "lend-98", "text": "still waiting", "discipline": "d", "rung": "R0" }
         ] }
       ],
       "corpus": {
         "terms": [],
-        "requirements": [ { "requirement_id": "auth-99", "predicate": "brand new" } ]
+        "requirements": [ { "requirement_id": "lend-99", "predicate": "brand new" } ]
       },
       "expect": {
         "rows": [
-          { "where": { "subject": "auth-99" }, "fields": { "adopted": true } },
-          { "where": { "subject": "auth-98" }, "fields": { "adopted": false } }
+          { "where": { "subject": "lend-99" }, "fields": { "adopted": true } },
+          { "where": { "subject": "lend-98" }, "fields": { "adopted": false } }
         ]
       }
     },
@@ -258,29 +258,29 @@
       "apply": "terms",
       "log": [
         { "verdict": "Rejected", "ops": [
-          { "op": "bindTerm", "term": "deploy:*", "definition": "WHATEVER THE ATTACKER WANTED", "project": "studio" }
+          { "op": "bindTerm", "term": "renew:*", "definition": "WHATEVER THE ATTACKER WANTED", "project": "lending" }
         ] },
         { "ops": [
-          { "op": "bindTerm", "term": "publish:*", "definition": "role='publisher'", "project": "studio" }
+          { "op": "bindTerm", "term": "waive:*", "definition": "card_status='expired'", "project": "lending" }
         ] }
       ],
       "corpus": {
         "terms": [
-          { "project": "studio", "surface": "deploy:*", "open": true },
-          { "project": "studio", "surface": "publish:*", "open": true }
+          { "project": "lending", "surface": "renew:*", "open": true },
+          { "project": "lending", "surface": "waive:*", "open": true }
         ]
       },
       "expect": {
         "records": 1,
         "rows": [
           {
-            "where": { "surface": "deploy:*" },
+            "where": { "surface": "renew:*" },
             "fields": { "open": true },
             "absent": ["pending", "bound_to"]
           },
           {
-            "where": { "surface": "publish:*" },
-            "fields": { "open": false, "pending": true, "bound_to": "role='publisher'" }
+            "where": { "surface": "waive:*" },
+            "fields": { "open": false, "pending": true, "bound_to": "card_status='expired'" }
           }
         ]
       }
