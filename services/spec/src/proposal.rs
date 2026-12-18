@@ -129,7 +129,7 @@ pub const OPS: &[OpSpec] = &[
         kind: "assertNS",
         required: &["subject", "text", "discipline", "rung"],
         // `project` scopes the claim, for the same reason it scopes a binding: a
-        // requirement written while looking at Studio is not a requirement about
+        // requirement written while looking at lending is not a requirement about
         // AMPERE. `overlay.rs::read` already reads it off an assertNS and carries
         // it onto the pending row, so leaving it out of this list made the two
         // disagree — the overlay expected a field the door rejected, and every
@@ -187,7 +187,7 @@ pub const OPS: &[OpSpec] = &[
     // assertions specifically so this could not happen quietly. It is here
     // because decomposition is machine work that can be WRONG: reading terms off
     // the author's markup pulled `or`, `act`, `intersected` and `rule, not rows`
-    // into Studio's queue beside `sponsor:edit`. Without this, the only ways to
+    // into an imported corpus's queue beside its real vocabulary. Without this, the only ways to
     // clear a bad extraction were to bind it to something false or to leave it
     // blocking its claims forever — so the grounding queue would fill with noise
     // that no authoring act could remove, and people would learn to ignore it.
@@ -1012,7 +1012,7 @@ mod tests {
         Principal { agent: true, ..author() }
     }
     fn machine() -> Principal {
-        Principal { sub: "machine:studio-nextjs".into(), ..author() }
+        Principal { sub: "machine:lending-web".into(), ..author() }
     }
 
     #[test]

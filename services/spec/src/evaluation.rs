@@ -276,8 +276,8 @@ mod tests {
 
     fn body(outcome: &str, population: Option<i64>) -> Value {
         let mut m = Map::new();
-        m.insert("claim".into(), json!("auth-24"));
-        m.insert("implementation".into(), json!("studio-nextjs"));
+        m.insert("claim".into(), json!("lend-2"));
+        m.insert("implementation".into(), json!("lending-web"));
         m.insert("outcome".into(), json!(outcome));
         if let Some(n) = population {
             m.insert("population".into(), json!(n));
@@ -413,7 +413,7 @@ mod tests {
     /// runs under Bazel where the shared fixture is not staged.
     #[test]
     fn a_machine_may_report_what_it_examined_and_may_not_judge() {
-        let machine = "machine:studio-nextjs";
+        let machine = "machine:lending-web";
         assert!(check(&body("Passes", Some(88)), machine).is_err(), "a pass is a judgment");
         assert!(check(&body("Fails", Some(88)), machine).is_err(), "so is a failure");
         let ok = check(&body("Examined", Some(1412)), machine).expect("a count is a measurement");

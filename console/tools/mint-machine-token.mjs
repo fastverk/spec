@@ -3,7 +3,7 @@
  * Mint a machine credential for POST /api/evaluation (RFC-004a §4).
  *
  *   SPEC_MACHINE_TOKEN_SECRET='…' node tools/mint-machine-token.mjs \
- *       --implementation studio-nextjs [--days 90]
+ *       --implementation lending-web [--days 90]
  *
  * The token goes to stdout and nowhere else. `{ sub, jti, exp }` goes to stderr —
  * RECORD THE jti: it is the only handle for revoking this one token

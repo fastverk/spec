@@ -25,7 +25,7 @@ import { useTermDecision } from "../../../useTermDecision";
  * One word, at its own address.
  *
  * ⛔ Grounding it here is the SAME op as grounding it from a requirement, and
- * that is the point of making the term an entity: `sponsor:edit` is one hole
+ * that is the point of making the term an entity: `hold:place` is one hole
  * whichever sentence you arrived from, so there is one page, one decision, and
  * one row in the log. The old pane let you bind the same word from a queue that
  * did not know which claims it came from.

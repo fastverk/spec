@@ -6,7 +6,7 @@
  * has not run, has not examined a record, and has not passed. `stateOf` in
  * `evaluated.ts` is the other half — it gates `Enforced` on a real verdict over
  * a non-empty population, independently — and the two must never be collapsed
- * into one "green" that means both. AUTH-24 is the reason: it is one binding
+ * into one "green" that means both. LEND-2 is the reason: it is one binding
  * away from fully grounded and would examine ZERO records.
  *
  * ⚠ Derived from the TERMS, not from `blocked_on`. The corpus's `blocked_on` is
@@ -52,7 +52,7 @@ const str = (r: Row, k: string) => (typeof r[k] === "string" ? r[k] : "");
  * @param id     the requirement
  * @param terms  every term row in scope — the whole payload, not this claim's,
  *               because `alsoBlocks` is the number that makes grounding worth
- *               doing: `sponsor:edit` is one binding that unblocks eleven claims.
+ *               doing: `hold:place` is one binding that unblocks eleven claims.
  */
 export function groundingOf(id: string, terms: Row[]): Grounding {
   const waiting = new Map<string, Set<string>>();

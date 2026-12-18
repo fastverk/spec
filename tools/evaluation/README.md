@@ -38,8 +38,8 @@ can be revoked by name without disturbing any other consumer.
 
 ```sh
 node tools/evaluation/post_evaluation.mjs --dry-run \
-  --claim auth-24 --implementation studio-nextjs --project studio \
-  --population 1412 --sql "SELECT count(*) FROM team_memberships WHERE role = 'deployer'"
+  --claim lend-2 --implementation lending-web --project lending \
+  --population 1412 --sql "SELECT count(*) FROM patrons WHERE card_status = 'active'"
 ```
 
 prints exactly the body that would be posted, and reads no token.
@@ -60,12 +60,12 @@ jobs:
       # The SQL is yours, run with your credentials, against your database.
       # Only the number leaves.
       - name: count
-        run: echo "POP=$(psql "$DATABASE_URL" -X -A -t -c "$(cat checks/auth-24.sql)")" >> "$GITHUB_ENV"
+        run: echo "POP=$(psql "$DATABASE_URL" -X -A -t -c "$(cat checks/lend-2.sql)")" >> "$GITHUB_ENV"
         env: { DATABASE_URL: ${{ secrets.DATABASE_URL }} }
       - name: post
         run: |
-          node tools/post_evaluation.mjs --claim auth-24 --implementation studio-nextjs \
-            --project studio --population "$POP" --sql-file checks/auth-24.sql
+          node tools/post_evaluation.mjs --claim lend-2 --implementation lending-web \
+            --project lending --population "$POP" --sql-file checks/lend-2.sql
 ```
 
 ## GitLab CI
@@ -76,9 +76,9 @@ spec-population:
   # Masked + protected CI/CD variables: SPEC_CONSOLE_URL, SPEC_EVALUATION_TOKEN, DATABASE_URL
   script:
     - apt-get update -qq && apt-get install -y -qq postgresql-client
-    - POP=$(psql "$DATABASE_URL" -X -A -t -c "$(cat checks/auth-24.sql)")
-    - node tools/post_evaluation.mjs --claim auth-24 --implementation studio-nextjs
-        --project studio --population "$POP" --sql-file checks/auth-24.sql
+    - POP=$(psql "$DATABASE_URL" -X -A -t -c "$(cat checks/lend-2.sql)")
+    - node tools/post_evaluation.mjs --claim lend-2 --implementation lending-web
+        --project lending --population "$POP" --sql-file checks/lend-2.sql
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 ```

@@ -10,8 +10,8 @@
     "",
     "Why a second implementation exists at all: the corpus decomposer runs in a",
     "batch job long after the sentence was written, so an author who marks nothing",
-    "gets no terms and no warning. 22 of Studio's 23 undecomposed requirements",
-    "carry zero markup. The console shows the author what their sentence WILL",
+    "gets no terms and no warning. Most undecomposed requirements in an imported",
+    "corpus carry zero markup. The console shows the author what their sentence WILL",
     "decompose to while they are still writing it, which is only worth doing if it",
     "is the same rule — a preview that disagreed with the decomposer would be worse",
     "than no preview, because it would be believed.",
@@ -27,15 +27,15 @@
   "cases": [
     {
       "name": "no markup yields nothing",
-      "why": "The case that matters most. 22 of Studio's 23 undecomposed requirements are here, and the author was never told. Nothing is inferred from prose — a decomposer that guessed noun phrases would produce a list nobody can audit.",
-      "predicate": "Teams are flat (no nesting).",
+      "why": "The case that matters most. Most undecomposed requirements in an imported corpus are here, and the author was never told. Nothing is inferred from prose — a decomposer that guessed noun phrases would produce a list nobody can audit.",
+      "predicate": "Branches share one catalogue.",
       "terms": []
     },
     {
       "name": "a code span is a term",
       "why": "A backtick is the author saying `this word carries weight`.",
-      "predicate": "A user with `sponsor:edit` may edit the sponsor.",
-      "terms": [{ "surface": "sponsor:edit", "source": "code-span" }]
+      "predicate": "A patron with `hold:place` may place a hold.",
+      "terms": [{ "surface": "hold:place", "source": "code-span" }]
     },
     {
       "name": "emphasis is a term",
@@ -46,10 +46,10 @@
     {
       "name": "code spans are all read before emphasis",
       "why": "Order is not cosmetic: it decides which source label a surface marked both ways gets, and the queue is rendered in it.",
-      "predicate": "An **org admin** holds `sponsor:edit` and `deploy:*`.",
+      "predicate": "An **org admin** holds `hold:place` and `renew:*`.",
       "terms": [
-        { "surface": "sponsor:edit", "source": "code-span" },
-        { "surface": "deploy:*", "source": "code-span" },
+        { "surface": "hold:place", "source": "code-span" },
+        { "surface": "renew:*", "source": "code-span" },
         { "surface": "org admin", "source": "emphasis" }
       ]
     },
@@ -62,7 +62,7 @@
     {
       "name": "duplicates are compared case-insensitively, first occurrence wins",
       "why": "`Public` and `public` are one hole. The surface recorded is the one the author wrote FIRST, not a normalized form — normalizing would silently rewrite the author's vocabulary.",
-      "predicate": "A `Public` sponsor is visible; `public` is not a role.",
+      "predicate": "A `Public` item is visible; `public` is not a role.",
       "terms": [{ "surface": "Public", "source": "code-span" }]
     },
     {
@@ -74,21 +74,21 @@
     {
       "name": "exactly max_term_words is kept",
       "why": "The boundary, pinned. An off-by-one here silently drops or admits a whole class of term.",
-      "predicate": "Only a **platform reseller broker admin** may do this.",
-      "terms": [{ "surface": "platform reseller broker admin", "source": "emphasis" }]
+      "predicate": "Only a **senior branch circulation librarian** may do this.",
+      "terms": [{ "surface": "senior branch circulation librarian", "source": "emphasis" }]
     },
     {
       "name": "the length limit does not apply to code spans",
       "why": "A backtick is unambiguous. Bold is overloaded; backticks are not, so a long code span is still deliberate.",
-      "predicate": "The check is `role = 'deployer' AND team_id IS NOT NULL AND active`.",
+      "predicate": "The check is `card_status = 'active' AND branch_id IS NOT NULL AND active`.",
       "terms": [
-        { "surface": "role = 'deployer' AND team_id IS NOT NULL AND active", "source": "code-span" }
+        { "surface": "card_status = 'active' AND branch_id IS NOT NULL AND active", "source": "code-span" }
       ]
     },
     {
       "name": "surrounding whitespace is stripped",
       "why": "` public ` and `public` are the same hole; a surface that differed only by padding would never match a binding.",
-      "predicate": "A sponsor may be ` public ` or private.",
+      "predicate": "An item may be ` public ` or private.",
       "terms": [{ "surface": "public", "source": "code-span" }]
     },
     {
@@ -106,23 +106,23 @@
     {
       "name": "an odd number of backticks pairs the wrong two, and that is visible",
       "why": "⚠ Pinned as BEHAVIOUR, not endorsed. `[^`]+` cannot match an empty span, so a stray backtick pairs with the NEXT one and swallows the prose between them. In the batch decomposer this surfaces as an inexplicable term hours later; in the console preview the author sees `swallowed prose` appear as they type and fixes the backtick. That difference is the entire argument for previewing the real rule rather than a friendlier one.",
-      "predicate": "A `sponsor may hold `deploy:*` here.",
-      "terms": [{ "surface": "sponsor may hold", "source": "code-span" }]
+      "predicate": "A `patron may hold `renew:*` here.",
+      "terms": [{ "surface": "patron may hold", "source": "code-span" }]
     },
     {
-      "name": "AUTH-24, the motivating requirement",
-      "why": "The claim this whole system exists for: grounded on a deployer role that examines zero records in Studio. Both its terms are code spans, which is why a deterministic matcher can dispose of it without a model.",
-      "predicate": "`sponsor:edit` never implies deploy. Public baseline never includes `deploy:*` (AUTH-41).",
+      "name": "the motivating requirement shape",
+      "why": "The claim shape this whole system exists for: an invariant grounded on a population that can hold zero records. Both its terms are code spans, which is why a deterministic matcher can dispose of it without a model.",
+      "predicate": "`hold:place` never implies renewal. The public baseline never includes `renew:*` (LEND-7).",
       "terms": [
-        { "surface": "sponsor:edit", "source": "code-span" },
-        { "surface": "deploy:*", "source": "code-span" }
+        { "surface": "hold:place", "source": "code-span" },
+        { "surface": "renew:*", "source": "code-span" }
       ]
     },
     {
-      "name": "AUTH-1, prose with one marked term",
-      "why": "A real requirement from the corpus. Long, full of parenthetical citations and commas, and exactly one word the author marked — which is the usual shape and the reason inference would be guesswork.",
-      "predicate": "Every organization kind (§2.1) may authenticate through SSO, email domain, or email invite. Each platform-owning org, reseller, broker, sponsor organization, and the operator is a distinct **WorkOS Organization**.",
-      "terms": [{ "surface": "WorkOS Organization", "source": "emphasis" }]
+      "name": "long prose with one marked term",
+      "why": "The usual shape of an imported requirement. Long, full of parenthetical citations and commas, and exactly one word the author marked — which is the usual shape and the reason inference would be guesswork.",
+      "predicate": "Every patron category (§2.1) may register in person, online, or through a school referral. Each branch, bookmobile, partner school, reading programme, and the central office is a distinct **circulation point**.",
+      "terms": [{ "surface": "circulation point", "source": "emphasis" }]
     }
   ]
 }

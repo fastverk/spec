@@ -5,8 +5,8 @@
  * because the two run at different times against the same sentence: the Python
  * decomposer runs as a batch job long after the requirement was written, so an
  * author who marked nothing gets no terms, no warning, and no way to find out
- * except by reading a generated TTL. 22 of Studio's 23 undecomposed requirements
- * are in exactly that position.
+ * except by reading a generated TTL. Most undecomposed requirements in an
+ * imported corpus are in exactly that position.
  *
  * The console shows the author what their sentence WILL decompose to while they
  * are still writing it. That is only worth doing if it is the same rule — a

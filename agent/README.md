@@ -6,8 +6,8 @@ requirement that carry weight, and proposes the sentence as a claim.
 It exists because of one measurement: the corpus decomposer reads a requirement's
 `code spans` and **emphasis** and infers nothing from the prose, so a sentence
 written with no markup produces no terms and can never be checked by anything.
-**Twenty-two of Studio's twenty-three undecomposed requirements are in exactly
-that state**, and nothing ever told their authors.
+**In an imported corpus, most undecomposed requirements are in exactly that
+state**, and nothing ever told their authors.
 
 ## What it may do, and what it structurally cannot
 

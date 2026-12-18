@@ -18,7 +18,7 @@ import { OverlayError, PaneHead, ProjectPicker, ReadOnly, StateChip } from "../u
 import { useOverlay } from "../useOverlay";
 import { useProjectView } from "../useProjectView";
 
-/** `AUTH-2` before `AUTH-10`. */
+/** `LEND-2` before `LEND-10`. */
 function compareIds(a: string, b: string): number {
   const key = (s: string) => s.replace(/\d+/g, (d) => d.padStart(6, "0"));
   return key(a).localeCompare(key(b));

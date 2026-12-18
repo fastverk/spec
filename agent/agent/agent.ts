@@ -80,10 +80,10 @@ const gatewayModel = process.env["SPEC_AGENT_MODEL"]?.trim() ?? "openai/gpt-5.4-
  * The markup assistant.
  *
  * Scoped to one job — proposing which words in a requirement carry weight — for
- * a measured reason. Of the 60 open surfaces in the Studio corpus, 23 are
- * disposable by exact string matching (8 colon-form permission tokens covering
- * 38 rows, 9 schema identifiers, 6 decomposer artefacts a person clears), and a
- * model adds nothing to an exact match over an author's own backticks. What is
+ * a measured reason. In an imported corpus, a large share of the open surfaces
+ * are disposable by exact string matching (colon-form permission tokens, schema
+ * identifiers, decomposer artefacts a person clears), and a model adds nothing
+ * to an exact match over an author's own backticks. What is
  * left is judgement: which of three plausible readings of `public` the business
  * actually means, and which noun inside a bolded clause is the term.
  *

@@ -20,7 +20,7 @@ export default defineTool({
     "whether a measurement has ever run against it. Use this to ground any statement about " +
     "what the corpus contains — never state a count you did not read here.",
   inputSchema: z.object({
-    project: z.string().optional().describe("Restrict to one project, e.g. `studio`."),
+    project: z.string().optional().describe("Restrict to one project, e.g. `lending`."),
     blocked_on: z
       .string()
       .optional()

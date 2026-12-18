@@ -71,7 +71,7 @@ describe("spans", () => {
   it("tiles the string: slices between spans reconstruct the original", () => {
     // The renderer walks these offsets and slices the text between them. An
     // off-by-one would silently drop or duplicate the author's words.
-    const p = "A `sponsor:edit` holder is never an **org admin** here.";
+    const p = "A `hold:place` holder is never an **org admin** here.";
     let at = 0;
     let rebuilt = "";
     for (const s of spans(p)) {
@@ -106,7 +106,7 @@ describe("advise", () => {
     // A requirement with no marked vocabulary is legitimate to write. It just
     // cannot be decomposed, and the author should learn that now rather than
     // from a generated TTL.
-    const a = advise("Teams are flat (no nesting).");
+    const a = advise("Branches share one catalogue.");
     expect(a.kind).toBe("none");
     expect(a.message).toContain("no terms");
   });
@@ -122,7 +122,7 @@ describe("advise", () => {
   });
 
   it("reports a clean decomposition as terms somebody still has to ground", () => {
-    const a = advise("`sponsor:edit` never implies `deploy:*`.");
+    const a = advise("`hold:place` never implies `renew:*`.");
     expect(a.kind).toBe("ok");
     // ⛔ Not "2 terms found ✓". Extraction names a hole; it does not fill one,
     // and a preview that read as completion would be the vacuous shape one level

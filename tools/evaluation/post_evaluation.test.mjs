@@ -8,22 +8,22 @@ import { test } from "node:test";
 
 import { buildBody, fingerprint, parseArgs } from "./post_evaluation.mjs";
 
-const SQL = "SELECT count(*) FROM team_memberships WHERE role = 'deployer'";
+const SQL = "SELECT count(*) FROM patrons WHERE card_status = 'active'";
 
 test("the fingerprint is sha256: plus the first 16 hex of the query text (RFC-004a §5)", () => {
-  assert.equal(fingerprint(SQL), "sha256:b05e76b22a0cc44b");
+  assert.equal(fingerprint(SQL), "sha256:8e4080fe0ffaaaf0");
   assert.notEqual(fingerprint(SQL), fingerprint(`${SQL} `), "whitespace is part of the query");
 });
 
 test("zero is Vacuous, a count is Examined, a check that could not run is CannotBeGrounded", () => {
-  const base = { claim: "auth-24", implementation: "studio-nextjs", project: "studio", sql: SQL };
+  const base = { claim: "lend-2", implementation: "lending-web", project: "lending", sql: SQL };
   assert.deepEqual(buildBody({ ...base, population: 0 }), {
-    claim: "auth-24", implementation: "studio-nextjs", project: "studio",
-    outcome: "Vacuous", population: 0, query_fingerprint: "sha256:b05e76b22a0cc44b",
+    claim: "lend-2", implementation: "lending-web", project: "lending",
+    outcome: "Vacuous", population: 0, query_fingerprint: "sha256:8e4080fe0ffaaaf0",
   });
   assert.deepEqual(buildBody({ ...base, population: 1412 }), {
-    claim: "auth-24", implementation: "studio-nextjs", project: "studio",
-    outcome: "Examined", population: 1412, query_fingerprint: "sha256:b05e76b22a0cc44b",
+    claim: "lend-2", implementation: "lending-web", project: "lending",
+    outcome: "Examined", population: 1412, query_fingerprint: "sha256:8e4080fe0ffaaaf0",
   });
   const cbg = buildBody({ ...base, population: null, detail: "table does not exist" });
   assert.equal(cbg.outcome, "CannotBeGrounded");
@@ -32,7 +32,7 @@ test("zero is Vacuous, a count is Examined, a check that could not run is Cannot
 });
 
 test("⛔ a judgment cannot be built: no input produces Passes or Fails", () => {
-  const base = { claim: "auth-24", implementation: "studio-nextjs" };
+  const base = { claim: "lend-2", implementation: "lending-web" };
   for (const population of [0, 1, 88, 1412, null]) {
     const { outcome } = buildBody({ ...base, population, outcome: "Passes" });
     assert.ok(["Examined", "Vacuous", "CannotBeGrounded"].includes(outcome), outcome);
@@ -44,12 +44,12 @@ test("⛔ a judgment cannot be built: no input produces Passes or Fails", () => 
 
 test("an evaluation of nothing, or of nobody, is refused before it is sent", () => {
   assert.throws(() => buildBody({ claim: "", implementation: "x", population: 1 }), /claim/);
-  assert.throws(() => buildBody({ claim: "auth-24", implementation: "", population: 1 }), /implementation/);
+  assert.throws(() => buildBody({ claim: "lend-2", implementation: "", population: 1 }), /implementation/);
 });
 
 test("the CLI parses, and refuses what it does not know", () => {
-  const a = parseArgs(["--claim", "auth-24", "--implementation", "x", "--population", "5", "--dry-run"]);
-  assert.equal(a.claim, "auth-24");
+  const a = parseArgs(["--claim", "lend-2", "--implementation", "x", "--population", "5", "--dry-run"]);
+  assert.equal(a.claim, "lend-2");
   assert.equal(a.population, "5");
   assert.equal(a.dryRun, true);
   assert.throws(() => parseArgs(["--outcome", "Passes"]), /unknown argument/);

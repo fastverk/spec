@@ -46,13 +46,13 @@
       "name": "a_one_op_proposal_from_a_form",
       "why": "The ordinary case: one op, composed by a meridian FormPanel and lifted by fromFlat.",
       "proposal": {
-        "parent": "corpus:studio@2026-08-20",
+        "parent": "corpus:lending@2026-08-20",
         "author": "google:110452103958871",
         "surface": "Meridian",
         "ops": [
           {
             "op": "assertNS",
-            "subject": "auth-24",
+            "subject": "lend-2",
             "text": "Every session MUST expire within 12 hours",
             "discipline": "security",
             "rung": "R0"
@@ -60,20 +60,20 @@
         ],
         "intent": null
       },
-      "pre_image": "{\"author\":\"google:110452103958871\",\"ops\":[{\"discipline\":\"security\",\"op\":\"assertNS\",\"rung\":\"R0\",\"subject\":\"auth-24\",\"text\":\"Every session MUST expire within 12 hours\"}],\"parent\":\"corpus:studio@2026-08-20\"}",
-      "address": "sha256:99dde1c21cd601d11c5a60b987af60529d6edd5cb12c3ad6890a973f46e0640a"
+      "pre_image": "{\"author\":\"google:110452103958871\",\"ops\":[{\"discipline\":\"security\",\"op\":\"assertNS\",\"rung\":\"R0\",\"subject\":\"lend-2\",\"text\":\"Every session MUST expire within 12 hours\"}],\"parent\":\"corpus:lending@2026-08-20\"}",
+      "address": "sha256:2c5851436f94bb9180b6af3c99f83c6db0c2ba20a8a43d4506e33a161c40eedd"
     },
     {
       "name": "the_same_change_authored_in_chat",
       "why": "§9.1's equal-citizen gate. Same author, same read point, same ops — a DIFFERENT surface and a chat transcript for intent. One proposal with two provenance records, so the address must be identical to the case above.",
       "proposal": {
-        "parent": "corpus:studio@2026-08-20",
+        "parent": "corpus:lending@2026-08-20",
         "author": "google:110452103958871",
         "surface": "Chat",
         "ops": [
           {
             "op": "assertNS",
-            "subject": "auth-24",
+            "subject": "lend-2",
             "text": "Every session MUST expire within 12 hours",
             "discipline": "security",
             "rung": "R0"
@@ -81,14 +81,14 @@
         ],
         "intent": "user asked for a session cap; back-translated and confirmed"
       },
-      "pre_image": "{\"author\":\"google:110452103958871\",\"ops\":[{\"discipline\":\"security\",\"op\":\"assertNS\",\"rung\":\"R0\",\"subject\":\"auth-24\",\"text\":\"Every session MUST expire within 12 hours\"}],\"parent\":\"corpus:studio@2026-08-20\"}",
-      "address": "sha256:99dde1c21cd601d11c5a60b987af60529d6edd5cb12c3ad6890a973f46e0640a"
+      "pre_image": "{\"author\":\"google:110452103958871\",\"ops\":[{\"discipline\":\"security\",\"op\":\"assertNS\",\"rung\":\"R0\",\"subject\":\"lend-2\",\"text\":\"Every session MUST expire within 12 hours\"}],\"parent\":\"corpus:lending@2026-08-20\"}",
+      "address": "sha256:2c5851436f94bb9180b6af3c99f83c6db0c2ba20a8a43d4506e33a161c40eedd"
     },
     {
       "name": "the_same_change_with_its_op_keys_written_in_another_order",
       "why": "Canonicalization, not luck. An MCP client that serializes an op's keys in declaration order and a browser that serializes them alphabetically are submitting the same op.",
       "proposal": {
-        "parent": "corpus:studio@2026-08-20",
+        "parent": "corpus:lending@2026-08-20",
         "author": "google:110452103958871",
         "surface": "Ingest",
         "ops": [
@@ -96,26 +96,26 @@
             "rung": "R0",
             "discipline": "security",
             "text": "Every session MUST expire within 12 hours",
-            "subject": "auth-24",
+            "subject": "lend-2",
             "op": "assertNS"
           }
         ],
         "intent": null
       },
-      "pre_image": "{\"author\":\"google:110452103958871\",\"ops\":[{\"discipline\":\"security\",\"op\":\"assertNS\",\"rung\":\"R0\",\"subject\":\"auth-24\",\"text\":\"Every session MUST expire within 12 hours\"}],\"parent\":\"corpus:studio@2026-08-20\"}",
-      "address": "sha256:99dde1c21cd601d11c5a60b987af60529d6edd5cb12c3ad6890a973f46e0640a"
+      "pre_image": "{\"author\":\"google:110452103958871\",\"ops\":[{\"discipline\":\"security\",\"op\":\"assertNS\",\"rung\":\"R0\",\"subject\":\"lend-2\",\"text\":\"Every session MUST expire within 12 hours\"}],\"parent\":\"corpus:lending@2026-08-20\"}",
+      "address": "sha256:2c5851436f94bb9180b6af3c99f83c6db0c2ba20a8a43d4506e33a161c40eedd"
     },
     {
       "name": "a_different_read_point_is_a_different_proposal",
       "why": "The parent is what the author was looking at. The same words against a corpus that has moved are a different judgement, and RFC-002 §5 makes the read point part of the id for exactly that reason.",
       "proposal": {
-        "parent": "corpus:studio@2026-08-19",
+        "parent": "corpus:lending@2026-08-19",
         "author": "google:110452103958871",
         "surface": "Meridian",
         "ops": [
           {
             "op": "assertNS",
-            "subject": "auth-24",
+            "subject": "lend-2",
             "text": "Every session MUST expire within 12 hours",
             "discipline": "security",
             "rung": "R0"
@@ -123,20 +123,20 @@
         ],
         "intent": null
       },
-      "pre_image": "{\"author\":\"google:110452103958871\",\"ops\":[{\"discipline\":\"security\",\"op\":\"assertNS\",\"rung\":\"R0\",\"subject\":\"auth-24\",\"text\":\"Every session MUST expire within 12 hours\"}],\"parent\":\"corpus:studio@2026-08-19\"}",
-      "address": "sha256:91d484191a271a1de214f1af8909230dd338b7a39aa642c58c515d5e9aac9c63"
+      "pre_image": "{\"author\":\"google:110452103958871\",\"ops\":[{\"discipline\":\"security\",\"op\":\"assertNS\",\"rung\":\"R0\",\"subject\":\"lend-2\",\"text\":\"Every session MUST expire within 12 hours\"}],\"parent\":\"corpus:lending@2026-08-19\"}",
+      "address": "sha256:13c76ebcb16cd08ab92223ffa39eb8d81ebd5d94647f1128098565a8ad511e35"
     },
     {
       "name": "a_different_author_is_a_different_proposal",
       "why": "⑤ nothing is attributed to nobody. Two people proposing the same words are making two proposals, each of which one of them is answerable for. The surface collapses; the person never does.",
       "proposal": {
-        "parent": "corpus:studio@2026-08-20",
+        "parent": "corpus:lending@2026-08-20",
         "author": "google:998877665544332",
         "surface": "Meridian",
         "ops": [
           {
             "op": "assertNS",
-            "subject": "auth-24",
+            "subject": "lend-2",
             "text": "Every session MUST expire within 12 hours",
             "discipline": "security",
             "rung": "R0"
@@ -144,20 +144,20 @@
         ],
         "intent": null
       },
-      "pre_image": "{\"author\":\"google:998877665544332\",\"ops\":[{\"discipline\":\"security\",\"op\":\"assertNS\",\"rung\":\"R0\",\"subject\":\"auth-24\",\"text\":\"Every session MUST expire within 12 hours\"}],\"parent\":\"corpus:studio@2026-08-20\"}",
-      "address": "sha256:bdd46daf130f7bc6acdba4e290a932055d117b44ffacd1d543c3798439437ff5"
+      "pre_image": "{\"author\":\"google:998877665544332\",\"ops\":[{\"discipline\":\"security\",\"op\":\"assertNS\",\"rung\":\"R0\",\"subject\":\"lend-2\",\"text\":\"Every session MUST expire within 12 hours\"}],\"parent\":\"corpus:lending@2026-08-20\"}",
+      "address": "sha256:d4800889969969138773ccb46ffd9f8dfe5f1a89ea80b19f8c97b96bb8c949b3"
     },
     {
       "name": "a_two_op_proposal",
       "why": "A claim and the binding that makes one of its terms resolvable, submitted together.",
       "proposal": {
-        "parent": "corpus:studio@2026-08-20",
+        "parent": "corpus:lending@2026-08-20",
         "author": "google:110452103958871",
         "surface": "Meridian",
         "ops": [
           {
             "op": "assertNS",
-            "subject": "auth-24",
+            "subject": "lend-2",
             "text": "Every session MUST expire within 12 hours",
             "discipline": "security",
             "rung": "R0"
@@ -166,19 +166,19 @@
             "op": "bindTerm",
             "term": "session",
             "definition": "a row in auth.sessions with revoked_at IS NULL",
-            "project": "studio"
+            "project": "lending"
           }
         ],
         "intent": null
       },
-      "pre_image": "{\"author\":\"google:110452103958871\",\"ops\":[{\"discipline\":\"security\",\"op\":\"assertNS\",\"rung\":\"R0\",\"subject\":\"auth-24\",\"text\":\"Every session MUST expire within 12 hours\"},{\"definition\":\"a row in auth.sessions with revoked_at IS NULL\",\"op\":\"bindTerm\",\"project\":\"studio\",\"term\":\"session\"}],\"parent\":\"corpus:studio@2026-08-20\"}",
-      "address": "sha256:42fc63552a39f3020b2fb65ca036b5e5970a1f9bda752e9777388c0d65c211bf"
+      "pre_image": "{\"author\":\"google:110452103958871\",\"ops\":[{\"discipline\":\"security\",\"op\":\"assertNS\",\"rung\":\"R0\",\"subject\":\"lend-2\",\"text\":\"Every session MUST expire within 12 hours\"},{\"definition\":\"a row in auth.sessions with revoked_at IS NULL\",\"op\":\"bindTerm\",\"project\":\"lending\",\"term\":\"session\"}],\"parent\":\"corpus:lending@2026-08-20\"}",
+      "address": "sha256:5f9e804bf0c7260f53c6fa5b37023b6d67412fa1a8047ab8645d1a6da471e2b7"
     },
     {
       "name": "the_same_two_ops_in_the_other_order",
       "why": "⛔ Ops are ORDERED (§5) — they are applied in sequence and reviewed in sequence. Swapping them is a different proposal, so it must be a different address. A set-hash here would silently merge two reviews.",
       "proposal": {
-        "parent": "corpus:studio@2026-08-20",
+        "parent": "corpus:lending@2026-08-20",
         "author": "google:110452103958871",
         "surface": "Meridian",
         "ops": [
@@ -186,11 +186,11 @@
             "op": "bindTerm",
             "term": "session",
             "definition": "a row in auth.sessions with revoked_at IS NULL",
-            "project": "studio"
+            "project": "lending"
           },
           {
             "op": "assertNS",
-            "subject": "auth-24",
+            "subject": "lend-2",
             "text": "Every session MUST expire within 12 hours",
             "discipline": "security",
             "rung": "R0"
@@ -198,8 +198,8 @@
         ],
         "intent": null
       },
-      "pre_image": "{\"author\":\"google:110452103958871\",\"ops\":[{\"definition\":\"a row in auth.sessions with revoked_at IS NULL\",\"op\":\"bindTerm\",\"project\":\"studio\",\"term\":\"session\"},{\"discipline\":\"security\",\"op\":\"assertNS\",\"rung\":\"R0\",\"subject\":\"auth-24\",\"text\":\"Every session MUST expire within 12 hours\"}],\"parent\":\"corpus:studio@2026-08-20\"}",
-      "address": "sha256:11d924cc2dc022e87453b80ef61ad9abfaf733ee0a57bb26d2b61b10ee3f2979"
+      "pre_image": "{\"author\":\"google:110452103958871\",\"ops\":[{\"definition\":\"a row in auth.sessions with revoked_at IS NULL\",\"op\":\"bindTerm\",\"project\":\"lending\",\"term\":\"session\"},{\"discipline\":\"security\",\"op\":\"assertNS\",\"rung\":\"R0\",\"subject\":\"lend-2\",\"text\":\"Every session MUST expire within 12 hours\"}],\"parent\":\"corpus:lending@2026-08-20\"}",
+      "address": "sha256:2ecb20129a510c60a4bd95a2db7655c7586867c301b26aa0b1f8a09105a5c565"
     },
     {
       "name": "a_kernel_op_is_addressed_like_any_other",
@@ -225,20 +225,20 @@
       "name": "text_outside_ascii_and_the_two_escapes",
       "why": "The pre-image is UTF-8 with JSON's own escaping and nothing else: a non-ASCII character stays raw, a quote and a backslash are escaped. Both implementations must agree byte for byte or the same proposal gets two names.",
       "proposal": {
-        "parent": "corpus:studio@2026-08-20",
+        "parent": "corpus:lending@2026-08-20",
         "author": "google:110452103958871",
         "surface": "Meridian",
         "ops": [
           {
             "op": "amendNS",
-            "subject": "auth-31",
+            "subject": "lend-3",
             "text": "The identité fédérée path MUST log the \"issuer\" claim, escaped \\ and all"
           }
         ],
         "intent": null
       },
-      "pre_image": "{\"author\":\"google:110452103958871\",\"ops\":[{\"op\":\"amendNS\",\"subject\":\"auth-31\",\"text\":\"The identité fédérée path MUST log the \\\"issuer\\\" claim, escaped \\\\ and all\"}],\"parent\":\"corpus:studio@2026-08-20\"}",
-      "address": "sha256:1f7a529fc801b52d2cf78efe810e49adef47ec96dda956eda485b48a2a17f624"
+      "pre_image": "{\"author\":\"google:110452103958871\",\"ops\":[{\"op\":\"amendNS\",\"subject\":\"lend-3\",\"text\":\"The identité fédérée path MUST log the \\\"issuer\\\" claim, escaped \\\\ and all\"}],\"parent\":\"corpus:lending@2026-08-20\"}",
+      "address": "sha256:c65a8e1851606c5d95626d744ba0fb9d3200c54735e8c79167935cc8f3042336"
     }
   ],
   "same_address": [

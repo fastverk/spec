@@ -58,7 +58,7 @@ Then the existing path, unchanged:
 ```sh
 python3 tools/proposals/materialize.py \
     --log logs/proposals.jsonl --evaluations logs/evaluations.jsonl \
-    --corpus corpus/studio --project studio
+    --corpus corpus/lending --project lending
 python3 tools/readmodel/emit_readmodel.py
 bazel test //corpus/... //rdf/... //conformance/... //tools/...
 ```
@@ -74,7 +74,7 @@ bazel test //corpus/... //rdf/... //conformance/... //tools/...
    `corpus/<project>/proposals.ttl` as committed, so until the snapshot existed
    *nothing* checked that it corresponded to any log — a hand-edited
    `proposals.ttl` passed everything, and invariant ⑥ was a comment.
-   `//corpus/studio:proposals_ttl_matches_the_log` re-materializes from the
+   `//corpus/lending:proposals_ttl_matches_the_log` re-materializes from the
    snapshot and fails if the TTL differs, both ways: editing the TTL fails, and
    adding a log line without promoting it fails. Without a committed snapshot
    that check could only run against live Neon, where the answer changes between
