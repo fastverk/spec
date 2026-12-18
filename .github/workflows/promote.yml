@@ -27,7 +27,7 @@ name: promote
 # here — the credential cannot write, so the reviewer is guarding the opening
 # of a PR, not a change to the record.
 #
-# One commit carries both halves. //corpus/studio:proposals_ttl_matches_the_log
+# One commit carries both halves. //corpus/lending:proposals_ttl_matches_the_log
 # re-materializes from the committed log and fails if the TTL disagrees, so a
 # promotion that forgets the log is caught rather than merged. The gates run
 # here too, before the PR opens, so a person never reviews a diff the gates

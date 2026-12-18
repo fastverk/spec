@@ -1,8 +1,8 @@
 # ---
 # title: envelope unrecorded — population
 # description: >
-#   The quantities this gate could find an unrecorded envelope on. Studio's
-#   corpus has ZERO of these, which is the whole reason the status is
+#   The quantities this gate could find an unrecorded envelope on. An imported
+#   prose corpus (corpus/lending) has ZERO of these, which is the whole reason the status is
 #   three-valued: the gate is green today having examined nothing.
 # severity: error
 # ---

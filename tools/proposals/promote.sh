@@ -24,7 +24,7 @@
 #   corpus/<project>/proposals.ttl                  materialize.py, per project
 #   services/spec/readmodel/*.json                  emit_readmodel.py
 # Committing them together is what keeps
-# //corpus/studio:proposals_ttl_matches_the_log green — it re-materializes from
+# //corpus/lending:proposals_ttl_matches_the_log green — it re-materializes from
 # the committed log and fails if the TTL disagrees.
 set -euo pipefail
 
@@ -50,9 +50,10 @@ else
 fi
 
 # Every project whose proposals.ttl is materialized from the log. ampere is a
-# hand-authored worked example and has no log; add a project here when its
-# console writes land in spec.proposal_log.
-PROJECTS=(studio)
+# hand-authored worked example and has no log; lending is the fixture whose
+# proposals.ttl is log-backed. Add a project here when its console writes land
+# in spec.proposal_log.
+PROJECTS=(lending)
 
 THROUGH_PROPOSAL="${THROUGH_PROPOSAL:-}"
 THROUGH_EVALUATION="${THROUGH_EVALUATION:-}"

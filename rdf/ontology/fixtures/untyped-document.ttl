@@ -1,4 +1,4 @@
-# The exact node corpus/studio/corpus.ttl carried before #50, under a fixture
+# The shape of the node an imported corpus carried before #50, under a fixture
 # prefix: a source document recorded as plain provenance, with no rdf:type. The
 # SHACL suite never targeted it — sh:targetClass :Document sees only what is
 # typed — so every gate was green while a document went unchecked.
@@ -8,7 +8,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix fx:      <https://gnomon.sh/fixture/documents#> .
 
-fx:studio-authz
-    rdfs:label "Authentication & Authorization Requirements" ;
-    dcterms:identifier "AuthRequirements.md" ;
-    dcterms:source "AuthRequirements.md" .
+fx:lending-policy
+    rdfs:label "Lending Policy" ;
+    dcterms:identifier "LendingPolicy.md" ;
+    dcterms:source "LendingPolicy.md" .

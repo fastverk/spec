@@ -21,7 +21,7 @@ are context, not obligations, and are not imported.
 ## What it deliberately does NOT do
 
 **It does not guess a rung above R0.** Every claim lands at R0 with a mandatory
-`au:stalledOn`, exactly as `authreq_to_ttl.py` does, because that is the honest
+`au:stalledOn`, because that is the honest
 posture for prose that has just been read in. A Scope spec marked
 `status: implemented` is the author's statement, not evidence; it is recorded
 verbatim on the document and maps to nothing on the ladder.
@@ -81,7 +81,7 @@ then name content no commit contains.
 ## --check
 
 Re-runs the import in memory and exits non-zero if the committed corpus or key
-ledger no longer matches the source. Like `authreq_to_ttl.py --check`, it is not
+ledger no longer matches the source. It is not
 a bazel test: it needs the source checkout.
 
 Usage:
@@ -104,7 +104,7 @@ KEY_PREFIX = "SC-"
 LEDGER_HEADER = "key\tdocument\ttext_sha256\tfirst_seen\n"
 ALIAS_HEADER = "retired_key\tsuccessor_key\tdecided_by\treason"
 
-# Same table, same order, as authreq_to_ttl.py: MUST NOT before MUST.
+# MUST NOT before MUST: the longer, negated pattern must win.
 MODALITY_PATTERNS = [
     (re.compile(r"\b(MUST NOT|must never|may never|never|cannot|must not)\b", re.I), "MUST_NOT"),
     (re.compile(r"\b(MUST|are required to|is required to|requires)\b"), "MUST"),

@@ -18,10 +18,10 @@ WHERE {
   # rung is invisible to that gate too. Making it mandatory here dropped such a
   # claim out of the closure, and with it out of the LIVE-CONFLICT INTERSECTION,
   # so an open conflict stopped holding the order — a dispatch gate failing
-  # OPEN, which is the one direction it must never fail. Studio's corpus makes
-  # this concrete rather than theoretical: 46 of its 69 rungs live in a
-  # separately generated terms.ttl, so a dataset listing corpus.ttl alone drops
-  # two thirds of its claims, silently and green.
+  # OPEN, which is the one direction it must never fail. An imported corpus makes
+  # this concrete rather than theoretical: most of its rungs can live in a
+  # separately generated terms.ttl (see corpus/lending), so a dataset listing
+  # corpus.ttl alone drops those claims, silently and green.
   OPTIONAL { ?claim au:rung ?rung }
   OPTIONAL { ?claim au:discipline ?discipline }
   OPTIONAL { ?claim au:stalledOn ?stalledOn }

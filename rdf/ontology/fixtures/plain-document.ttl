@@ -7,7 +7,7 @@
 @prefix rfc:     <https://gnomon.sh/ontology/rfc#> .
 @prefix fx:      <https://gnomon.sh/fixture/documents#> .
 
-# The Studio shape: the id is the filename the source already carries. No
+# The imported-document shape: the id is the filename the source already carries. No
 # sections — the importer reads claims, not headings — and that is allowed.
 fx:sheet-a12 a rfc:Document ;
     rfc:documentProfile rfc:PlainDocument ;

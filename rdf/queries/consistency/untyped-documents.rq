@@ -7,7 +7,7 @@
 # show_if_empty: true
 # order: 50
 # ---
-# Studio's requirements document sat in its corpus as a bare provenance node —
+# An imported requirements document once sat in its corpus as a bare provenance node —
 # rdfs:label + dcterms:identifier + dcterms:source, no rdf:type — with every
 # gate green, because sh:targetClass :Document never targeted it. A document
 # the shapes cannot see is a document nothing checks.
@@ -17,7 +17,7 @@
 # rfc:references, …): a reasoner closure that propagates edges onto nodes
 # typed in another file (Gnomon's kg/inferred/) must not fire this.
 #
-# The controls live in rdf/ontology/fixtures/: the exact pre-fix Studio node
+# The controls live in rdf/ontology/fixtures/: the pre-fix node shape
 # (expect_untyped_detected counts exactly one row) and the typed corpora
 # (documents_clean returns none).
 

@@ -38,7 +38,7 @@ spec_corpus_gates(
     dataset = ":documents",
 )
 
-# Positive control for the gate: the exact node Studio's corpus carried before
+# Positive control for the gate: the exact node an imported corpus carried before
 # #50 — rdfs:label + dcterms:identifier + dcterms:source, no rdf:type. Zero-row
 # iff the gate's body, inlined, counts EXACTLY one. (The gate itself would fail
 # over this dataset; that is the point, and this asserts that it does.)

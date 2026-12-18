@@ -157,7 +157,7 @@ def main():
                     help="a project's corpus, as name=directory. Repeatable — the\n"
                          "payloads are the UNION across projects, with each row\n"
                          "carrying its project. Defaults to the two that exist:\n"
-                         "ampere=corpus/ampere studio=corpus/studio")
+                         "ampere=corpus/ampere lending=corpus/lending")
     # ⛔ THE SAME .rq FILES THE BUILD RUNS. They used to be Python string
     # constants here, which meant the engine-of-record path (ARQ, via
     # //rdf/readmodel:readmodel.bzl) and this one could ask DIFFERENT questions
@@ -174,7 +174,7 @@ def main():
                     help="ontology TTLs to fold in")
     args = ap.parse_args()
 
-    specs = args.corpus or ["ampere=corpus/ampere", "studio=corpus/studio"]
+    specs = args.corpus or ["ampere=corpus/ampere", "lending=corpus/lending"]
     projects = []
     for spec in specs:
         if "=" not in spec:

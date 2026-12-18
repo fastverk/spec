@@ -133,161 +133,40 @@
       "project": "ampere"
     },
     {
-      "discipline": "visibility",
+      "discipline": "circulation",
       "steward": "",
-      "claim_count": 10,
+      "claim_count": 3,
       "typed_count": 0,
       "non_defeasible_count": 0,
-      "dark_count": 10,
+      "dark_count": 3,
       "dark_pct": 100.0,
       "typed_pct": 0.0,
-      "project": "studio"
+      "project": "lending"
     },
     {
-      "discipline": "teams and team roles",
+      "discipline": "fines and blocks",
       "steward": "",
-      "claim_count": 8,
+      "claim_count": 2,
       "typed_count": 0,
       "non_defeasible_count": 0,
-      "dark_count": 8,
+      "dark_count": 2,
       "dark_pct": 100.0,
       "typed_pct": 0.0,
-      "project": "studio"
+      "project": "lending"
     },
     {
-      "discipline": "Operator access and staff operations",
+      "discipline": "holds and renewals",
       "steward": "",
-      "claim_count": 8,
+      "claim_count": 2,
       "typed_count": 0,
       "non_defeasible_count": 0,
-      "dark_count": 8,
+      "dark_count": 2,
       "dark_pct": 100.0,
       "typed_pct": 0.0,
-      "project": "studio"
-    },
-    {
-      "discipline": "platforms and sponsors",
-      "steward": "",
-      "claim_count": 6,
-      "typed_count": 0,
-      "non_defeasible_count": 0,
-      "dark_count": 6,
-      "dark_pct": 100.0,
-      "typed_pct": 0.0,
-      "project": "studio"
-    },
-    {
-      "discipline": "environments and deployment",
-      "steward": "",
-      "claim_count": 6,
-      "typed_count": 0,
-      "non_defeasible_count": 0,
-      "dark_count": 6,
-      "dark_pct": 100.0,
-      "typed_pct": 0.0,
-      "project": "studio"
-    },
-    {
-      "discipline": "organizations and identity",
-      "steward": "",
-      "claim_count": 5,
-      "typed_count": 0,
-      "non_defeasible_count": 0,
-      "dark_count": 5,
-      "dark_pct": 100.0,
-      "typed_pct": 0.0,
-      "project": "studio"
-    },
-    {
-      "discipline": "grants",
-      "steward": "",
-      "claim_count": 5,
-      "typed_count": 0,
-      "non_defeasible_count": 0,
-      "dark_count": 5,
-      "dark_pct": 100.0,
-      "typed_pct": 0.0,
-      "project": "studio"
-    },
-    {
-      "discipline": "permissions",
-      "steward": "",
-      "claim_count": 4,
-      "typed_count": 0,
-      "non_defeasible_count": 0,
-      "dark_count": 4,
-      "dark_pct": 100.0,
-      "typed_pct": 0.0,
-      "project": "studio"
-    },
-    {
-      "discipline": "resellers",
-      "steward": "",
-      "claim_count": 4,
-      "typed_count": 0,
-      "non_defeasible_count": 0,
-      "dark_count": 4,
-      "dark_pct": 100.0,
-      "typed_pct": 0.0,
-      "project": "studio"
+      "project": "lending"
     },
     {
       "discipline": "unassigned",
-      "steward": "",
-      "claim_count": 3,
-      "typed_count": 0,
-      "non_defeasible_count": 0,
-      "dark_count": 3,
-      "dark_pct": 100.0,
-      "typed_pct": 0.0,
-      "project": "studio"
-    },
-    {
-      "discipline": "users and organization directory",
-      "steward": "",
-      "claim_count": 3,
-      "typed_count": 0,
-      "non_defeasible_count": 0,
-      "dark_count": 3,
-      "dark_pct": 100.0,
-      "typed_pct": 0.0,
-      "project": "studio"
-    },
-    {
-      "discipline": "sponsor organizations",
-      "steward": "",
-      "claim_count": 2,
-      "typed_count": 0,
-      "non_defeasible_count": 0,
-      "dark_count": 2,
-      "dark_pct": 100.0,
-      "typed_pct": 0.0,
-      "project": "studio"
-    },
-    {
-      "discipline": "identity mapping and audit",
-      "steward": "",
-      "claim_count": 2,
-      "typed_count": 0,
-      "non_defeasible_count": 0,
-      "dark_count": 2,
-      "dark_pct": 100.0,
-      "typed_pct": 0.0,
-      "project": "studio"
-    },
-    {
-      "discipline": "tasks, documents and attachments",
-      "steward": "",
-      "claim_count": 2,
-      "typed_count": 0,
-      "non_defeasible_count": 0,
-      "dark_count": 2,
-      "dark_pct": 100.0,
-      "typed_pct": 0.0,
-      "project": "studio"
-    },
-    {
-      "discipline": "development access",
       "steward": "",
       "claim_count": 1,
       "typed_count": 0,
@@ -295,9 +174,9 @@
       "dark_count": 1,
       "dark_pct": 100.0,
       "typed_pct": 0.0,
-      "project": "studio"
+      "project": "lending"
     }
   ],
-  "corpus_version": "corpus:99b8cf3482f48c06",
+  "corpus_version": "corpus:36718add5fd2c43d",
   "unreachable_repos": []
 }

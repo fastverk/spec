@@ -31,7 +31,7 @@ pkg_tar(
 # at deploy time means the image and the graph it gates version independently,
 # so "vacuous_invariant EXAMINED_NOTHING" from one pod and "FAILED" from another
 # are both true and there is nothing in either answer to say which corpus it read.
-# The corpus is 220 KB of Turtle and is already a build artifact; shipping it here
+# The corpus is a few KB of Turtle and is already a build artifact; shipping it here
 # makes the image self-describing and `corpus_version` a property of the artifact
 # rather than of a volume mount somebody has to get right.
 #
@@ -40,10 +40,10 @@ pkg_tar(
 pkg_tar(
     name = "gate_corpus_layer",
     srcs = [
-        "//corpus/studio:corpus.ttl",
-        "//corpus/studio:disciplines.ttl",
-        "//corpus/studio:proposals.ttl",
-        "//corpus/studio:terms.ttl",
+        "//corpus/lending:corpus.ttl",
+        "//corpus/lending:disciplines.ttl",
+        "//corpus/lending:proposals.ttl",
+        "//corpus/lending:terms.ttl",
         "//rdf/lint/authoring:queries",
         "//rdf/ontology:gnomon-rfc.ttl",
         "//rdf/ontology:authoring.ttl",
@@ -62,7 +62,7 @@ oci_image(
         "--gate=conflict_hygiene_strict=/corpus/conflict-hygiene-strict.rq",
         "--gate=ladder_integrity=/corpus/ladder-integrity.rq",
         "--gate=vacuous_invariant=/corpus/vacuous-invariant.rq",
-        # Over studio this reads EXAMINED_NOTHING — no studio claim is at R4, so
+        # Over lending this reads EXAMINED_NOTHING — no lending claim is at R4, so
         # none carries a tier — and the suite's `clean` goes false until one
         # does. That is the truthful state the three-valued status exists to
         # expose, and the list here matches _GATES in //rdf:authoring_gates.bzl

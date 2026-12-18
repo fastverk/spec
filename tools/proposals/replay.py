@@ -6,8 +6,8 @@ RFC-002 §12's P1 gate, in the form it can actually take today:
     spec replay <bootstrap-pid> reproduces the committed corpus TTL byte-identically
 
     python3 tools/proposals/replay.py --list
-    python3 tools/proposals/replay.py --address sha256:… --project studio --check
-    python3 tools/proposals/replay.py --address sha256:… --project studio --out /tmp/x
+    python3 tools/proposals/replay.py --address sha256:… --project lending --check
+    python3 tools/proposals/replay.py --address sha256:… --project lending --out /tmp/x
 
 ## Why replay is by id and not by re-running anything
 

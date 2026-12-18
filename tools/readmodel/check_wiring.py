@@ -194,7 +194,7 @@ check(f'default="{QUERY_DIR}"' in emitter,
 #
 # `//tools/readmodel:engine_agreement_test` compares the committed payloads' ROWS
 # against the same routes derived under ARQ, so a stale row fails it — measured,
-# not assumed: changing one predicate in corpus/studio/corpus.ttl without
+# not assumed: changing one predicate in corpus/lending/corpus.ttl without
 # re-emitting turns that test red.
 #
 # It compares rows and NOT `corpus_version`, because the two paths compute the
@@ -212,7 +212,7 @@ check(f'default="{QUERY_DIR}"' in emitter,
 # needs rdflib and no CI job installs it.
 _ONTOLOGY = ["rdf/ontology/gnomon-rfc.ttl", "rdf/ontology/authoring.ttl",
              "rdf/ontology/tier.ttl"]
-_CORPORA = ["ampere", "studio"]
+_CORPORA = ["ampere", "lending"]
 
 _digest = hashlib.sha256()
 _read_point_inputs = 0

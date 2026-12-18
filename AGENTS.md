@@ -15,7 +15,7 @@ Reusable workflows live in `.agents/skills/`; `.agents` is also the portable
 | --- | --- |
 | `lean/` | Lean spec libraries and the sorry/axiom ratchet |
 | `rdf/` | ontology, SPARQL gates (`gates.bzl`, `authoring_gates.bzl`), read-model queries |
-| `corpus/` | flagship corpora (`studio`, `ampere`, …) and measures |
+| `corpus/` | corpora (`ampere`, `lending`, `scope`, …) and measures |
 | `grounding/`, `java/` | Jena tooling: `grounding_verified`, adversarial gate, `kg.*` |
 | `services/spec/` | Rust spec plugin (gRPC + HTTP facade) and read-model payloads |
 | `console/` | authoring console (Next.js). Production runs on Cloudflare Workers + Access + D1 via vinext (`console/CLOUDFLARE.md`); Vercel + Neon is the legacy path (`console/DEPLOY.md`) |
