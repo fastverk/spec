@@ -2,7 +2,7 @@
 #
 # Scope specifications (github.com/mattmarshall/scope) as claims.
 #
-# Source tree: git tree 2575bb8ebded5ad5d68c9bb6fb31000e9b555f0d (`git rev-parse <commit>:specs` in the source)
+# Source tree: git tree 8b6b66ac35f761258a96d3241b6ff3728abef387 (`git rev-parse <commit>:specs` in the source)
 #   Content-addressed on purpose: a source commit that does not touch specs/ is
 #   not drift. Each document also carries its own git blob id.
 #
@@ -32,14 +32,14 @@ scs:doc-specs-architecture-ai-assisted-workflow a rfc:Document ;
     rdfs:label "AI-Assisted Workflow" ;
     dcterms:identifier "specs/architecture/ai-assisted-workflow.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "57b3a83388f56f93d50b5190bde35be94badcb35" ;
+    scs:gitBlob "f6a2988a780b0479c57885825cb323fb07b9cfb2" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "architecture" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2025-05-13" ;
+    scs:authoredUpdated "2026-12-13" ;
     rfc:references scs:doc-specs-architecture-scope-config ;
-    scs:unresolvedRelated "specs/commands/context.md" ;
-    scs:unresolvedRelated "specs/commands/graph.md" .
+    rfc:references scs:doc-specs-commands-plumbing-context ;
+    rfc:references scs:doc-specs-commands-plumbing-graph .
 
 scs:doc-specs-architecture-command-taxonomy a rfc:Document ;
     rfc:documentProfile rfc:PlainDocument ;
@@ -80,16 +80,16 @@ scs:doc-specs-architecture-cross-cutting-llm-services a rfc:Document ;
     rdfs:label "Cross-Cutting LLM Services" ;
     dcterms:identifier "specs/architecture/cross-cutting-llm-services.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "5d6d5497e1ed0ca96c9eab87406e7e8a4d974ebf" ;
+    scs:gitBlob "f5d6158b4f3f18aee45d4d82ad6f25abc98c777d" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "architecture" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2026-11-06" ;
+    scs:authoredUpdated "2026-12-13" ;
     rfc:references scs:doc-specs-architecture-ai-assisted-workflow ;
     rfc:references scs:doc-specs-architecture-llm-sdk ;
     rfc:references scs:doc-specs-architecture-scope-config ;
-    scs:unresolvedRelated "specs/commands/graph.md" ;
-    scs:unresolvedRelated "specs/commands/prompt.md" .
+    rfc:references scs:doc-specs-commands-plumbing-graph ;
+    rfc:references scs:doc-specs-commands-porcelain-prompt .
 
 scs:doc-specs-architecture-generate-llm-context a rfc:Document ;
     rfc:documentProfile rfc:PlainDocument ;
@@ -98,13 +98,13 @@ scs:doc-specs-architecture-generate-llm-context a rfc:Document ;
     rdfs:label "Generate LLM Context" ;
     dcterms:identifier "specs/architecture/generate-llm-context.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "0f55c36483fef44fdfc4b9d8e5a58d5bde04cb26" ;
+    scs:gitBlob "e97e0f3bb59bca2ae6172b1ab8c7b0e6b55eb9ad" ;
     scs:authoredStatus "implemented" ;
     scs:authoredType "architecture" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2025-05-11" ;
+    scs:authoredUpdated "2026-12-13" ;
     rfc:references scs:doc-specs-architecture-llm-prompt-structure ;
-    scs:unresolvedRelated "specs/commands/context.md" .
+    rfc:references scs:doc-specs-commands-plumbing-context .
 
 scs:doc-specs-architecture-grpc-services a rfc:Document ;
     rfc:documentProfile rfc:PlainDocument ;
@@ -113,13 +113,13 @@ scs:doc-specs-architecture-grpc-services a rfc:Document ;
     rdfs:label "gRPC Services" ;
     dcterms:identifier "specs/architecture/grpc-services.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "1ba997debe0241777449e5cffd8f8aae57f3e2a1" ;
+    scs:gitBlob "9d46cd1e345c3b4dab9fb8e75b99d9def1f1c1e9" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "architecture" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2025-05-13" ;
+    scs:authoredUpdated "2026-12-13" ;
     rfc:references scs:doc-specs-architecture-scope-config ;
-    scs:unresolvedRelated "specs/commands/graph.md" .
+    rfc:references scs:doc-specs-commands-plumbing-graph .
 
 scs:doc-specs-architecture-hierarchical-configuration-system a rfc:Document ;
     rfc:documentProfile rfc:PlainDocument ;
@@ -128,13 +128,13 @@ scs:doc-specs-architecture-hierarchical-configuration-system a rfc:Document ;
     rdfs:label "Hierarchical Configuration System" ;
     dcterms:identifier "specs/architecture/hierarchical-configuration-system.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "3c7371c2f43394fc6c8859f6c323dbfe2aaa0c22" ;
+    scs:gitBlob "0c449f4d2cdb4af9941f7dffbe401981ea34a362" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "architecture" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2025-05-14" ;
+    scs:authoredUpdated "2026-12-13" ;
     rfc:references scs:doc-specs-architecture-scope-config ;
-    scs:unresolvedRelated "specs/commands/init.md" .
+    rfc:references scs:doc-specs-commands-porcelain-init .
 
 scs:doc-specs-architecture-interactive-spec-improvement a rfc:Document ;
     rfc:documentProfile rfc:PlainDocument ;
@@ -143,14 +143,13 @@ scs:doc-specs-architecture-interactive-spec-improvement a rfc:Document ;
     rdfs:label "Interactive Spec Improvement" ;
     dcterms:identifier "specs/architecture/interactive-spec-improvement.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "6a49fd571e16dac9794499631e0ec30ed87501cb" ;
+    scs:gitBlob "f47950403067a4c469999e9164bbd6c955199e9f" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "architecture" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2025-05-13" ;
-    scs:unresolvedRelated "specs/commands/enhance.md" ;
-    scs:unresolvedRelated "specs/commands/fix.md" ;
-    scs:unresolvedRelated "specs/commands/validate.md" .
+    scs:authoredUpdated "2026-12-13" ;
+    rfc:references scs:doc-specs-commands-plumbing-fix ;
+    rfc:references scs:doc-specs-commands-plumbing-validate .
 
 scs:doc-specs-architecture-llm-prompt-structure a rfc:Document ;
     rfc:documentProfile rfc:PlainDocument ;
@@ -159,14 +158,14 @@ scs:doc-specs-architecture-llm-prompt-structure a rfc:Document ;
     rdfs:label "LLM Prompt Structure and Task Definition" ;
     dcterms:identifier "specs/architecture/llm-prompt-structure.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "f29a7a7da9869ccceb597127a219e0e12026b228" ;
+    scs:gitBlob "babfc6f06680316c00926101aead72434467efd8" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "architecture" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2025-05-11" ;
+    scs:authoredUpdated "2026-12-13" ;
     rfc:references scs:doc-specs-architecture-ai-assisted-workflow ;
     rfc:references scs:doc-specs-architecture-generate-llm-context ;
-    scs:unresolvedRelated "specs/commands/context.md" .
+    rfc:references scs:doc-specs-commands-plumbing-context .
 
 scs:doc-specs-architecture-llm-sdk a rfc:Document ;
     rfc:documentProfile rfc:PlainDocument ;
@@ -211,14 +210,14 @@ scs:doc-specs-architecture-output-formatting a rfc:Document ;
     rdfs:label "Output Formatting" ;
     dcterms:identifier "specs/architecture/output-formatting.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "6c0d85e6c7aaab2353935adc97d5220f897fc680" ;
+    scs:gitBlob "5b5a6542343006a31d8cc67b6d5231d1968cc2b0" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "architecture" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2025-05-13" ;
-    scs:unresolvedRelated "specs/commands/check.md" ;
-    scs:unresolvedRelated "specs/commands/stats.md" ;
-    scs:unresolvedRelated "specs/commands/validate.md" .
+    scs:authoredUpdated "2026-12-13" ;
+    rfc:references scs:doc-specs-commands-plumbing-check ;
+    rfc:references scs:doc-specs-commands-plumbing-stats ;
+    rfc:references scs:doc-specs-commands-plumbing-validate .
 
 scs:doc-specs-architecture-project-structure a rfc:Document ;
     rfc:documentProfile rfc:PlainDocument ;
@@ -227,14 +226,14 @@ scs:doc-specs-architecture-project-structure a rfc:Document ;
     rdfs:label "Project Structure" ;
     dcterms:identifier "specs/architecture/project-structure.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "724803d1ffb31e9a0d5b1105ba876be0d92c8d61" ;
+    scs:gitBlob "1b0488072fa4937e987199efc75ef24a70b106e0" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "architecture" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2025-05-13" ;
+    scs:authoredUpdated "2026-12-13" ;
     rfc:references scs:doc-specs-architecture-scope-config ;
     rfc:references scs:doc-specs-architecture-specs-directory ;
-    scs:unresolvedRelated "specs/commands/init.md" .
+    rfc:references scs:doc-specs-commands-porcelain-init .
 
 scs:doc-specs-architecture-scope-config a rfc:Document ;
     rfc:documentProfile rfc:PlainDocument ;
@@ -243,14 +242,14 @@ scs:doc-specs-architecture-scope-config a rfc:Document ;
     rdfs:label "Scope Config" ;
     dcterms:identifier "specs/architecture/scope-config.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "d436217a0b130dacd4bb9026f82e317b84975e97" ;
+    scs:gitBlob "8c8d05bc84e49e068cfc1d4ab71510a95d2b7da3" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "architecture" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2025-05-13" ;
+    scs:authoredUpdated "2026-12-13" ;
     rfc:references scs:doc-specs-architecture-generate-llm-context ;
     rfc:references scs:doc-specs-architecture-specs-directory ;
-    scs:unresolvedRelated "specs/commands/init.md" .
+    rfc:references scs:doc-specs-commands-porcelain-init .
 
 scs:doc-specs-architecture-semantic-knowledge-extraction-and-verification a rfc:Document ;
     rfc:documentProfile rfc:PlainDocument ;
@@ -259,13 +258,13 @@ scs:doc-specs-architecture-semantic-knowledge-extraction-and-verification a rfc:
     rdfs:label "Semantic Knowledge Extraction and Verification" ;
     dcterms:identifier "specs/architecture/semantic-knowledge-extraction-and-verification.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "bf8cc519279a3f9aa05be78d04ef1ff60b0e118f" ;
+    scs:gitBlob "32a72446207acd703658518eaf39c247b2c91b7e" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "architecture" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2025-05-16" ;
+    scs:authoredUpdated "2026-12-13" ;
     rfc:references scs:doc-specs-architecture-ai-assisted-workflow ;
-    scs:unresolvedRelated "specs/commands/graph.md" .
+    rfc:references scs:doc-specs-commands-plumbing-graph .
 
 scs:doc-specs-architecture-semantic-verification-engine a rfc:Document ;
     rfc:documentProfile rfc:PlainDocument ;
@@ -274,13 +273,13 @@ scs:doc-specs-architecture-semantic-verification-engine a rfc:Document ;
     rdfs:label "Semantic Verification Engine" ;
     dcterms:identifier "specs/architecture/semantic-verification-engine.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "14c88b89c0b9b56b67e4d6288f1392d4f31f042c" ;
+    scs:gitBlob "78fdcaf3c39a59000a48c559103b1211ce74f22e" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "architecture" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2025-05-16" ;
+    scs:authoredUpdated "2026-12-13" ;
     rfc:references scs:doc-specs-architecture-semantic-knowledge-extraction-and-verification ;
-    scs:unresolvedRelated "specs/commands/enhanced-graph-analysis-commands.md" .
+    rfc:references scs:doc-specs-commands-enhancements-enhanced-graph-analysis-commands .
 
 scs:doc-specs-architecture-spec-implementation-linking a rfc:Document ;
     rfc:documentProfile rfc:PlainDocument ;
@@ -321,14 +320,14 @@ scs:doc-specs-architecture-template-system a rfc:Document ;
     rdfs:label "Template System" ;
     dcterms:identifier "specs/architecture/template-system.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "6d73293f277be1c7afe678f3959f8619c56119e3" ;
+    scs:gitBlob "ef78496d376601c406ba7afa5107621e0a80572d" ;
     scs:authoredStatus "implemented" ;
     scs:authoredType "architecture" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2025-05-13" ;
+    scs:authoredUpdated "2026-12-13" ;
     rfc:references scs:doc-specs-architecture-context-providers ;
     rfc:references scs:doc-specs-architecture-cross-cutting-llm-services ;
-    scs:unresolvedRelated "specs/commands/prompt.md" .
+    rfc:references scs:doc-specs-commands-porcelain-prompt .
 
 scs:doc-specs-commands-enhancements-enhanced-graph-analysis-commands a rfc:Document ;
     rfc:documentProfile rfc:PlainDocument ;
@@ -337,13 +336,13 @@ scs:doc-specs-commands-enhancements-enhanced-graph-analysis-commands a rfc:Docum
     rdfs:label "Enhanced Graph Analysis Commands" ;
     dcterms:identifier "specs/commands/enhancements/enhanced-graph-analysis-commands.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "da073f2ed045079adac000951363323b36c4954d" ;
+    scs:gitBlob "5ec35696c0657fad73bd1777a43d423fcaf36a85" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "tool" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2025-05-16" ;
+    scs:authoredUpdated "2026-12-13" ;
     rfc:references scs:doc-specs-architecture-semantic-knowledge-extraction-and-verification ;
-    scs:unresolvedRelated "specs/commands/graph.md" ;
+    rfc:references scs:doc-specs-commands-plumbing-graph ;
     rfc:hasSection scs:doc-specs-commands-enhancements-enhanced-graph-analysis-commands--s1 .
 
 scs:doc-specs-commands-enhancements-enhanced-graph-analysis-commands--s1 a rfc:Section ;
@@ -420,13 +419,13 @@ scs:doc-specs-commands-plumbing-alias a rfc:Document ;
     rdfs:label "Alias Command" ;
     dcterms:identifier "specs/commands/plumbing/alias.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "ef93ac3b02df174a963a00c36fa34852f91dab1d" ;
+    scs:gitBlob "34b2f2c56ff2ea8b6e8370f6d4c45fcb71b2f941" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "tool" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2025-05-18" ;
+    scs:authoredUpdated "2026-12-13" ;
     rfc:references scs:doc-specs-architecture-command-taxonomy ;
-    scs:unresolvedRelated "specs/commands/plumbing/help.md" ;
+    rfc:references scs:doc-specs-commands-porcelain-help ;
     rfc:hasSection scs:doc-specs-commands-plumbing-alias--s1 .
 
 scs:doc-specs-commands-plumbing-alias--s1 a rfc:Section ;
@@ -1791,14 +1790,14 @@ scs:doc-specs-commands-porcelain-implement a rfc:Document ;
     rdfs:label "Implement Command" ;
     dcterms:identifier "specs/commands/porcelain/implement.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "154eb6c0246e766f1fa184078954129d69e5f411" ;
+    scs:gitBlob "5572961a9b276aecb3ea6ba9766bd305623b3ace" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "tool" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2025-05-18" ;
+    scs:authoredUpdated "2026-12-13" ;
     rfc:references scs:doc-specs-architecture-command-taxonomy ;
     rfc:references scs:doc-specs-architecture-spec-implementation-linking ;
-    scs:unresolvedRelated "specs/commands/go.md" ;
+    rfc:references scs:doc-specs-commands-porcelain-go ;
     rfc:hasSection scs:doc-specs-commands-porcelain-implement--s1 .
 
 scs:doc-specs-commands-porcelain-implement--s1 a rfc:Section ;
@@ -2573,27 +2572,26 @@ scs:doc-specs-components-tools-scope-cli a rfc:Document ;
     rdfs:label "Scope CLI" ;
     dcterms:identifier "specs/components/tools/scope-cli.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "aa4d0b1949385610154c9cf6d01cd99247137cf3" ;
+    scs:gitBlob "5b0c9b6b836ac4f8d94bc186b4be9ddf82629080" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "component" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2025-05-13" ;
+    scs:authoredUpdated "2026-12-13" ;
     rfc:references scs:doc-specs-architecture-project-structure ;
     rfc:references scs:doc-specs-architecture-scope-config ;
-    scs:unresolvedRelated "specs/commands/check.md" ;
-    scs:unresolvedRelated "specs/commands/clinerules.md" ;
-    scs:unresolvedRelated "specs/commands/context.md" ;
-    scs:unresolvedRelated "specs/commands/enhance.md" ;
-    scs:unresolvedRelated "specs/commands/fix.md" ;
-    scs:unresolvedRelated "specs/commands/go.md" ;
-    scs:unresolvedRelated "specs/commands/graph.md" ;
-    scs:unresolvedRelated "specs/commands/init.md" ;
-    scs:unresolvedRelated "specs/commands/new.md" ;
-    scs:unresolvedRelated "specs/commands/prompt.md" ;
-    scs:unresolvedRelated "specs/commands/readme.md" ;
-    scs:unresolvedRelated "specs/commands/stats.md" ;
-    scs:unresolvedRelated "specs/commands/update.md" ;
-    scs:unresolvedRelated "specs/commands/validate.md" ;
+    rfc:references scs:doc-specs-commands-plumbing-check ;
+    rfc:references scs:doc-specs-commands-plumbing-clinerules ;
+    rfc:references scs:doc-specs-commands-plumbing-context ;
+    rfc:references scs:doc-specs-commands-plumbing-fix ;
+    rfc:references scs:doc-specs-commands-plumbing-graph ;
+    rfc:references scs:doc-specs-commands-plumbing-stats ;
+    rfc:references scs:doc-specs-commands-plumbing-update ;
+    rfc:references scs:doc-specs-commands-plumbing-validate ;
+    rfc:references scs:doc-specs-commands-porcelain-go ;
+    rfc:references scs:doc-specs-commands-porcelain-init ;
+    rfc:references scs:doc-specs-commands-porcelain-new ;
+    rfc:references scs:doc-specs-commands-porcelain-prompt ;
+    rfc:references scs:doc-specs-commands-porcelain-readme ;
     rfc:references scs:doc-specs-iterations-implement-command-restructuring .
 
 scs:doc-specs-guides-creating-custom-verification-rules a rfc:Document ;
@@ -4567,13 +4565,13 @@ scs:doc-specs-iterations-implement-api-key-config a rfc:Document ;
     rdfs:label "Implement API Key Command Line Setting" ;
     dcterms:identifier "specs/iterations/implement-api-key-config.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "6f36d3825ec4770ea33fabe32beca1346509937a" ;
+    scs:gitBlob "47d940e81823c4a5ca7ff3fa096c928a10e279c6" ;
     scs:authoredStatus "completed" ;
     scs:authoredType "iteration" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2025-05-14" ;
+    scs:authoredUpdated "2026-12-13" ;
     rfc:references scs:doc-specs-architecture-hierarchical-configuration-system ;
-    scs:unresolvedRelated "specs/commands/config.md" ;
+    rfc:references scs:doc-specs-commands-porcelain-config ;
     rfc:hasSection scs:doc-specs-iterations-implement-api-key-config--s1 .
 
 scs:doc-specs-iterations-implement-api-key-config--s1 a rfc:Section ;
@@ -4623,13 +4621,13 @@ scs:doc-specs-iterations-implement-clinerules-folder-system a rfc:Document ;
     rdfs:label "Implement Clinerules Folder System" ;
     dcterms:identifier "specs/iterations/implement-clinerules-folder-system.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "a3fd26d3ca6bc35ccb4fd06fb332f9b62ffd9770" ;
+    scs:gitBlob "a720f38c576991bfea3a2d96ad94b2ab74073825" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "iteration" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2025-05-13" ;
+    scs:authoredUpdated "2026-12-13" ;
     rfc:references scs:doc-specs-architecture-ai-assisted-workflow ;
-    scs:unresolvedRelated "specs/commands/clinerules.md" ;
+    rfc:references scs:doc-specs-commands-plumbing-clinerules ;
     rfc:hasSection scs:doc-specs-iterations-implement-clinerules-folder-system--s1 .
 
 scs:doc-specs-iterations-implement-clinerules-folder-system--s1 a rfc:Section ;
@@ -4703,25 +4701,24 @@ scs:doc-specs-iterations-implement-command-restructuring a rfc:Document ;
     rdfs:label "Implement Command Restructuring" ;
     dcterms:identifier "specs/iterations/implement-command-restructuring.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "a2a772298b5615cc58ad74aabd2de122d9cd5150" ;
+    scs:gitBlob "57970a8b857e0d463b08206890b99b9b94f4c309" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "iteration" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2025-05-15" ;
+    scs:authoredUpdated "2026-12-13" ;
     rfc:references scs:doc-specs-architecture-project-structure ;
-    scs:unresolvedRelated "specs/commands/check.md" ;
-    scs:unresolvedRelated "specs/commands/clinerules.md" ;
-    scs:unresolvedRelated "specs/commands/context.md" ;
-    scs:unresolvedRelated "specs/commands/fix.md" ;
-    scs:unresolvedRelated "specs/commands/graph.md" ;
-    scs:unresolvedRelated "specs/commands/mcp.md" ;
-    scs:unresolvedRelated "specs/commands/new.md" ;
-    scs:unresolvedRelated "specs/commands/prompt.md" ;
-    scs:unresolvedRelated "specs/commands/prompt_template.md" ;
-    scs:unresolvedRelated "specs/commands/readme.md" ;
-    scs:unresolvedRelated "specs/commands/stats.md" ;
-    scs:unresolvedRelated "specs/commands/update.md" ;
-    scs:unresolvedRelated "specs/commands/validate.md" ;
+    rfc:references scs:doc-specs-commands-plumbing-check ;
+    rfc:references scs:doc-specs-commands-plumbing-clinerules ;
+    rfc:references scs:doc-specs-commands-plumbing-context ;
+    rfc:references scs:doc-specs-commands-plumbing-fix ;
+    rfc:references scs:doc-specs-commands-plumbing-graph ;
+    rfc:references scs:doc-specs-commands-plumbing-stats ;
+    rfc:references scs:doc-specs-commands-plumbing-update ;
+    rfc:references scs:doc-specs-commands-plumbing-validate ;
+    rfc:references scs:doc-specs-commands-porcelain-mcp ;
+    rfc:references scs:doc-specs-commands-porcelain-new ;
+    rfc:references scs:doc-specs-commands-porcelain-prompt ;
+    rfc:references scs:doc-specs-commands-porcelain-readme ;
     rfc:references scs:doc-specs-components-tools-scope-cli ;
     rfc:hasSection scs:doc-specs-iterations-implement-command-restructuring--s1 .
 
@@ -4788,14 +4785,14 @@ scs:doc-specs-iterations-implement-git-integration a rfc:Document ;
     rdfs:label "Implement Git Integration" ;
     dcterms:identifier "specs/iterations/implement-git-integration.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "b03132301da08472c41dee2b9db4b5c260b9cb79" ;
+    scs:gitBlob "ae44b64637cb141070951357c820fe5274415856" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "iteration" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2025-05-13" ;
+    scs:authoredUpdated "2026-12-13" ;
     rfc:references scs:doc-specs-architecture-context-providers ;
     rfc:references scs:doc-specs-architecture-template-system ;
-    scs:unresolvedRelated "specs/commands/mcp.md" ;
+    rfc:references scs:doc-specs-commands-porcelain-mcp ;
     rfc:hasSection scs:doc-specs-iterations-implement-git-integration--s1 .
 
 scs:doc-specs-iterations-implement-git-integration--s1 a rfc:Section ;
@@ -5039,14 +5036,13 @@ scs:doc-specs-iterations-implement-openai-api-key-git-integration a rfc:Document
     rdfs:label "Implement OpenAI API Key Command Line Setting and Git Integration" ;
     dcterms:identifier "specs/iterations/implement-openai-api-key-git-integration.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "816d90be6ce5b69f6e9de1b29aa67a35f9bb3944" ;
+    scs:gitBlob "fd457ec9201177794e0cb91b24617e0c3766e1d5" ;
     scs:authoredStatus "completed" ;
     scs:authoredType "iteration" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2025-05-14" ;
+    scs:authoredUpdated "2026-12-13" ;
     rfc:references scs:doc-specs-architecture-hierarchical-configuration-system ;
-    scs:unresolvedRelated "specs/commands/config.md" ;
-    scs:unresolvedRelated "specs/commands/git.md" ;
+    rfc:references scs:doc-specs-commands-porcelain-config ;
     rfc:hasSection scs:doc-specs-iterations-implement-openai-api-key-git-integration--s1 .
 
 scs:doc-specs-iterations-implement-openai-api-key-git-integration--s1 a rfc:Section ;
@@ -5096,13 +5092,13 @@ scs:doc-specs-iterations-implement-scope-context-command a rfc:Document ;
     rdfs:label "Implement Scope Context Command" ;
     dcterms:identifier "specs/iterations/implement-scope-context-command.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "2845f2da1b7cd3f1672745fdc689ee7ba847b893" ;
+    scs:gitBlob "a913e0e1395b3f74d6c4501f758673a9f74666f0" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "iteration" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2025-05-11" ;
+    scs:authoredUpdated "2026-12-13" ;
     rfc:references scs:doc-specs-architecture-generate-llm-context ;
-    scs:unresolvedRelated "specs/commands/context.md" ;
+    rfc:references scs:doc-specs-commands-plumbing-context ;
     rfc:hasSection scs:doc-specs-iterations-implement-scope-context-command--s1 .
 
 scs:doc-specs-iterations-implement-scope-context-command--s1 a rfc:Section ;
@@ -5170,13 +5166,13 @@ scs:doc-specs-iterations-implement-scope-graph-01-ontology-extraction a rfc:Docu
     rdfs:label "Implement Scope Graph 01 - Ontology Extraction" ;
     dcterms:identifier "specs/iterations/implement-scope-graph-01-ontology-extraction.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "42143ad652373551c6f323f02c71ed44c8d79bf2" ;
+    scs:gitBlob "310eec2aa413bc064301f1260bd6caf6b613e2fb" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "iteration" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2025-05-13" ;
+    scs:authoredUpdated "2026-12-13" ;
     rfc:references scs:doc-specs-architecture-scope-config ;
-    scs:unresolvedRelated "specs/commands/graph.md" ;
+    rfc:references scs:doc-specs-commands-plumbing-graph ;
     rfc:hasSection scs:doc-specs-iterations-implement-scope-graph-01-ontology-extraction--s1 .
 
 scs:doc-specs-iterations-implement-scope-graph-01-ontology-extraction--s1 a rfc:Section ;
@@ -5300,14 +5296,14 @@ scs:doc-specs-iterations-implement-semantic-verification a rfc:Document ;
     rdfs:label "Implement Semantic Verification" ;
     dcterms:identifier "specs/iterations/implement-semantic-verification.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "c4c1531f41fc9b8f0eaa9148d34cf3c3012ef379" ;
+    scs:gitBlob "29790f2af1690def827599eed36acefbf3207c1a" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "iteration" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2025-05-16" ;
+    scs:authoredUpdated "2026-12-13" ;
     rfc:references scs:doc-specs-architecture-semantic-knowledge-extraction-and-verification ;
     rfc:references scs:doc-specs-architecture-semantic-verification-engine ;
-    scs:unresolvedRelated "specs/commands/enhanced-graph-analysis-commands.md" .
+    rfc:references scs:doc-specs-commands-enhancements-enhanced-graph-analysis-commands .
 
 scs:doc-specs-iterations-migrate-agent-plugin a rfc:Document ;
     rfc:documentProfile rfc:PlainDocument ;
@@ -5400,14 +5396,14 @@ scs:doc-specs-iterations-refactor-check-stats-for-integration a rfc:Document ;
     rdfs:label "Refactor Check Stats for Integration" ;
     dcterms:identifier "specs/iterations/refactor-check-stats-for-integration.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "cd49059c7c2eec5f8e43cc11d931955f34167f90" ;
+    scs:gitBlob "76a090e8ca4fa512a7d25a4fca554b74454a5a8a" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "iteration" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2025-05-13" ;
-    scs:unresolvedRelated "specs/commands/check.md" ;
-    scs:unresolvedRelated "specs/commands/go.md" ;
-    scs:unresolvedRelated "specs/commands/stats.md" ;
+    scs:authoredUpdated "2026-12-13" ;
+    rfc:references scs:doc-specs-commands-plumbing-check ;
+    rfc:references scs:doc-specs-commands-plumbing-stats ;
+    rfc:references scs:doc-specs-commands-porcelain-go ;
     rfc:hasSection scs:doc-specs-iterations-refactor-check-stats-for-integration--s1 .
 
 scs:doc-specs-iterations-refactor-check-stats-for-integration--s1 a rfc:Section ;
@@ -5505,10 +5501,10 @@ scs:doc-specs-reference-verification-rule-specification a rfc:Document ;
     rdfs:label "Verification Rule Specification" ;
     dcterms:identifier "specs/reference/verification-rule-specification.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "29f4e100f34c08340c89e7a27e126e5f16d39fd6" ;
+    scs:gitBlob "80cdec2bc19cf119ad1344fa4b11fe84645a5b54" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "reference" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2025-05-16" ;
+    scs:authoredUpdated "2026-12-13" ;
     rfc:references scs:doc-specs-architecture-semantic-verification-engine ;
-    scs:unresolvedRelated "specs/commands/enhanced-graph-analysis-commands.md" .
+    rfc:references scs:doc-specs-commands-enhancements-enhanced-graph-analysis-commands .
