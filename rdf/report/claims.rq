@@ -1,0 +1,35 @@
+# ---
+# claims.rq — one row per (claim, section, lineage edge), for the claim report.
+#
+# Generic over the corpus: it reads only rfc:, au:, rdfs: and dcterms: terms, so
+# any corpus wired with //rdf:authoring_vocab can be reported. A claim in two
+# sections, or with two predecessors, yields several rows; the assembler folds
+# them. Every field but the claim itself is OPTIONAL: a missing rung or stall is
+# what ladder-integrity reports, and the report must show it, not drop the claim.
+# ---
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rfc:     <https://gnomon.sh/ontology/rfc#>
+PREFIX au:      <https://gnomon.sh/ontology/authoring#>
+
+SELECT ?claim ?label ?rung ?stalledOn ?modality ?predicate ?provenBy
+       ?document ?section ?demotedBy ?replaces ?replacedBy
+WHERE {
+  ?claim rdf:type rfc:NormativeStatement .
+  OPTIONAL { ?claim rdfs:label ?label }
+  OPTIONAL { ?claim au:rung ?rung }
+  OPTIONAL { ?claim au:stalledOn ?stalledOn }
+  OPTIONAL { ?claim rfc:modality ?modality }
+  OPTIONAL { ?claim rfc:predicate ?predicate }
+  OPTIONAL { ?claim rfc:provenBy ?provenBy }
+  OPTIONAL {
+    ?sec rfc:containsRule ?claim .
+    OPTIONAL { ?sec rfc:title ?section }
+    OPTIONAL { ?doc rfc:hasSection ?sec ; rfc:rfcId ?document }
+  }
+  OPTIONAL { ?claim au:demotedBy ?demotedBy }
+  OPTIONAL { ?claim dcterms:replaces ?replaces }
+  OPTIONAL { ?claim dcterms:isReplacedBy ?replacedBy }
+}
+ORDER BY ?claim ?document ?section ?replaces

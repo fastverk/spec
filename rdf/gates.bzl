@@ -38,6 +38,9 @@ _CONSISTENCY_GATES = {
     "untyped_documents": Label("//rdf/queries/consistency:untyped-documents.rq"),
 }
 
+# Public, read-only view for //rdf/report:report.bzl (see AUTHORING_GATE_QUERIES).
+CONSISTENCY_GATE_QUERIES = _CONSISTENCY_GATES
+
 _SHAPES = Label("//rdf/ontology:shapes.ttl")
 
 def spec_corpus_gates(name, dataset, **kwargs):
