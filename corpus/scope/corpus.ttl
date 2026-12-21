@@ -2,11 +2,11 @@
 #
 # Scope specifications (github.com/mattmarshall/scope) as claims.
 #
-# Source tree: git tree 8b6b66ac35f761258a96d3241b6ff3728abef387 (`git rev-parse <commit>:specs` in the source)
+# Source tree: git tree 063505efcd809552079b2d2e40b5f2aa392be884 (`git rev-parse <commit>:specs` in the source)
 #   Content-addressed on purpose: a source commit that does not touch specs/ is
 #   not drift. Each document also carries its own git blob id.
 #
-# 81 specifications, 406 criteria, 0 retired keys.
+# 82 specifications, 412 criteria, 0 retired keys.
 # Requirement-bearing headings: Success Criteria, Acceptance Criteria, Desired Behavior, Requirements.
 #
 # ⚠ EVERY claim here is at au:R0, and none carries rfc:provenBy. A spec marked
@@ -5493,6 +5493,86 @@ scs:sc-0406 a rfc:NormativeStatement ;
     au:discipline scs:discipline-iteration ;
     au:rung au:R0 ;
     au:stalledOn "modality-unstated: the criterion states no modal verb, so rfc:MUST is a placeholder awaiting a person" .
+
+scs:doc-specs-iterations-spec-claim-report a rfc:Document ;
+    rfc:documentProfile rfc:PlainDocument ;
+    rfc:rfcId "specs/iterations/spec-claim-report.md" ;
+    rfc:title "Show Spec's per-claim gate report next to each criterion" ;
+    rdfs:label "Show Spec's per-claim gate report next to each criterion" ;
+    dcterms:identifier "specs/iterations/spec-claim-report.md" ;
+    dcterms:source "github.com/mattmarshall/scope" ;
+    scs:gitBlob "2f25e458891e4ed56098dea21367f988f036eff4" ;
+    scs:authoredStatus "review" ;
+    scs:authoredType "iteration" ;
+    scs:authoredOwner "Scope maintainers" ;
+    scs:authoredUpdated "2026-12-21" ;
+    rfc:references scs:doc-specs-commands-plumbing-validate ;
+    rfc:references scs:doc-specs-iterations-rfc-evidence-integration ;
+    rfc:hasSection scs:doc-specs-iterations-spec-claim-report--s1 .
+
+scs:doc-specs-iterations-spec-claim-report--s1 a rfc:Section ;
+    rfc:sectionNumber "1" ;
+    rfc:title "Success Criteria" ;
+    rfc:containsRule scs:sc-0407 ,
+        scs:sc-0408 ,
+        scs:sc-0409 ,
+        scs:sc-0410 ,
+        scs:sc-0411 ,
+        scs:sc-0412 .
+
+scs:sc-0407 a rfc:NormativeStatement ;
+    rfc:modality rfc:MUST ;
+    rfc:predicate "`scope spec claims --report r.json specs/x.md` lists x.md's claims with key, rung, stall and violations, grouped by section." ;
+    rdfs:label "SC-0407" ;
+    scs:authoredChecked true ;
+    au:discipline scs:discipline-iteration ;
+    au:rung au:R0 ;
+    au:stalledOn "modality-unstated: the criterion states no modal verb, so rfc:MUST is a placeholder awaiting a person" .
+
+scs:sc-0408 a rfc:NormativeStatement ;
+    rfc:modality rfc:MUST ;
+    rfc:predicate "The output names the report's `corpus_version` and lists every check whose status is `fail` or `vacuous`." ;
+    rdfs:label "SC-0408" ;
+    scs:authoredChecked true ;
+    au:discipline scs:discipline-iteration ;
+    au:rung au:R0 ;
+    au:stalledOn "modality-unstated: the criterion states no modal verb, so rfc:MUST is a placeholder awaiting a person" .
+
+scs:sc-0409 a rfc:NormativeStatement ;
+    rfc:modality rfc:MUST ;
+    rfc:predicate "A claim whose text is no longer in the specification is marked stale." ;
+    rdfs:label "SC-0409" ;
+    scs:authoredChecked true ;
+    au:discipline scs:discipline-iteration ;
+    au:rung au:R0 ;
+    au:stalledOn "modality-unstated: the criterion states no modal verb, so rfc:MUST is a placeholder awaiting a person" .
+
+scs:sc-0410 a rfc:NormativeStatement ;
+    rfc:modality rfc:MUST ;
+    rfc:predicate "A report whose `schema` is not `spec.claim_report.v1` is refused with a nonzero exit." ;
+    rdfs:label "SC-0410" ;
+    scs:authoredChecked true ;
+    au:discipline scs:discipline-iteration ;
+    au:rung au:R0 ;
+    au:stalledOn "modality-unstated: the criterion states no modal verb, so rfc:MUST is a placeholder awaiting a person" .
+
+scs:sc-0411 a rfc:NormativeStatement ;
+    rfc:modality rfc:MUST ;
+    rfc:predicate "`--format json` groups claims by document and carries the stale flag." ;
+    rdfs:label "SC-0411" ;
+    scs:authoredChecked true ;
+    au:discipline scs:discipline-iteration ;
+    au:rung au:R0 ;
+    au:stalledOn "modality-unstated: the criterion states no modal verb, so rfc:MUST is a placeholder awaiting a person" .
+
+scs:sc-0412 a rfc:NormativeStatement ;
+    rfc:modality rfc:MUST_NOT ;
+    rfc:predicate "The command never modifies the specifications it reads." ;
+    rdfs:label "SC-0412" ;
+    scs:authoredChecked true ;
+    au:discipline scs:discipline-iteration ;
+    au:rung au:R0 ;
+    au:stalledOn "not-decomposed: modality was pattern-matched from the criterion text and nobody has confirmed it; no terms grounded, so nothing can be checked yet" .
 
 scs:doc-specs-reference-verification-rule-specification a rfc:Document ;
     rfc:documentProfile rfc:PlainDocument ;
