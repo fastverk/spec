@@ -16,7 +16,6 @@ package(default_visibility = ["//visibility:public"])
 # rather than a description of it.
 exports_files([
     "decompose.py",
-    "authreq_to_ttl.py",
     "scope_to_ttl.py",
 ])
 

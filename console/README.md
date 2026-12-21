@@ -56,16 +56,15 @@ every pane rather than letting the buttons appear to work.
 
 ## Seeing the thing this is all for
 
-`AUTH-24` — *"sponsor:edit never implies deploy"* — is the measured finding that
-motivated the console. Grounded on the deployer role it examines **zero** records
-in Studio, so a check there would report success forever, having examined
-nothing.
+The finding that motivated the console is an invariant grounded on a population
+that holds **zero** records: a check there would report success forever, having
+examined nothing. `LEND-2` in the lending fixture stands in for it below.
 
 Record that honestly and the door accepts it:
 
 ```sh
 curl -X POST localhost:5175/api/evaluation -H 'content-type: application/json' \
-  -d '{"claim":"auth-24","implementation":"studio-nextjs","outcome":"Vacuous","population":0}'
+  -d '{"claim":"lend-2","implementation":"lending-web","outcome":"Vacuous","population":0}'
 # 202
 ```
 
@@ -73,24 +72,24 @@ Claim it passed, and the door refuses before anything is written:
 
 ```sh
 curl -X POST localhost:5175/api/evaluation -H 'content-type: application/json' \
-  -d '{"claim":"auth-24","implementation":"studio-nextjs","outcome":"Passes","population":0}'
+  -d '{"claim":"lend-2","implementation":"lending-web","outcome":"Passes","population":0}'
 # 422 — examined 0 records but reports Passes. An invariant that examined nothing
 #       succeeds trivially; record it as Vacuous, which is what it is
 ```
 
 `Examined` over zero is refused too — it is the same lie in a quieter voice.
-Then open Requirements, search `auth-24`, and it reads **Examines nothing**.
+Then open Requirements, search `lend-2`, and it reads **Examines nothing**.
 
 A consumer's CI records the same kind of thing under a **machine credential**,
 which this route accepts and no other does (RFC-004a §4):
 
 ```sh
 export SPEC_MACHINE_TOKEN_SECRET=$(openssl rand -hex 32)   # before pnpm dev; must differ from SESSION_SECRET
-TOKEN=$(node tools/mint-machine-token.mjs --implementation studio-nextjs)
+TOKEN=$(node tools/mint-machine-token.mjs --implementation lending-web)
 curl -X POST localhost:5175/api/evaluation -H "authorization: Bearer $TOKEN" \
   -H 'content-type: application/json' \
-  -d '{"claim":"auth-24","implementation":"studio-nextjs","outcome":"Examined","population":1412}'
-# 202 — author machine:studio-nextjs
+  -d '{"claim":"lend-2","implementation":"lending-web","outcome":"Examined","population":1412}'
+# 202 — author machine:lending-web
 ```
 
 Change `Examined` to `Passes` and it is a 422: a machine reports, never judges.
@@ -103,9 +102,9 @@ The console never edits the corpus. Adopt what is waiting:
 
 ```sh
 python3 tools/proposals/materialize.py \
-    --log /tmp/spec-proposals.jsonl --corpus corpus/studio --project studio
+    --log /tmp/spec-proposals.jsonl --corpus corpus/lending --project lending
 python3 tools/readmodel/emit_readmodel.py
-bazel test //corpus/studio/... //conformance/...
+bazel test //corpus/lending/... //conformance/...
 ```
 
 The log the console writes is byte-compatible with the Rust service's, so this is

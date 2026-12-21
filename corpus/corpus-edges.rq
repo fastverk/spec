@@ -3,7 +3,7 @@
 # of the pipeline" step: the figure's topology is read from the materialized
 # graph, not hand-authored. (The remaining step is the mechanical tsv->dot
 # formatting + dot_pdf render.)
-PREFIX :    <https://aion.savvi.io/ontology/rfc#>
+PREFIX :    <https://gnomon.sh/ontology/rfc#>
 PREFIX rc:  <https://ratio.dev/corpus/>
 
 SELECT ?src ?rel ?dst WHERE {

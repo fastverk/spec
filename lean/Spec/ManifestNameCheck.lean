@@ -13,7 +13,7 @@ example (module : Module) :
 
 -- The old filename cannot be recovered through the new AX-034 interface.
 #check_failure (fun (module : Module) =>
-  (show manifestName (projectManifestOf module) = "project.aion" from ax_AX_034 module))
+  (show manifestName (projectManifestOf module) = "project.gnomon" from ax_AX_034 module))
 
 #print axioms canonical_manifest_name
 #print axioms ax_AX_034

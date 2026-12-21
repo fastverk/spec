@@ -84,7 +84,7 @@ export class Evaluated {
  *
  * ⛔ A measurement is not enforcement, and a VACUOUS one is the opposite of it.
  * An earlier read of this said "an outcome exists and a population exists ⇒
- * Enforced", which badged AUTH-24 **Enforced** off an evaluation that examined
+ * Enforced", which badged LEND-2 **Enforced** off an evaluation that examined
  * ZERO records — the exact flattering failure the population number exists to
  * expose, displayed as the strongest state in the product.
  *

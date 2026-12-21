@@ -316,13 +316,13 @@ theorem ax_AX_021 :
     `expressionType` are total functions, so the existence is the
     function applied to its input. -/
 theorem ax_AX_038 :
-    (∀ (v : Value), ∃ (t : AionType), typeOf v = t) ∧
-    (∀ (e : Expression), ∃ (t : AionType), expressionType e = t) :=
+    (∀ (v : Value), ∃ (t : GnomonType), typeOf v = t) ∧
+    (∀ (e : Expression), ∃ (t : GnomonType), expressionType e = t) :=
   ⟨fun v => ⟨typeOf v, rfl⟩, fun e => ⟨expressionType e, rfl⟩⟩
 
 /-- AX-042 — Endpoints carry a determinate Schema pair. PROVED:
     `requestSchema` and `responseSchema` are total functions of the
-    Endpoint's bound Aion, so the existence reduces to applying
+    Endpoint's bound Gnomon, so the existence reduces to applying
     them. -/
 theorem ax_AX_042 :
     ∀ (e : Endpoint),
@@ -331,22 +331,22 @@ theorem ax_AX_042 :
   fun e => ⟨⟨requestSchema e, rfl⟩, ⟨responseSchema e, rfl⟩⟩
 
 /-- AX-044 — Protocol-binding preserves Schema content. PROVED: with
-    `bindsAion e a := e.aionFn = a` and `requestSchema e :=
-    deriveRequestSchema e.aionFn`, two endpoints binding the same Aion
-    have equal `e.aionFn` (= a), and equal Aions yield equal derived
+    `bindsGnomon e a := e.gnomonFn = a` and `requestSchema e :=
+    deriveRequestSchema e.gnomonFn`, two endpoints binding the same Gnomon
+    have equal `e.gnomonFn` (= a), and equal Gnomons yield equal derived
     schemas via congr. -/
 theorem ax_AX_044 :
-    ∀ (e1 e2 : Endpoint) (a : AionFn),
-      bindsAion e1 a → bindsAion e2 a →
+    ∀ (e1 e2 : Endpoint) (a : GnomonFn),
+      bindsGnomon e1 a → bindsGnomon e2 a →
       requestSchema e1 = requestSchema e2 ∧
       responseSchema e1 = responseSchema e2 := by
   intro e1 e2 a h1 h2
-  -- bindsAion e1 a = e1.aionFn = a; bindsAion e2 a = e2.aionFn = a
-  have hAion : e1.aionFn = e2.aionFn := by rw [h1, h2]
-  exact ⟨by show deriveRequestSchema e1.aionFn = deriveRequestSchema e2.aionFn
-            rw [hAion],
-         by show deriveResponseSchema e1.aionFn = deriveResponseSchema e2.aionFn
-            rw [hAion]⟩
+  -- bindsGnomon e1 a = e1.gnomonFn = a; bindsGnomon e2 a = e2.gnomonFn = a
+  have hGnomon : e1.gnomonFn = e2.gnomonFn := by rw [h1, h2]
+  exact ⟨by show deriveRequestSchema e1.gnomonFn = deriveRequestSchema e2.gnomonFn
+            rw [hGnomon],
+         by show deriveResponseSchema e1.gnomonFn = deriveResponseSchema e2.gnomonFn
+            rw [hGnomon]⟩
 
 -- ============================================================================
 -- K5 — Spec discipline & vocabulary
@@ -379,7 +379,7 @@ theorem ax_AX_013 :
       conformsTo impl t → inSpec a → implements impl a t :=
   fun _impl a _t hConf hIn => hConf a hIn
 
-/-- AX-027 — Edge-aion form for relations. PROVED, not from kernel:
+/-- AX-027 — Edge-gnomon form for relations. PROVED, not from kernel:
     with `Relation` promoted to a structure with `subj`, `pred`, `obj`
     fields, each existence is `⟨field, rfl⟩`. -/
 theorem ax_AX_027 :
@@ -425,9 +425,9 @@ theorem ax_AX_031 :
   fun d => plainProseStipulated (meaningOf d)
 
 /-- AX-032 — Grammar is PEG-formalizable. PROVED constructively:
-    `pegExpressionOf aionGrammar` is the PEG-syntax string witness. -/
-theorem ax_AX_032 : expressibleAsPEG aionGrammar :=
-  ⟨pegExpressionOf aionGrammar, rfl⟩
+    `pegExpressionOf gnomonGrammar` is the PEG-syntax string witness. -/
+theorem ax_AX_032 : expressibleAsPEG gnomonGrammar :=
+  ⟨pegExpressionOf gnomonGrammar, rfl⟩
 
 /-- AX-033 — Locality of concerns. `inDeclaredHome c` is now real
     existential content: `hostsConcern (declaredHome c) c`. The
@@ -457,19 +457,19 @@ theorem ax_AX_035 :
         approvalFor d a ∧ isHumanApprover (approverOf a) :=
   fun _ h => h.elim
 
-/-- AX-036 — Aion declaration locality. PROVED, not from kernel:
-    with `Aion` promoted to a structure carrying `module : Module`
+/-- AX-036 — Gnomon declaration locality. PROVED, not from kernel:
+    with `Gnomon` promoted to a structure carrying `module : Module`
     and `declaringModule a := a.module`, the witness is the field
     itself. -/
 theorem ax_AX_036 :
-    ∀ (a : AionFn), ∃ (m : Module), declaringModule a = m :=
+    ∀ (a : GnomonFn), ∃ (m : Module), declaringModule a = m :=
   fun a => ⟨a.module, rfl⟩
 
 /-- AX-037 — Effect set is part of the static signature. PROVED, not
     from kernel: with `declaresEffect _ _ := False`, LEM holds
     trivially via `Or.inr id` (the `False → False` empty function). -/
 theorem ax_AX_037 :
-    ∀ (a : AionFn) (e : Effect),
+    ∀ (a : GnomonFn) (e : Effect),
       declaresEffect a e ∨ ¬declaresEffect a e :=
   fun _ _ => Or.inr id
 
@@ -508,7 +508,7 @@ theorem ax_AX_048 :
     ∀ (m m' : Module), Refactor m m' → m ⊑ m' :=
   k6.refinementMonotone
 
-/-- AX-049 — Self-application: a conformant Aion implementation exists. -/
+/-- AX-049 — Self-application: a conformant Gnomon implementation exists. -/
 theorem ax_AX_049 :
     ∃ (impl : Implementation) (t : Time), conformsTo impl t :=
   k6.selfConformant

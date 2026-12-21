@@ -2,7 +2,7 @@
 #
 # nav-sec-2a4.ttl carries the lightweight dependency layer (rcx:groundedIn:
 # "this claim presupposes those claims"). This file reifies each of those
-# edges into the aion-rfc proof vocabulary the grounding lint walks:
+# edges into the gnomon-rfc proof vocabulary the grounding lint walks:
 #
 #   rc:<claim> rfc:derivedVia rc:<claim>-deriv .
 #   rc:<claim>-deriv a rfc:Derivation ;
@@ -20,7 +20,7 @@
 # is justified by the regulatory premises it presupposes, each itself an
 # axiom or a grounded claim.
 
-@prefix rfc:  <https://aion.savvi.io/ontology/rfc#> .
+@prefix rfc:  <https://gnomon.sh/ontology/rfc#> .
 @prefix rc:   <https://ratio.dev/corpus/> .
 @prefix rcx:  <https://ratio.dev/corpus/ext#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -30,7 +30,7 @@ rcx:regulatory-grounding a rfc:InferenceRule ;
     rdfs:label "regulatory grounding" ;
     rfc:premisePattern "?premise a rfc:NormativeStatement . { ?premise rfc:isAxiom true } UNION { ?premise rfc:derivedVia ?d }" ;
     rfc:conclusionPattern "?claim a rfc:NormativeStatement ; rfc:derivedVia [ rfc:premise ?premise ]" ;
-    rfc:mechanizedAs "Aion.Derivations.regulatoryGrounding" .
+    rfc:mechanizedAs "Gnomon.Derivations.regulatoryGrounding" .
 
 # -- Section 1: NAV computation (Rule 2a-4) ----------------------------------
 

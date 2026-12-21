@@ -9,8 +9,8 @@
 # ---
 # All graph predicates declared, with their ltree paths and ontology alignments.
 
-PREFIX d:   <https://aion.savvi.io/ontology/domain#>
-PREFIX rfc: <https://aion.savvi.io/ontology/rfc#>
+PREFIX d:   <https://gnomon.sh/ontology/domain#>
+PREFIX rfc: <https://gnomon.sh/ontology/rfc#>
 
 SELECT ?path ?fqn ?sameAs ?rfcId
 WHERE {

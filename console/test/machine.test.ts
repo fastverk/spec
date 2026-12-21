@@ -32,10 +32,10 @@ const lookalike = (o: {
   exp?: boolean;
   jti?: boolean;
 }) => {
-  const claims = o.implementation === null ? {} : { implementation: o.implementation ?? "studio-nextjs" };
+  const claims = o.implementation === null ? {} : { implementation: o.implementation ?? "lending-web" };
   let j = new SignJWT(claims)
     .setProtectedHeader({ alg: "HS256", typ: o.typ ?? MACHINE_TOKEN_TYP })
-    .setSubject(o.sub ?? "machine:studio-nextjs")
+    .setSubject(o.sub ?? "machine:lending-web")
     .setIssuer(o.iss ?? MACHINE_ISSUER)
     .setAudience(o.aud ?? MACHINE_AUDIENCE)
     .setIssuedAt();
@@ -47,22 +47,22 @@ const lookalike = (o: {
 describe("mint → verify", () => {
   it("round-trips a token to its named principal", async () => {
     const { token, sub, jti, exp } = await mintMachineToken({
-      implementation: "studio-nextjs",
+      implementation: "lending-web",
       ttlSeconds: 3600,
       secret: SECRET,
       now: 1_700_000_000,
     });
-    expect(sub).toBe("machine:studio-nextjs");
+    expect(sub).toBe("machine:lending-web");
     expect(exp).toBe(1_700_000_000 + 3600);
     // A fixed clock in the past makes the token expired; the positive control
     // below mints against the real clock.
     expect(await verifyMachineToken(token, SECRET, NONE)).toBeNull();
 
-    const live = await mintMachineToken({ implementation: "studio-nextjs", ttlSeconds: 3600, secret: SECRET });
+    const live = await mintMachineToken({ implementation: "lending-web", ttlSeconds: 3600, secret: SECRET });
     expect(await verifyMachineToken(live.token, SECRET, NONE)).toEqual({
       kind: "machine",
-      sub: "machine:studio-nextjs",
-      implementation: "studio-nextjs",
+      sub: "machine:lending-web",
+      implementation: "lending-web",
       jti: live.jti,
     });
     expect(live.jti).not.toBe(jti);
@@ -117,7 +117,7 @@ describe("what does NOT verify", () => {
   });
   it("a token with no jti, or a revoked one", async () => {
     expect(await verifyMachineToken(await lookalike({ jti: false }), SECRET, NONE)).toBeNull();
-    const { token, jti } = await mintMachineToken({ implementation: "studio-nextjs", ttlSeconds: 60, secret: SECRET });
+    const { token, jti } = await mintMachineToken({ implementation: "lending-web", ttlSeconds: 60, secret: SECRET });
     expect(await verifyMachineToken(token, SECRET, new Set([jti]))).toBeNull();
     // Positive control: the same token, not revoked.
     expect(await verifyMachineToken(token, SECRET, new Set(["some-other-jti"]))).not.toBeNull();
@@ -140,7 +140,7 @@ describe("bearerOf", () => {
 describe("the op door's second lock", () => {
   it("refuses a machine principal even on the one op an agent may write", () => {
     const op = { op: "assertNS", subject: "s", text: "t", discipline: "d", rung: "R0" };
-    const machine = { sub: "machine:studio-nextjs", email: "", kernel: false, agent: false };
+    const machine = { sub: "machine:lending-web", email: "", kernel: false, agent: false };
     const r = checkOp(op, machine);
     expect(r.verdict).toBe("REJECTED");
     expect(r.reason).toContain("machine");

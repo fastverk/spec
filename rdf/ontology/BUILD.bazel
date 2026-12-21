@@ -10,7 +10,7 @@ package(default_visibility = ["//visibility:public"])
 # //lean:tier_ttl_generated and pinned by //lean:tier_ttl_diff_test. Edit the
 # Lean and `bazel run //lean:update_tier_ttl`; never this file by hand.
 exports_files([
-    "aion-rfc.ttl",
+    "gnomon-rfc.ttl",
     "shapes.ttl",
     "authoring.ttl",
     "tier.ttl",

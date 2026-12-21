@@ -75,7 +75,7 @@ conflict and a timing conflict is the evidence that the mechanism generalises.
 
 ## Measured
 
-Run over `aion-rfc.ttl` + `authoring.ttl` + all three corpus files (2,077
+Run over `gnomon-rfc.ttl` + `authoring.ttl` + all three corpus files (2,077
 triples):
 
 | Metric | Value |
@@ -189,7 +189,7 @@ python3 - <<'PY'
 from rdflib import Graph
 import glob, os
 g = Graph()
-for f in ['rdf/ontology/aion-rfc.ttl', 'rdf/ontology/authoring.ttl',
+for f in ['rdf/ontology/gnomon-rfc.ttl', 'rdf/ontology/authoring.ttl',
           'corpus/ampere/disciplines.ttl', 'corpus/ampere/corpus.ttl',
           'corpus/ampere/conflicts.ttl']:
     g.parse(f, format='turtle')

@@ -9,7 +9,7 @@
 # ---
 # Diagnostic-code authority — which RFC owns which MNN range, and how many codes does it actually use.
 
-PREFIX rfc: <https://aion.savvi.io/ontology/rfc#>
+PREFIX rfc: <https://gnomon.sh/ontology/rfc#>
 
 SELECT ?rfcId ?diagnosticRange (COUNT(?d) AS ?codes)
 WHERE {

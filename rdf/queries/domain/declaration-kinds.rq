@@ -9,8 +9,8 @@
 # ---
 # All declaration kinds, by class.
 
-PREFIX d:    <https://aion.savvi.io/ontology/domain#>
-PREFIX rfc:  <https://aion.savvi.io/ontology/rfc#>
+PREFIX d:    <https://gnomon.sh/ontology/domain#>
+PREFIX rfc:  <https://gnomon.sh/ontology/rfc#>
 
 SELECT ?kindClass ?fqn ?rfcId
 WHERE {

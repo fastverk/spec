@@ -1,4 +1,4 @@
-# The spec plugin as a first-class console plugin (fastverk.savvifi.com/v1).
+# The spec plugin as a first-class console plugin (fastverk.dev/v1).
 # The fastverk-deploy operator reconciles this into a Deployment + Service; the
 # console discovers it via the `fastverk.dev/plugin` Service label (or a
 # FASTVERK_BACKEND_SPEC env on botnoc-web) and forwards /api/gw/spec/* here.
@@ -10,7 +10,7 @@
 # fresh by a git-sync sidecar (as modgraph-operator does) or an existing synced
 # PVC. Until that mount exists the plugin serves an empty index (0 specs), which is
 # the honest pre-sync posture. See deploy/README.md.
-apiVersion: fastverk.savvifi.com/v1
+apiVersion: fastverk.dev/v1
 kind: ConsolePlugin
 metadata:
   name: spec

@@ -1,7 +1,7 @@
 # Measure the deterministic compaction (corrector pass) over the real graph:
 # transitive reduction of the dependsOn DAG (L-cost down, closure preserved
 # because :dependsOn is owl:TransitiveProperty) and the motif symmetry (S).
-PREFIX :    <https://aion.savvi.io/ontology/rfc#>
+PREFIX :    <https://gnomon.sh/ontology/rfc#>
 PREFIX rcx: <https://ratio.dev/corpus/ext#>
 
 SELECT ?metric ?value WHERE {

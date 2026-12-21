@@ -1,7 +1,7 @@
 """rfc_emit_targets — the generic per-RFC documentation emit shape.
 
-spec hosts the Lean spec-emit framework (`Aion.Emit.TtlEmit`,
-`Aion.Emit.MdEmit`, `Aion.Corpus.Schema`). This macro wires the three standard
+spec hosts the Lean spec-emit framework (`Gnomon.Emit.TtlEmit`,
+`Gnomon.Emit.MdEmit`, `Gnomon.Corpus.Schema`). This macro wires the three standard
 per-RFC emits — TTL, rationale card, and spec.md — over a consumer's per-RFC
 Lean module plus the consumer's thin runner/emit-helper `.lean` files, injecting
 the spec framework libraries automatically.
@@ -90,7 +90,7 @@ def rfc_emit_targets(
     )
 
     # spec.md imports every RFC module so the runner's CorpusGraph covers the
-    # whole corpus (Aion.Logic.Inference needs it for transitive dependsOn +
+    # whole corpus (Gnomon.Logic.Inference needs it for transitive dependsOn +
     # inverse extendedBy).
     lean_emit(
         name = "rfc_{}_spec_md_generated".format(num),

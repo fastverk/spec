@@ -31,8 +31,8 @@
 
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
-@prefix rfc:  <https://aion.savvi.io/ontology/rfc#> .
-@prefix au:   <https://aion.savvi.io/ontology/authoring#> .
+@prefix rfc:  <https://gnomon.sh/ontology/rfc#> .
+@prefix au:   <https://gnomon.sh/ontology/authoring#> .
 @prefix amp:  <https://ampere.example/corpus#> .
 
 # =============================================================================

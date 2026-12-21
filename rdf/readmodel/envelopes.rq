@@ -6,8 +6,8 @@
 # rationale: "RFC-002 §7's decidable fragment — linear bounds over typed quantities. ⛔ THE FORM OF THIS QUERY IS LOAD-BEARING. It was written as BIND(IF(?kind = au:LowerBound, ?v, ?unbound) AS ?lo) with a deliberately-unbound ?unbound, which rdflib evaluates as `leave ?lo unbound` and ARQ — the engine of record — treats as an evaluation error, so the whole route returned ZERO ROWS under the engine that decides every gate. Measured, not inferred: 2 rows under rdflib, 0 under ARQ, over the same ampere corpus. It now uses the three-subselect form of rdf/lint/authoring/empty-envelope.rq, which is portable and is what the gate itself runs, so the console panel and the gate measure are the same question asked the same way rather than two formulations that happened to agree under one engine."
 # ---
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX rfc:  <https://aion.savvi.io/ontology/rfc#>
-PREFIX au:   <https://aion.savvi.io/ontology/authoring#>
+PREFIX rfc:  <https://gnomon.sh/ontology/rfc#>
+PREFIX au:   <https://gnomon.sh/ontology/authoring#>
 
 SELECT ?quantity ?unit ?greatestLower ?leastUpper
        (?greatestLower - ?leastUpper AS ?deficit)

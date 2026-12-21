@@ -3,7 +3,7 @@
 # predict step proposed densifying the under-specified ai-insights leaf
 # (RFC-0914); these are GraphDelta.add as triples. The deterministic
 # project → gate → measure half then takes over (//crank:crank_003_gates green).
-@prefix :   <https://aion.savvi.io/ontology/rfc#> .
+@prefix :   <https://gnomon.sh/ontology/rfc#> .
 @prefix rc: <https://ratio.dev/corpus/> .
 
 rc:RFC-0914-s1 :containsRule rc:ai-2, rc:ai-3 .

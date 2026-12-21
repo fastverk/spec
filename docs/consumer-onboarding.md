@@ -115,7 +115,7 @@ silent in both directions and the console is the side that ends up lying.
 
 **The honest-import posture.** A freshly imported corpus lands at **R0**, nothing
 decomposed, nothing grounded, nothing proven, **dark fraction 100%** — that is
-what `corpus/studio/` reads and it is correct. A corpus that imported at R2
+what `corpus/scope/` reads and it is correct. A corpus that imported at R2
 because the sentences "looked structured" would be inventing the thing being
 measured.
 

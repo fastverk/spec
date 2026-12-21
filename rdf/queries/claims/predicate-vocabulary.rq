@@ -11,7 +11,7 @@
 # actual verb-phrase ontology that emerged from the corpus, useful for
 # understanding the shape of the spec and for future schema refinement.
 
-PREFIX c: <https://aion.savvi.io/ontology/claims#>
+PREFIX c: <https://gnomon.sh/ontology/claims#>
 
 SELECT ?predicate (COUNT(?cl) AS ?n)
 WHERE {

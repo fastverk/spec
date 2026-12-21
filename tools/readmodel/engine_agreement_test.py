@@ -58,7 +58,7 @@ def compare(route, rows_field, arq_path, rdflib_path, project):
     # ⛔ Two empty lists agree perfectly, so an empty pair is NOT evidence.
     #
     # Some pairs are structurally empty and legitimately so: ampere has no terms
-    # (nothing has decomposed it), studio has no conflicts, envelopes or witness
+    # (nothing has decomposed it), lending has no conflicts, envelopes or witness
     # parties (nothing has typed its quantities). Those cannot be compared and
     # must not be counted as agreement — but they must not fail either, or the
     # test would demand a corpus contain everything.

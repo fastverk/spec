@@ -1,8 +1,8 @@
 PREFIX policy: <https://example.test/orchard/policy#>
 PREFIX source: <https://example.test/orchard/requirements/>
 PREFIX requirement: <https://example.test/orchard/console/>
-PREFIX rfc: <https://aion.savvi.io/ontology/rfc#>
-PREFIX au: <https://aion.savvi.io/ontology/authoring#>
+PREFIX rfc: <https://gnomon.sh/ontology/rfc#>
+PREFIX au: <https://gnomon.sh/ontology/authoring#>
 
 CONSTRUCT {
   ?conflict a au:Conflict .

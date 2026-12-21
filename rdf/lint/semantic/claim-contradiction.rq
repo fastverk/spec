@@ -5,7 +5,7 @@
 # tier: 3
 # rationale: "Once authors and reasoner rules start populating Proposition structure (v2.0+ ontology), :contradicts edges become meaningful. Today: 0 instances — the predicate exists but no claim asserts a contradiction yet. Promotion to error follows once v2.1 reasoner rules + v2.2 LLM-gated rules begin to populate this."
 # ---
-PREFIX claim: <https://aion.savvi.io/ontology/claims#>
+PREFIX claim: <https://gnomon.sh/ontology/claims#>
 
 SELECT ?a ?b ?aSubject ?bSubject
 WHERE {

@@ -43,7 +43,11 @@ is held green in CI against the published registry entry.
    is the worked example. Requirement IDs come from an immutable IRI suffix,
    never from text. Add a corpus-is-the-corpus check comparing `srcs` with
    `glob(["*.ttl"])`.
-5. **Console (optional).** One console per consumer, in consumer mode:
+5. **Claim report (optional).** `spec_claim_report` from
+   `@spec//rdf/report:report.bzl` emits one JSON per corpus with each claim's
+   rung, stall and gate findings (`docs/claim-report.md`), for tools that show
+   status next to the source text.
+6. **Console (optional).** One console per consumer, in consumer mode:
    `SPEC_CONSOLE_MODE=consumer`, `SPEC_CONSUMER_ID`, `SPEC_READMODEL_DIR`, and
    `SPEC_PROVENANCE_SHA256` set to the SHA-256 of the *reviewed* manifest. It is
    read-only unless `SPEC_CONSUMER_AUTHORING=enabled` and the deployment has its

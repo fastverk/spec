@@ -1,0 +1,98 @@
+# corpus.ttl — the LENDING fixture corpus. Hand-written; terms.ttl is generated
+# from it by tools/import/decompose.py and proposals.ttl by
+# tools/proposals/materialize.py.
+#
+# A small, invented lending policy for a public library: eight claims, one of
+# them tombstoned. It is not any real library's policy and cites nothing. It
+# exists so the read model, the console and the conformance cases have a second
+# project beside //corpus/ampere with the shape an IMPORTED corpus has — prose at
+# R0, a few claims decomposed to R2 by the author's own markup, every term open,
+# and a proposals.ttl materialized from the authoring log.
+#
+# ⚠ EVERY claim here is at au:R0 or au:R2, and none carries rfc:provenBy. That
+# is the honest posture for prose that has just been read in: nothing has been
+# grounded and no theorem exists. The dark fraction is 100%.
+#
+# Retired ids (LEND-6) are TOMBSTONED rather than omitted. An id hole is not an
+# absence, and reusing one would attach new meaning to an existing reference.
+
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rfc:     <https://gnomon.sh/ontology/rfc#> .
+@prefix au:      <https://gnomon.sh/ontology/authoring#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ln:      <https://gnomon.sh/corpus/lending#> .
+
+# Typed rfc:Document under the rfc:PlainDocument profile: the rfcId is the
+# filename the (invented) source carries, not a minted RFC number.
+ln:lending-policy a rfc:Document ;
+    rfc:documentProfile rfc:PlainDocument ;
+    rfc:rfcId "LendingPolicy.md" ;
+    rfc:title "Lending Policy" ;
+    rdfs:label "Lending Policy" ;
+    dcterms:identifier "LendingPolicy.md" ;
+    dcterms:source "LendingPolicy.md" .
+
+
+ln:lend-1 a rfc:NormativeStatement ;
+    rfc:modality rfc:MAY ;
+    rfc:predicate "A `patron` holding an active **library card** may borrow up to 20 items at once." ;
+    rdfs:label "LEND-1" ;
+    au:discipline ln:circulation ; .
+
+ln:lend-2 a rfc:NormativeStatement ;
+    rfc:modality rfc:MUST_NOT ;
+    rfc:predicate "A patron whose `fines_due` exceeds the **block threshold** must not borrow new items until the balance is paid." ;
+    rdfs:label "LEND-2" ;
+    au:discipline ln:fines ; .
+
+ln:lend-3 a rfc:NormativeStatement ;
+    rfc:modality rfc:MAY ;
+    rfc:predicate "A **branch librarian** may waive overdue fines for a patron." ;
+    rdfs:label "LEND-3" ;
+    au:discipline ln:fines ; .
+
+ln:lend-4 a rfc:NormativeStatement ;
+    rfc:modality rfc:MUST ;
+    rfc:predicate "An item placed on `hold:*` is reserved for the requesting patron for seven days after it arrives at the **pickup branch**." ;
+    rdfs:label "LEND-4" ;
+    au:discipline ln:holds ; .
+
+ln:lend-5 a rfc:NormativeStatement ;
+    rfc:modality rfc:MUST ;
+    rfc:predicate "Loan periods are 21 days for books and 7 days for films." ;
+    rdfs:label "LEND-5" ;
+    au:discipline ln:circulation ;
+    au:rung au:R0 ;
+    au:stalledOn "modality-unstated: the text states no modal verb, so rfc:MUST is a placeholder awaiting a person" .
+
+ln:lend-7 a rfc:NormativeStatement ;
+    rfc:modality rfc:MUST_NOT ;
+    rfc:predicate "A loan must not be renewed while another patron has a hold on the same item." ;
+    rdfs:label "LEND-7" ;
+    au:discipline ln:holds ;
+    au:rung au:R0 ;
+    au:stalledOn "not-decomposed: modality was pattern-matched from the claim text and nobody has confirmed it; no terms grounded, so nothing can be checked yet" .
+
+ln:lend-8 a rfc:NormativeStatement ;
+    rfc:modality rfc:MUST ;
+    rfc:predicate "Every `renew:*` action is recorded in the `circulation_log` with the patron and the new due date." ;
+    rdfs:label "LEND-8" ;
+    au:discipline ln:circulation ; .
+
+ln:lend-6 a rfc:NormativeStatement ;
+    rfc:modality rfc:MUST ;
+    rfc:predicate "RETIRED — this identifier was removed when the policy was restructured. Tombstoned so it is never reused." ;
+    rdfs:label "LEND-6" ;
+    au:discipline ln:unassigned ;
+    au:rung au:R0 ;
+    au:demotedBy ln:retirement ;
+    au:stalledOn "retired: the id no longer appears in any section of the source document" .
+
+ln:retirement a au:Proposal ;
+    au:proposalId "p:lending-retirements" ;
+    au:surface au:Ingest ;
+    au:intent "Tombstone identifiers dropped in the policy restructure." ;
+    au:verdict au:Admitted .
+
+ln:unassigned a au:Discipline ; rdfs:label "unassigned" .

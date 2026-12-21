@@ -2,6 +2,7 @@ load("@rules_rdf//rdf:dataset.bzl", "rdf_dataset")
 load("@rules_rdf//sparql:defs.bzl", "sparql_query")
 load("//rdf:authoring_gates.bzl", "spec_authoring_gates")
 load("//rdf:gates.bzl", "spec_corpus_gates")
+load("//rdf/report:report.bzl", "spec_claim_report")
 
 package(default_visibility = ["//visibility:public"])
 
@@ -13,7 +14,7 @@ package(default_visibility = ["//visibility:public"])
 #   bazel test  //corpus/scope/...
 #   bazel build //corpus/scope:measure && cat bazel-bin/corpus/scope/measure.tsv
 #
-# Like //corpus/studio, it arrives at R0 with a dark fraction of 100%. A Scope
+# Like //corpus/lending, it arrives at R0 with a dark fraction of 100%. A Scope
 # spec marked `status: implemented`, or a ticked task-list box, is its author's
 # statement and is recorded as such (scs:authoredStatus, scs:authoredChecked).
 # It is not evidence and moves nothing on the ladder.
@@ -38,7 +39,7 @@ package(default_visibility = ["//visibility:public"])
 # dcterms:isReplacedBy. The importer refuses an alias for a live key, an unknown
 # key, a missing decider, or a second successor.
 
-# ⛔ ONE LIST, TWO READERS — see //corpus/studio. //tools/readmodel:
+# ⛔ ONE LIST, TWO READERS — see //corpus/lending. //tools/readmodel:
 # corpus_is_the_corpus_test compares this list against glob(["*.ttl"]).
 SCOPE_CORPUS = [
     "corpus.ttl",
@@ -84,6 +85,19 @@ sparql_query(
     dataset = ":scope",
     query = "//corpus/ampere:queries/frontier.rq",
     out_format = "tsv",
+)
+
+# Per claim: rung, stall, modality, location, lineage, and the gates whose rows
+# name it; per gate: population, violations, status. The same gate queries the
+# suites above run. keys.tsv adds each claim's text_sha256, which is how Scope
+# finds the claim for one of its own bullets (docs/claim-report.md).
+#
+#   bazel build //corpus/scope:claim_report && cat bazel-bin/corpus/scope/claim_report.json
+spec_claim_report(
+    name = "claim_report",
+    dataset = ":scope",
+    srcs = SCOPE_CORPUS,
+    keys = "keys.tsv",
 )
 
 filegroup(

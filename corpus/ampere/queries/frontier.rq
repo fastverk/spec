@@ -6,8 +6,8 @@
 # rationale: "Drives the frontier panel (RFC-002 §8.2), the one authoring surface that stays a declarative table. The load-bearing column is `stalledOn`: ladder-integrity.rq makes an unnamed stall a build failure precisely so that this query can never return a row saying only 'not done'. A stall that names its blocker is rankable and assignable; one that does not is indistinguishable from a claim nobody looked at."
 # ---
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX rfc:  <https://aion.savvi.io/ontology/rfc#>
-PREFIX au:   <https://aion.savvi.io/ontology/authoring#>
+PREFIX rfc:  <https://gnomon.sh/ontology/rfc#>
+PREFIX au:   <https://gnomon.sh/ontology/authoring#>
 
 SELECT ?claim ?rung ?discipline ?stalledOn
 WHERE {

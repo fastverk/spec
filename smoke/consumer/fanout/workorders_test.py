@@ -11,7 +11,7 @@ import json
 import pathlib
 import unittest
 
-FX = "https://aion.savvi.io/fixture/envelope-clean#"
+FX = "https://gnomon.sh/fixture/envelope-clean#"
 
 
 def payload():

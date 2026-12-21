@@ -1,4 +1,4 @@
-# Aion RFC KG — Query Catalog
+# Gnomon RFC KG — Query Catalog
 
 SPARQL queries against the loaded knowledge graph at `http://localhost:3030/rfcs/sparql`.
 

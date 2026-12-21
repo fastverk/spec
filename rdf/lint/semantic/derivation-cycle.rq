@@ -6,7 +6,7 @@
 # inferred: false
 # rationale: "A cycle in the derivation graph means a theorem (transitively) cites itself as a premise. This is unsound — the proof would never terminate at axioms. SPARQL property paths over (:derivedVia/:premise)+ enable detection without a separate graph-walk implementation. Enters at warning during corpus backfill (PR-4+); promotes to error once corpus is clean since cycles are categorically wrong."
 # ---
-PREFIX rfc: <https://aion.savvi.io/ontology/rfc#>
+PREFIX rfc: <https://gnomon.sh/ontology/rfc#>
 
 SELECT DISTINCT ?theorem ?theoremLabel
 WHERE {

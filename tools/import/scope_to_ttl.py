@@ -21,7 +21,7 @@ are context, not obligations, and are not imported.
 ## What it deliberately does NOT do
 
 **It does not guess a rung above R0.** Every claim lands at R0 with a mandatory
-`au:stalledOn`, exactly as `authreq_to_ttl.py` does, because that is the honest
+`au:stalledOn`, because that is the honest
 posture for prose that has just been read in. A Scope spec marked
 `status: implemented` is the author's statement, not evidence; it is recorded
 verbatim on the document and maps to nothing on the ladder.
@@ -81,7 +81,7 @@ then name content no commit contains.
 ## --check
 
 Re-runs the import in memory and exits non-zero if the committed corpus or key
-ledger no longer matches the source. Like `authreq_to_ttl.py --check`, it is not
+ledger no longer matches the source. It is not
 a bazel test: it needs the source checkout.
 
 Usage:
@@ -104,7 +104,7 @@ KEY_PREFIX = "SC-"
 LEDGER_HEADER = "key\tdocument\ttext_sha256\tfirst_seen\n"
 ALIAS_HEADER = "retired_key\tsuccessor_key\tdecided_by\treason"
 
-# Same table, same order, as authreq_to_ttl.py: MUST NOT before MUST.
+# MUST NOT before MUST: the longer, negated pattern must win.
 MODALITY_PATTERNS = [
     (re.compile(r"\b(MUST NOT|must never|may never|never|cannot|must not)\b", re.I), "MUST_NOT"),
     (re.compile(r"\b(MUST|are required to|is required to|requires)\b"), "MUST"),
@@ -426,8 +426,8 @@ def emit(specs, skipped, assigned, retired, tree: str, repo: str, wanted, aliase
 # would produce cross-discipline conflicts that are artifacts of the importer.
 
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix au:   <https://aion.savvi.io/ontology/authoring#> .
-@prefix scs:  <https://aion.savvi.io/corpus/scope#> .
+@prefix au:   <https://gnomon.sh/ontology/authoring#> .
+@prefix scs:  <https://gnomon.sh/corpus/scope#> .
 """]
     for disc in disciplines:
         d.append(f'scs:discipline-{disc} a au:Discipline ; rdfs:label "{esc(disc)}" .')
@@ -455,10 +455,10 @@ def emit(specs, skipped, assigned, retired, tree: str, repo: str, wanted, aliase
 # the text. Retired keys are tombstoned below, never dropped or reused.
 
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix rfc:     <https://aion.savvi.io/ontology/rfc#> .
-@prefix au:      <https://aion.savvi.io/ontology/authoring#> .
+@prefix rfc:     <https://gnomon.sh/ontology/rfc#> .
+@prefix au:      <https://gnomon.sh/ontology/authoring#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix scs:     <https://aion.savvi.io/corpus/scope#> .
+@prefix scs:     <https://gnomon.sh/corpus/scope#> .
 """]
 
     n_unconfirmed = 0

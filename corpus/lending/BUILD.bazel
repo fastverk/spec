@@ -1,0 +1,128 @@
+load("@rules_rdf//rdf:dataset.bzl", "rdf_dataset")
+load("@rules_rdf//sparql:defs.bzl", "sparql_query")
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
+load("//rdf:authoring_gates.bzl", "spec_authoring_gates")
+load("//rdf:gates.bzl", "spec_corpus_gates")
+load("//rdf/readmodel:readmodel.bzl", "spec_readmodel")
+
+package(default_visibility = ["//visibility:public"])
+
+# LENDING — a small, invented public-library lending policy. Eight claims, one
+# tombstoned. See corpus.ttl's header.
+#
+#   bazel test  //corpus/lending/...
+#   bazel build //corpus/lending:measure && cat bazel-bin/corpus/lending/measure.tsv
+#
+# ── What makes this corpus different from //corpus/ampere ────────────────────
+#
+# ampere is authored to exercise the conflict and envelope mechanisms: typed
+# quantities, recorded conflicts, witnesses. This one has none of those. It has
+# the shape an IMPORTED corpus has — prose at R0, the claims whose author marked
+# vocabulary decomposed to R2 (terms.ttl, every term open), and a proposals.ttl
+# materialized from the authoring log — so the routes and gates that only an
+# import exercises (terms, the log round-trip) have something to examine.
+#
+# corpus.ttl and disciplines.ttl are hand-written. The other two are generated:
+#
+#   python3 tools/import/decompose.py --corpus corpus/lending
+#   python3 tools/proposals/materialize.py --log logs/proposals.jsonl \
+#       --evaluations logs/evaluations.jsonl --corpus corpus/lending --project lending
+
+# ⛔ ONE LIST, TWO READERS. The gates load this dataset; `//tools/readmodel:
+# corpus_is_the_corpus_test` compares it against `glob(["*.ttl"])` — everything
+# actually on disk — and fails if they differ. `tools/readmodel/emit_readmodel.py`
+# decides what the corpus IS by listing the directory, so a `.ttl` here that the
+# dataset does not name is a file the console serves and no gate ever ran over.
+LENDING_CORPUS = [
+    "corpus.ttl",
+    "disciplines.ttl",
+    # The named holes, from tools/import/decompose.py.
+    "terms.ttl",
+    # Promoted proposals — what people decided in the console.
+    # tools/proposals/materialize.py regenerates it from the log.
+    "proposals.ttl",
+]
+
+rdf_dataset(
+    name = "lending",
+    srcs = LENDING_CORPUS,
+    in_format = "turtle",
+    # //rdf:authoring_vocab (rfc: + au:), not //rdf:vocab — the authoring gates
+    # key on au: terms and pass VACUOUSLY without them.
+    deps = ["//rdf:authoring_vocab"],
+)
+
+# The structural suite: SHACL conformance plus the consistency invariants.
+spec_corpus_gates(
+    name = "lending_gates",
+    dataset = ":lending",
+)
+
+# The RFC-002 authoring suite. Green means the corpus is COHERENT — every claim
+# names its blocker — not that anything in it is verified.
+spec_authoring_gates(
+    name = "lending_authoring",
+    dataset = ":lending",
+)
+
+# The rung histogram, i.e. the dark fraction.
+sparql_query(
+    name = "measure",
+    dataset = ":lending",
+    query = "//corpus/ampere:queries/ampere-measure.rq",
+    out_format = "tsv",
+)
+
+# Every stalled claim with the blocker it names.
+sparql_query(
+    name = "frontier",
+    dataset = ":lending",
+    query = "//corpus/ampere:queries/frontier.rq",
+    out_format = "tsv",
+)
+
+# What the gates say the corpus is…
+filegroup(
+    name = "corpus_ttl",
+    srcs = LENDING_CORPUS,
+)
+
+# …and what is actually in the directory.
+filegroup(
+    name = "all_ttl",
+    srcs = glob(["*.ttl"]),
+)
+
+exports_files(glob(["*.ttl"]))
+
+# ⛔ THE CORPUS IS GENERATED — asserted, not stated.
+#
+# `proposals.ttl` is produced by tools/proposals/materialize.py from the
+# append-only log. Every gate above runs over it AS COMMITTED, so without this
+# test a hand-edited proposals.ttl — or one generated from a log nobody has —
+# would pass all of them. This re-materializes from //logs and fails if the
+# result differs. Reads only: `--check` compares and returns without writing.
+#
+# ⚠ The `data` list is the load-bearing part. Under `bazel test` the script sees
+# exactly what is staged here and nothing else.
+sh_test(
+    name = "proposals_ttl_matches_the_log",
+    size = "small",
+    srcs = ["//tools/proposals:check_materialized.sh"],
+    args = ["lending"],
+    data = [
+        "proposals.ttl",
+        "//logs:evaluations.jsonl",
+        "//logs:proposals.jsonl",
+        "//tools/proposals:materialize.py",
+    ],
+)
+
+# The same eight questions under the engine of record — see the note on
+# //corpus/ampere:readmodel.
+spec_readmodel(
+    name = "readmodel",
+    srcs = LENDING_CORPUS,
+    dataset = ":lending",
+    project = "lending",
+)

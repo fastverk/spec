@@ -11,9 +11,9 @@
 # objects/values across different RFCs. Often legitimate (one entity has
 # multiple aspects across the spec) but sometimes surfaces real divergence.
 
-PREFIX c:    <https://aion.savvi.io/ontology/claims#>
-PREFIX d:    <https://aion.savvi.io/ontology/domain#>
-PREFIX rfc:  <https://aion.savvi.io/ontology/rfc#>
+PREFIX c:    <https://gnomon.sh/ontology/claims#>
+PREFIX d:    <https://gnomon.sh/ontology/domain#>
+PREFIX rfc:  <https://gnomon.sh/ontology/rfc#>
 
 SELECT ?subjectFqn ?predicate
        (COUNT(DISTINCT ?val) AS ?distinctValues)

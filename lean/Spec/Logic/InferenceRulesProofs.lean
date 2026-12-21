@@ -1,5 +1,5 @@
 /-
-Aion.Logic.InferenceRulesProofs — soundness proofs for the inference
+Gnomon.Logic.InferenceRulesProofs — soundness proofs for the inference
 rules declared in kg/turtle/inference-rules.ttl.
 
 Every rule named in the TTL catalog must have a corresponding

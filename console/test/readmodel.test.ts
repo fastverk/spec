@@ -119,7 +119,7 @@ describe("ingest, over a corpus from outside this repository", () => {
   it("⚠ an EMPTY route is fine — a corpus with no terms is a real corpus", () => {
     // The fixture has zero terms and zero envelopes. Refusing empties would
     // refuse every corpus on its first day, which is the honest-import posture
-    // Studio arrived in.
+    // an imported corpus arrives in.
     const model = ingest(foreign());
     expect(model.rowsOf("terms")).toEqual([]);
     expect(model.rowsOf("envelopes")).toEqual([]);

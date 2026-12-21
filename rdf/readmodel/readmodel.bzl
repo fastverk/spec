@@ -25,7 +25,7 @@ read a target's providers. It feeds the `corpus_version` digest, so a caller who
 lists fewer files than the dataset contains gets a read point that does not
 describe what was queried. Passing exactly the dataset's own srcs is a
 requirement, not a convention. Keep them in one list (`AMPERE_CORPUS`,
-`STUDIO_CORPUS`) and pass that list to both.
+`LENDING_CORPUS`) and pass that list to both.
 
 ⚠ The dataset's deps must include `@spec//rdf:authoring_vocab`, the same rule as
 the gate suites: without the `au:` terms every pattern silently matches nothing

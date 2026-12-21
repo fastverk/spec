@@ -1,0 +1,10 @@
+# disciplines.ttl — the LENDING fixture's disciplines. Hand-written, like
+# corpus.ttl; see the note there.
+
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix au:   <https://gnomon.sh/ontology/authoring#> .
+@prefix ln:   <https://gnomon.sh/corpus/lending#> .
+
+ln:circulation a au:Discipline ; rdfs:label "circulation" .
+ln:fines a au:Discipline ; rdfs:label "fines and blocks" .
+ln:holds a au:Discipline ; rdfs:label "holds and renewals" .

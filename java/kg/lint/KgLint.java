@@ -15,7 +15,7 @@ import org.apache.jena.query.Dataset;
 import kg.Loader;
 
 /**
- * Aion KG semantic linter.
+ * Gnomon KG semantic linter.
  *
  *   kg_lint run [--check c1,c2,...] [--severity error|warning|all] [--json]
  *   kg_lint list [--json]
@@ -307,7 +307,7 @@ public final class KgLint {
 
     private static void usage() {
         System.err.println("""
-            kg_lint — Aion KG semantic linter
+            kg_lint — Gnomon KG semantic linter
 
             usage: kg_lint [--json] [--kg-root PATH] <subcommand> [args...]
 

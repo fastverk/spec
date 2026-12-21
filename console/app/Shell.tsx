@@ -23,7 +23,7 @@ import { MONO } from "./theme";
 // This was Write / Requirements / Grounding — three places, organised by what
 // you were doing. So one word lived in three of them with three shapes, the
 // sentence that needed a term was in a different pane from the term, and
-// `sponsor:edit` — one decision that unblocks eleven claims — had no address you
+// `hold:place` — one decision that unblocks eleven claims — had no address you
 // could send anyone.
 //
 // A requirement and a term are THINGS. Each has a URL, a status in one shared

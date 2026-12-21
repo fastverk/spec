@@ -5,8 +5,8 @@
 # tier: 3
 # rationale: "The negative control (envelope-clean.ttl returning zero rows from every gate) proves the gates do not false-positive. It cannot prove they detect anything at all — a gate that always returns zero passes it trivially. This is the positive control, in the same zero-row idiom the rest of the suite uses: run each gate's body over the planted fixture, count, and emit a row if the count is not the expected one. Written as counted assertions rather than an emit_diff_test against a golden TSV so it carries no dependency on the SPARQL engine's TSV serialization. Expected counts are one row per DEFECT, not per subject, which is why two exceed the number of defect kinds: bad-unprovenanced carries both UNPROVENANCED-RUNG and UNNAMED-STALL, and conflict-unwitnessed carries UNWITNESSED, UNOWNED and UNRESOLVED. If you change a gate's body, this file must change with it — that coupling is the point. tier-rung-coherence = 1: the one Derivational-below-R4 claim; the clean fixture's three legal tier/rung pairs must stay silent."
 # ---
-PREFIX rfc: <https://aion.savvi.io/ontology/rfc#>
-PREFIX au:  <https://aion.savvi.io/ontology/authoring#>
+PREFIX rfc: <https://gnomon.sh/ontology/rfc#>
+PREFIX au:  <https://gnomon.sh/ontology/authoring#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
 SELECT ?check ?expected ?actual

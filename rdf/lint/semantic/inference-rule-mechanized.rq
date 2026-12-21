@@ -4,9 +4,9 @@
 # severity: error
 # tier: 4
 # inferred: false
-# rationale: "Each inference rule must have a Lean theorem in lean/Aion/Logic/InferenceRulesProofs.lean proving it sound under the model in Core.lean. The :mechanizedAs predicate names that theorem so kg_metrics can report mechanization coverage. The actual obligation is enforced structurally by the lean_test target — adding a rule without supplying a proof breaks the build via the generated InferenceRulesGenerated.lean #check references. This SPARQL check exists for visibility (which rules are mechanized?) and as a single source of truth for the cross-reference; promotes from warning to error once the cross-reference is mandatory."
+# rationale: "Each inference rule must have a Lean theorem in lean/Gnomon/Logic/InferenceRulesProofs.lean proving it sound under the model in Core.lean. The :mechanizedAs predicate names that theorem so kg_metrics can report mechanization coverage. The actual obligation is enforced structurally by the lean_test target — adding a rule without supplying a proof breaks the build via the generated InferenceRulesGenerated.lean #check references. This SPARQL check exists for visibility (which rules are mechanized?) and as a single source of truth for the cross-reference; promotes from warning to error once the cross-reference is mandatory."
 # ---
-PREFIX rfc: <https://aion.savvi.io/ontology/rfc#>
+PREFIX rfc: <https://gnomon.sh/ontology/rfc#>
 
 SELECT ?rule ?label
 WHERE {

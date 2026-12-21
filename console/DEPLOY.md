@@ -176,7 +176,7 @@ Set these for **Production** and **Preview**:
 | `GOOGLE_CLIENT_ID` | from step 2 |
 | `GOOGLE_CLIENT_SECRET` | from step 2 |
 | `GOOGLE_REDIRECT_URI` | `https://<your-domain>/api/auth/callback` |
-| `GOOGLE_ALLOWED_DOMAIN` | `savvifi.com` |
+| `GOOGLE_ALLOWED_DOMAIN` | `example.org` |
 | `SPEC_READMODEL_DIR` | *(unset — this repository's corpus)*. A per-consumer deployment sets it; see `docs/consumer-onboarding.md` |
 | `SESSION_SECRET` | `openssl rand -hex 32` |
 
@@ -216,8 +216,8 @@ a route, because a route that mints is a route that can be asked to:
 cd console
 vercel env pull .env.production.local --environment production     # or paste the secret
 SPEC_MACHINE_TOKEN_SECRET="$(grep '^SPEC_MACHINE_TOKEN_SECRET=' .env.production.local | cut -d= -f2- | tr -d '"')" \
-  node tools/mint-machine-token.mjs --implementation studio-nextjs --days 90
-# stderr: {"sub":"machine:studio-nextjs","jti":"…","exp":…,"expires":"…"}   ← RECORD THE jti
+  node tools/mint-machine-token.mjs --implementation lending-web --days 90
+# stderr: {"sub":"machine:lending-web","jti":"…","exp":…,"expires":"…"}   ← RECORD THE jti
 # stdout: the token                                                          ← the consumer's secret
 ```
 
@@ -240,8 +240,8 @@ placeholder, because the log is permanent:
 ```sh
 curl -sS -X POST https://<your-domain>/api/evaluation \
   -H "authorization: Bearer $SPEC_EVALUATION_TOKEN" -H 'content-type: application/json' \
-  -d '{"claim":"auth-24","implementation":"studio-nextjs","outcome":"Examined","population":1412,"project":"studio","query_fingerprint":"sha256:b05e76b22a0cc44b"}'
-# 202 {"recorded":true,…,"author":"machine:studio-nextjs"}
+  -d '{"claim":"lend-2","implementation":"lending-web","outcome":"Examined","population":1412,"project":"lending","query_fingerprint":"sha256:8e4080fe0ffaaaf0"}'
+# 202 {"recorded":true,…,"author":"machine:lending-web"}
 
 curl -sS -X POST https://<your-domain>/api/proposal/op \
   -H "authorization: Bearer $SPEC_EVALUATION_TOKEN" -H 'content-type: application/json' \
@@ -290,26 +290,26 @@ not reach the deployment and the console is read-only — it will say so in ever
 pane rather than letting the buttons appear to work.
 
 Then open the site. You should be redirected to `/signin`, sign in with a
-`savvifi.com` account, and land on Overview.
+`example.org` account, and land on Overview.
 
 ### What to try
 
-1. **Overview** — 69 requirements for Studio, 60 terms, 0 pinned down.
-2. **Requirements** → search `auth-24` → open it. Two terms, neither pinned down.
+1. **Overview** — 8 requirements for lending (one a tombstone), 9 terms, 0 pinned down.
+2. **Requirements** → search `lend-2` → open it. Two terms, neither pinned down.
 3. Record the finding the console exists for:
 
 ```sh
 curl -X POST https://<your-domain>/api/evaluation \
   -H 'content-type: application/json' -b 'spec_session=<your cookie>' \
-  -d '{"claim":"auth-24","implementation":"studio-nextjs","outcome":"Passes","population":0}'
+  -d '{"claim":"lend-2","implementation":"lending-web","outcome":"Passes","population":0}'
 # 422 — examined 0 records but reports Passes. An invariant that examined nothing
 #       succeeds trivially; record it as Vacuous, which is what it is
 ```
 
-Change `Passes` to `Vacuous` and it is accepted. Reload AUTH-24 and it reads
+Change `Passes` to `Vacuous` and it is accepted. Reload LEND-2 and it reads
 **Examines nothing**.
 
-4. **Grounding** → pick `deploy:*` → record a reading. It goes pending under your
+4. **Grounding** → pick `renew:*` → record a reading. It goes pending under your
    name, against the read point in the sidebar.
 5. **Proposals** → your decision, waiting to be adopted.
 
@@ -324,7 +324,7 @@ generating steps, and it is the same script `promote.yml` runs:
 ```sh
 NEON_EXPORT_URL='postgres://spec_export:…' tools/proposals/promote.sh
 #   → logs/proposals.jsonl, logs/evaluations.jsonl   (pinned: WHERE seq <= the max seen at start)
-#   → corpus/studio/proposals.ttl                      (materialize.py)
+#   → corpus/lending/proposals.ttl                     (materialize.py)
 #   → services/spec/readmodel/*.json                   (emit_readmodel.py)
 bazel test //corpus/... //rdf/... //conformance/...
 ```
@@ -335,7 +335,7 @@ regenerated payloads, a new `corpus_version` — is the reviewable step between
 redeploying is what advances the read point the console serves.
 
 Commit `logs/*.jsonl` alongside the regenerated TTL and payloads.
-`//corpus/studio:proposals_ttl_matches_the_log` re-materializes from the
+`//corpus/lending:proposals_ttl_matches_the_log` re-materializes from the
 committed log and fails if the TTL does not match, so the two cannot drift apart
 — and a promotion that forgets the log is caught rather than merged.
 

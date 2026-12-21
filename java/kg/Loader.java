@@ -29,11 +29,11 @@ public final class Loader {
 
     /** Classpath resource path of the framework rfc: vocabulary, bundled in
      *  this spec jar (see java/BUILD.bazel resources). */
-    private static final String RFC_VOCAB_RESOURCE = "/ontology/aion-rfc.ttl";
+    private static final String RFC_VOCAB_RESOURCE = "/ontology/gnomon-rfc.ttl";
 
     /**
      * Load the framework rfc: vocabulary (a classpath resource shipped with
-     * spec) plus the consumer's domain TBox (aion-domain / aion-claims)
+     * spec) plus the consumer's domain TBox (gnomon-domain / gnomon-claims)
      * and every TTL under turtle/, turtle-domain/, turtle-claims/ from kgRoot,
      * into one in-memory Dataset. Files are read in sorted order so blank-node
      * IDs are deterministic across runs.
@@ -41,7 +41,7 @@ public final class Loader {
     /**
      * Read the framework rfc: vocabulary — a classpath resource shipped with
      * spec — into {@code model}. Tools that build their own corpus model
-     * (e.g. KgReasoner) call this instead of path-reading ontology/aion-rfc.ttl.
+     * (e.g. KgReasoner) call this instead of path-reading ontology/gnomon-rfc.ttl.
      */
     public static void loadFrameworkVocab(Model model) throws IOException {
         try (InputStream in = Loader.class.getResourceAsStream(RFC_VOCAB_RESOURCE)) {
@@ -60,8 +60,8 @@ public final class Loader {
         // the consumer's kg-root.
         loadFrameworkVocab(model);
         for (Path p : List.of(
-                kgRoot.resolve("ontology/aion-domain.ttl"),
-                kgRoot.resolve("ontology/aion-claims.ttl"))) {
+                kgRoot.resolve("ontology/gnomon-domain.ttl"),
+                kgRoot.resolve("ontology/gnomon-claims.ttl"))) {
             if (Files.isRegularFile(p)) RDFDataMgr.read(model, p.toUri().toString());
         }
         for (String dir : List.of("turtle", "turtle-domain", "turtle-claims")) {
@@ -87,7 +87,7 @@ public final class Loader {
      * Markdown generators that emit per-RFC views deliberately use
      * {@link #loadDataset(Path)} instead so they see only authored
      * deps; transitive closures are computed downstream by the Lean
-     * inference engine (Aion.Logic.Inference).
+     * inference engine (Gnomon.Logic.Inference).
      */
     public static Dataset loadDatasetWithInferred(Path kgRoot) throws IOException {
         Dataset ds = loadDataset(kgRoot);

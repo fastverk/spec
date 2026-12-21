@@ -5,8 +5,8 @@
 # tier: 3
 # rationale: "Admitting a conflict as a first-class object instead of rejecting the write is only defensible if admitted conflicts cannot rot. Four ways they rot, all checked here. UNWITNESSED: a conflict without au:witness is an accusation, not a finding, and cannot be reviewed. UNOWNED: a cross-discipline conflict with no au:owner has no addressee, and unaddressed cross-discipline conflicts are exactly the ones that survive for years. UNRESOLVED: reported so the count is visible; a standing au:Escalate resolution is a legitimate terminal state and clears this. EXPIRED-WAIVER: an au:Exempt resolution past its au:expires is treated as unresolved again, which is the entire point of making au:expires mandatory — an unbounded waiver is indistinguishable from having silently dropped the requirement."
 # ---
-PREFIX rfc:  <https://aion.savvi.io/ontology/rfc#>
-PREFIX au:   <https://aion.savvi.io/ontology/authoring#>
+PREFIX rfc:  <https://gnomon.sh/ontology/rfc#>
+PREFIX au:   <https://gnomon.sh/ontology/authoring#>
 PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
 
 SELECT DISTINCT ?conflict ?defect ?detail

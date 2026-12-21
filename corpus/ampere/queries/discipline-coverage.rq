@@ -6,8 +6,8 @@
 # rationale: "Drives the atlas panel's discipline lattice (RFC-002 §8.2). The `typed` column is the leading indicator for conflict detection: a discipline whose claims do not constrain a declared au:Quantity cannot participate in empty-envelope detection at all, so a low typed/claims ratio means that discipline's conflicts are invisible rather than absent. The `dark` column is what an agent fleet may not bind against."
 # ---
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX rfc:  <https://aion.savvi.io/ontology/rfc#>
-PREFIX au:   <https://aion.savvi.io/ontology/authoring#>
+PREFIX rfc:  <https://gnomon.sh/ontology/rfc#>
+PREFIX au:   <https://gnomon.sh/ontology/authoring#>
 
 SELECT ?discipline
        (COUNT(DISTINCT ?claim) AS ?claims)

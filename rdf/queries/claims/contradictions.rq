@@ -11,9 +11,9 @@
 # as contradictory via :contradicts. Should usually be empty; non-empty
 # rows are agent-flagged spec inconsistencies that warrant review.
 
-PREFIX c:    <https://aion.savvi.io/ontology/claims#>
-PREFIX d:    <https://aion.savvi.io/ontology/domain#>
-PREFIX rfc:  <https://aion.savvi.io/ontology/rfc#>
+PREFIX c:    <https://gnomon.sh/ontology/claims#>
+PREFIX d:    <https://gnomon.sh/ontology/domain#>
+PREFIX rfc:  <https://gnomon.sh/ontology/rfc#>
 
 SELECT ?aRfc ?aText ?bRfc ?bText WHERE {
   ?a c:contradicts ?b ;

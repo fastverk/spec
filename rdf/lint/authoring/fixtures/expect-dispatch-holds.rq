@@ -5,7 +5,7 @@
 # tier: 3
 # rationale: "Same posture as expect-detections.rq: a negative control alone cannot prove the query detects anything, and dispatch-hold.rq's ESCALATED branch is precisely the rule that existed in prose only ('hold affected work orders') with nothing exercising it. One counted assertion per liveness branch, one for the total (guards double-counting a conflict that matches two branches), and one asserting the released outcomes (au:Narrow, au:Refute) contribute nothing — the direction that fails if someone 'simplifies' the query to any-blocksWorkOrder-is-held, which would hold wo-041 and wo-042 forever on ampere's adjudicated conflicts. The branch bodies are inlined, so if dispatch-hold.rq's body changes this file must change with it; that coupling is the point."
 # ---
-PREFIX au:  <https://aion.savvi.io/ontology/authoring#>
+PREFIX au:  <https://gnomon.sh/ontology/authoring#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
 SELECT ?check ?expected ?actual

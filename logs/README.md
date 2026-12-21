@@ -11,7 +11,7 @@ a hand-edited one passed every gate in the repo, which made invariant ⑥ ("the
 corpus is generated — edit by re-running a tool or making a proposal") false in
 practice.
 
-`//corpus/studio:proposals_ttl_matches_the_log` closes that. It re-materializes
+`//corpus/lending:proposals_ttl_matches_the_log` closes that. It re-materializes
 from these files and fails if the result differs from what is committed.
 
 Three other things follow from committing them, and the second is the one that
@@ -51,14 +51,14 @@ CHECK stops the two from disagreeing.
 
 ```sh
 python3 tools/proposals/replay.py --list
-python3 tools/proposals/replay.py --address sha256:… --project studio \
-    --corpus corpus/studio --check
+python3 tools/proposals/replay.py --address sha256:… --project lending \
+    --corpus corpus/lending --check
 ```
 
 `--check` re-materializes the log PREFIX ending at that record and compares it
 byte for byte with the committed TTL — RFC-002 §12's P1 gate. Replaying the last
 record must reproduce `corpus/<project>/proposals.ttl` exactly, which is what
-`//corpus/studio:proposals_ttl_matches_the_log` asserts by a different route;
+`//corpus/lending:proposals_ttl_matches_the_log` asserts by a different route;
 replaying an earlier one reproduces the corpus as it stood after that proposal,
 which is not committed anywhere and is the point.
 

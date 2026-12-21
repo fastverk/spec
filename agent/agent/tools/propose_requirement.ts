@@ -30,7 +30,7 @@ export default defineTool({
   inputSchema: z.object({
     subject: z
       .string()
-      .regex(/^[a-z][a-z0-9-]*$/, "lowercase id, e.g. `auth-70`")
+      .regex(/^[a-z][a-z0-9-]*$/, "lowercase id, e.g. `lend-70`")
       .describe("The requirement id. Must not already exist."),
     text: z
       .string()
@@ -41,7 +41,7 @@ export default defineTool({
       ),
     discipline: z.string().describe("An existing discipline from the corpus."),
     modality: z.enum(["MUST", "MUST_NOT", "SHOULD", "SHOULD_NOT", "MAY"]).default("MUST"),
-    project: z.string().describe("The project this claim belongs to, e.g. `studio`."),
+    project: z.string().describe("The project this claim belongs to, e.g. `lending`."),
   }),
   async execute(input) {
     const o = await overlay();

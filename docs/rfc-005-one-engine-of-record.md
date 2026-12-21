@@ -102,7 +102,7 @@ why every install here is pinned. `bazel run --repo_env=JAVA_HOME=<jdk>
 The real cost: `gate_cli` cannot reuse `Loader.loadDataset` and loads its own.
 The alternative — moving all 14 `java_library` targets to 5.2.0 — is the better
 end state and is deliberately not attempted here, because it touches
-`maven_install.json` and every consumer of those libraries in Aion.
+`maven_install.json` and every consumer of those libraries in Gnomon.
 
 **③ The rdflib path is retired, not reconciled.** RFC-004 §7 already says the fix
 is "retiring the rdflib *query*, not adding a third engine." Nothing in this RFC
@@ -162,8 +162,8 @@ on the path an agent asks about.
 ## 4. `EXAMINED_NOTHING`, and why the count is derived rather than written
 
 A zero-row gate over an empty candidate set returns zero rows and reads as PASS.
-`envelope_unrecorded`'s candidate set is `?quantity a au:Quantity`; Studio's
-corpus has **zero** such nodes. That gate is green today having examined nothing.
+`envelope_unrecorded`'s candidate set is `?quantity a au:Quantity`; an imported
+prose corpus has **zero** such nodes. That gate is green today having examined nothing.
 
 A human skims past that. A model reports it as validation. So `GateStatus` is
 three-valued — `PASSED | FAILED | EXAMINED_NOTHING` — with an `examined` count
@@ -180,7 +180,7 @@ through ARQ's AST: clear `HAVING`, project `SELECT *`, count solutions. The
 argument was that a transform of the parsed query cannot describe a WHERE clause
 the gate does not have, while a hand-written sibling can.
 
-**That was implemented, run against Studio's corpus, and is wrong for most gates
+**That was implemented, run against an imported corpus, and is wrong for most gates
 here.** It is recorded rather than quietly deleted, because the failure is the
 useful part.
 
@@ -228,7 +228,7 @@ judged". It is not a denominator and nothing should divide by it.
   overlap is partial and reconciling it is its own piece of work. This RFC says
   only which one answers when they disagree, and forbids the *new* surface from
   adding a third opinion.
-- **It does not retire `GateHarness`.** It is reachable from Aion, which is
+- **It does not retire `GateHarness`.** It is reachable from Gnomon, which is
   outside this repo's control.
 - **It does not move spec to Jena 5.2.0.** Named in ②, deliberately deferred.
 

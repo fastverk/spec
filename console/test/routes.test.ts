@@ -47,7 +47,7 @@ afterEach(() => {
   rmSync(dir, { recursive: true, force: true });
 });
 
-const mint = (implementation = "studio-nextjs") =>
+const mint = (implementation = "lending-web") =>
   mintMachineToken({ implementation, ttlSeconds: 3600, secret: key(MACHINE) });
 
 const post = (
@@ -67,12 +67,12 @@ const post = (
 const bearer = (token: string) => ({ authorization: `Bearer ${token}` });
 
 const measurement = {
-  claim: "auth-24",
-  implementation: "studio-nextjs",
+  claim: "lend-2",
+  implementation: "lending-web",
   outcome: "Examined",
   population: 1412,
-  project: "studio",
-  query_fingerprint: "sha256:b05e76b22a0cc44b",
+  project: "lending",
+  query_fingerprint: "sha256:8e4080fe0ffaaaf0",
 };
 
 const assertNS = { parent: "corpus:test", op: "assertNS", subject: "s", text: "t", discipline: "d", rung: "R0" };
@@ -91,12 +91,12 @@ describe("POST /api/evaluation with a machine credential", () => {
     expect(res.status).toBe(202);
     const body = await json(res);
     expect(body["recorded"]).toBe(true);
-    expect(body["author"]).toBe("machine:studio-nextjs");
+    expect(body["author"]).toBe("machine:lending-web");
     expect(body["population"]).toBe(1412);
 
     const line = lastLine(evaluationLog());
-    expect(line["author"]).toBe("machine:studio-nextjs");
-    expect(line["query_fingerprint"]).toBe("sha256:b05e76b22a0cc44b");
+    expect(line["author"]).toBe("machine:lending-web");
+    expect(line["query_fingerprint"]).toBe("sha256:8e4080fe0ffaaaf0");
     expect(line["outcome"]).toBe("Examined");
   });
 
@@ -138,7 +138,7 @@ describe("POST /api/evaluation with a machine credential", () => {
       expect((await json(res))["error"]).toBe("E_MACHINE_TOKEN_REJECTED");
     }
     // A token signed with the SESSION secret is not a machine credential.
-    const forged = await mintMachineToken({ implementation: "studio-nextjs", ttlSeconds: 60, secret: key(SESSION) });
+    const forged = await mintMachineToken({ implementation: "lending-web", ttlSeconds: 60, secret: key(SESSION) });
     const res = await post(postEvaluation, "/api/evaluation", measurement, bearer(forged.token));
     expect(res.status).toBe(401);
     expect(existsSync(evaluationLog())).toBe(false);
@@ -161,7 +161,7 @@ describe("POST /api/evaluation with a machine credential", () => {
 
   it("a machine secret equal to the session secret is treated as unconfigured", async () => {
     vi.stubEnv("SPEC_MACHINE_TOKEN_SECRET", SESSION);
-    const { token } = await mintMachineToken({ implementation: "studio-nextjs", ttlSeconds: 60, secret: key(SESSION) });
+    const { token } = await mintMachineToken({ implementation: "lending-web", ttlSeconds: 60, secret: key(SESSION) });
     const res = await post(postEvaluation, "/api/evaluation", measurement, bearer(token));
     expect(res.status).toBe(401);
     expect((await json(res))["error"]).toBe("E_MACHINE_TOKENS_UNCONFIGURED");
@@ -185,7 +185,7 @@ describe("POST /api/evaluation with a machine credential", () => {
   });
 
   it("a credential reports only for the implementation it was issued for: 403", async () => {
-    const { token } = await mint("studio-nextjs");
+    const { token } = await mint("lending-web");
     const res = await post(postEvaluation, "/api/evaluation", { ...measurement, implementation: "ampere" }, bearer(token));
     expect(res.status).toBe(403);
     expect((await json(res))["error"]).toBe("E_IMPLEMENTATION_MISMATCH");

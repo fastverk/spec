@@ -15,7 +15,7 @@
 # This file is gated as part of the //corpus:corpus_standards dataset (so the
 # :references targets resolve against the corpus).
 
-@prefix :     <https://aion.savvi.io/ontology/rfc#> .
+@prefix :     <https://gnomon.sh/ontology/rfc#> .
 @prefix rc:   <https://ratio.dev/corpus/> .
 @prefix rcx:  <https://ratio.dev/corpus/ext#> .
 @prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .

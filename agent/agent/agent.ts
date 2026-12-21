@@ -22,7 +22,7 @@ import { defineAgent, defineDynamic } from "eve";
  *   * The prompt carries a customer's authorization vocabulary — their roles,
  *     their permission names, their org structure. Invariant ① keeps their DATA
  *     out of spec; their MODEL still goes to whoever serves the tokens. Bedrock
- *     keeps that inside an account SAVVI already controls, in a chosen region.
+ *     keeps that inside an account the operator already controls, in a chosen region.
  *   * On Fargate or Lambda a task role signs the request, so there is no API key
  *     in an environment variable and nothing to rotate. That is strictly better
  *     than any key-based path, and it is the same
@@ -80,10 +80,10 @@ const gatewayModel = process.env["SPEC_AGENT_MODEL"]?.trim() ?? "openai/gpt-5.4-
  * The markup assistant.
  *
  * Scoped to one job — proposing which words in a requirement carry weight — for
- * a measured reason. Of the 60 open surfaces in the Studio corpus, 23 are
- * disposable by exact string matching (8 colon-form permission tokens covering
- * 38 rows, 9 schema identifiers, 6 decomposer artefacts a person clears), and a
- * model adds nothing to an exact match over an author's own backticks. What is
+ * a measured reason. In an imported corpus, a large share of the open surfaces
+ * are disposable by exact string matching (colon-form permission tokens, schema
+ * identifiers, decomposer artefacts a person clears), and a model adds nothing
+ * to an exact match over an author's own backticks. What is
  * left is judgement: which of three plausible readings of `public` the business
  * actually means, and which noun inside a bolded clause is the term.
  *

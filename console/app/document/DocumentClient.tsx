@@ -53,7 +53,7 @@ export function DocumentClient({ corpusReqs }: { corpusReqs: Row[] }) {
           {project.toUpperCase()} · GENERATED FROM {mine.length} REQUIREMENTS · {enforced} ENFORCED
         </Typography>
         {/* ⛔ `enforced` counts only a real verdict over a NON-EMPTY population.
-            A document that counted measurements instead would report AUTH-24 as
+            A document that counted measurements instead would report LEND-2 as
             enforced off a check that examined nothing. */}
         <Divider sx={{ my: 2.5 }} />
 

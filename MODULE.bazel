@@ -1,14 +1,14 @@
 """spec — shared substrate for Lean-grounded specification projects.
 
 First content: the generic Jena/RDF corpus toolkit extracted from the
-Aion repo (kg.Loader / AionPaths / Writer / GateHarness + Gates, the
+Gnomon repo (kg.Loader / GnomonPaths / Writer / GateHarness + Gates, the
 kg.edit write-ops mutation primitive, and the kg.reasoner.llm adapter
-SPI). Consumed by Aion (the corpus gates, lint, reasoner, lean tooling)
+SPI). Consumed by Gnomon (the corpus gates, lint, reasoner, lean tooling)
 and by mycelium (the kg_research design-spike orchestrator) so there is
 one copy instead of duplicated trees.
 
 Future scope (per narrative/rules-spec-kg-retirement-sequencing.md in the
-Aion repo): the lean_emit pipelines, the graph-integrity gate macros, and
+Gnomon repo): the lean_emit pipelines, the graph-integrity gate macros, and
 the narrative-site builder land here too as the kg retirement completes.
 
 ## The framework / product split (0.7.0)
@@ -23,13 +23,13 @@ Only the framework deps are non-dev. Everything the product needs is
 resolves five modules, not sixteen, and spec's own build is unaffected because
 dev deps still apply when spec is the root.
 
-This is not hypothetical tidiness. Aion pinned itself back to 0.5.2 and said
+This is not hypothetical tidiness. Gnomon pinned itself back to 0.5.2 and said
 why in its own MODULE.bazel:
 
     0.5.2 is a PURE RENAME of 0.5.1 — identical deps — whereas 0.6.x adds a
     Rust console plugin and a LaTeX paper, pulling rules_tectonic,
     meridian_web and rules_fastverk_plugin into every consumer's module graph
-    for capabilities aion does not use.
+    for capabilities gnomon does not use.
 
 That was a correct reading of 0.6.x, and it made the framework unadoptable by
 the one repo with 1,313 normative statements in it. 0.7.0 is the answer, and
@@ -53,7 +53,7 @@ bazel_dep(name = "rules_java", version = "8.6.1")
 bazel_dep(name = "rules_jvm_external", version = "6.5")
 
 # Jena (embedded SPARQL/RDF), slf4j backend, and directories (platform
-# cache paths for the LLM-response cache). Coordinates mirror Aion +
+# cache paths for the LLM-response cache). Coordinates mirror Gnomon +
 # mycelium so the lifted sources build unchanged.
 maven = use_extension("@rules_jvm_external//:extensions.bzl", "maven")
 
@@ -100,7 +100,7 @@ maven.install(
     # Java Runtime" — which is why `fastverk/build` was red on main and #16/#17
     # were both merged through it (issue #19). Replaying the lockfile needs no
     # JDK at fetch time. It also makes the maven graph reproducible, which the
-    # comment above depends on: coordinates that "mirror Aion + mycelium" cannot
+    # comment above depends on: coordinates that "mirror Gnomon + mycelium" cannot
     # drift out from under that claim if they are pinned.
     #
     # The repo is named `spec_maven`, not the default `maven`, and that is
@@ -122,11 +122,11 @@ maven.install(
 use_repo(maven, "spec_maven")
 
 # Lean toolchain — backs the generic spec-framework modules under lean/
-# (Aion.Spec.{Universe,Predicates,Kernel,Axioms}, Aion.Corpus.Schema,
-# Aion.Emit.{TtlEmit,MdEmit}), lifted from the Aion repo. These import
+# (Gnomon.Spec.{Universe,Predicates,Kernel,Axioms}, Gnomon.Corpus.Schema,
+# Gnomon.Emit.{TtlEmit,MdEmit}), lifted from the Gnomon repo. These import
 # nothing external (pure Lean 4 core), so the lake workspace declares no
-# requires. Toolchain version matches Aion's (v4.30.0-rc2) so the modules
-# compile identically whether built here or as srcs in an Aion lean_test.
+# requires. Toolchain version matches Gnomon's (v4.30.0-rc2) so the modules
+# compile identically whether built here or as srcs in an Gnomon lean_test.
 # 0.3.6 ships the dep-free-lake-workspace relaxation this repo's empty
 # `require` list needs.
 bazel_dep(name = "rules_lean", version = "0.7.2")
@@ -243,11 +243,11 @@ bazel_dep(name = "rules_graphviz", version = "0.2.0", dev_dependency = True)
 #
 # Every dep from here down is `dev_dependency = True`: the plugin is a PRODUCT
 # built in this repo, not part of the framework surface. bzlmod does not
-# propagate a dependency's dev deps, so Aion and mycelium resolve none of them,
+# propagate a dependency's dev deps, so Gnomon and mycelium resolve none of them,
 # while spec's own build is unaffected (dev deps apply when spec is root).
 #
 # This block used to carry the note "these deps enlarge the module graph for
-# spec's consumers (Aion, mycelium)" — accurate, and it cost the framework its
+# spec's consumers (Gnomon, mycelium)" — accurate, and it cost the framework its
 # biggest consumer. See the module docstring.
 # ── Hermetic C++ (zig cc) ─────────────────────────────────────────────────────
 # services/spec compiles protoc/upb FROM SOURCE in the exec config (it has

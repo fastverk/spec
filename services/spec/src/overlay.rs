@@ -518,13 +518,13 @@ mod tests {
     #[test]
     fn a_bound_term_stops_reading_as_open() {
         let p = pending_from("bind", &[log_line(json!([
-            { "op": "bindTerm", "term": "deploy:*", "definition": "team_memberships.role='deployer'", "project": "studio" }
+            { "op": "bindTerm", "term": "renew:*", "definition": "patrons.card_status='active'", "project": "lending" }
         ]))]);
-        let mut rows = vec![json!({ "project": "studio", "surface": "deploy:*", "open": true })];
+        let mut rows = vec![json!({ "project": "lending", "surface": "renew:*", "open": true })];
         p.apply_terms(&mut rows);
         assert_eq!(rows[0]["open"], json!(false));
         assert_eq!(rows[0]["pending"], json!(true), "and it must say it is only PROPOSED");
-        assert_eq!(rows[0]["bound_to"], json!("team_memberships.role='deployer'"));
+        assert_eq!(rows[0]["bound_to"], json!("patrons.card_status='active'"));
     }
 
     /// ⛔ A term bound in one project must not silently bind in another. `public`
@@ -532,10 +532,10 @@ mod tests {
     #[test]
     fn a_binding_does_not_leak_across_projects() {
         let p = pending_from("scope", &[log_line(json!([
-            { "op": "bindTerm", "term": "public", "definition": "x", "project": "studio" }
+            { "op": "bindTerm", "term": "public", "definition": "x", "project": "lending" }
         ]))]);
         let mut rows = vec![
-            json!({ "project": "studio", "surface": "public", "open": true }),
+            json!({ "project": "lending", "surface": "public", "open": true }),
             json!({ "project": "ampere", "surface": "public", "open": true }),
         ];
         p.apply_terms(&mut rows);
@@ -546,10 +546,10 @@ mod tests {
     #[test]
     fn the_last_write_wins_and_amendments_reach_the_row() {
         let p = pending_from("amend", &[
-            log_line(json!([{ "op": "amendNS", "subject": "auth-24", "text": "first" }])),
-            log_line(json!([{ "op": "amendNS", "subject": "auth-24", "text": "second" }])),
+            log_line(json!([{ "op": "amendNS", "subject": "lend-2", "text": "first" }])),
+            log_line(json!([{ "op": "amendNS", "subject": "lend-2", "text": "second" }])),
         ]);
-        let mut rows = vec![json!({ "requirement_id": "auth-24", "predicate": "original" })];
+        let mut rows = vec![json!({ "requirement_id": "lend-2", "predicate": "original" })];
         p.apply_requirements(&mut rows);
         assert_eq!(rows[0]["predicate"], json!("second"));
         assert_eq!(rows[0]["pending"], json!(true));
@@ -559,14 +559,14 @@ mod tests {
     #[test]
     fn an_asserted_claim_never_duplicates_an_existing_id() {
         let p = pending_from("assert", &[log_line(json!([
-            { "op": "assertNS", "subject": "auth-24", "text": "shadow", "discipline": "d", "rung": "R0" },
-            { "op": "assertNS", "subject": "auth-99", "text": "brand new", "discipline": "d", "rung": "R0" }
+            { "op": "assertNS", "subject": "lend-2", "text": "shadow", "discipline": "d", "rung": "R0" },
+            { "op": "assertNS", "subject": "lend-99", "text": "brand new", "discipline": "d", "rung": "R0" }
         ]))]);
-        let mut rows = vec![json!({ "requirement_id": "auth-24", "predicate": "original" })];
+        let mut rows = vec![json!({ "requirement_id": "lend-2", "predicate": "original" })];
         p.apply_requirements(&mut rows);
-        assert_eq!(rows.len(), 2, "one new row, and no shadow of auth-24");
+        assert_eq!(rows.len(), 2, "one new row, and no shadow of lend-2");
         assert_eq!(rows[0]["predicate"], json!("original"));
-        assert_eq!(rows[1]["requirement_id"], json!("auth-99"));
+        assert_eq!(rows[1]["requirement_id"], json!("lend-99"));
     }
 
     /// ⛔ Once a proposal is promoted into the corpus it must stop reading as
@@ -575,15 +575,15 @@ mod tests {
     #[test]
     fn an_adopted_binding_is_no_longer_pending() {
         let p = pending_from("adopted", &[log_line(json!([
-            { "op": "bindTerm", "term": "deploy:*", "definition": "role='deployer'", "project": "studio" }
+            { "op": "bindTerm", "term": "renew:*", "definition": "card_status='active'", "project": "lending" }
         ]))]);
         // The corpus already carries exactly this binding.
         let mut rows = vec![json!({
-            "project": "studio", "surface": "deploy:*",
-            "open": false, "bound_to": "role='deployer'"
+            "project": "lending", "surface": "renew:*",
+            "open": false, "bound_to": "card_status='active'"
         })];
         p.apply_terms(&mut rows);
-        assert_eq!(rows[0]["bound_to"], json!("role='deployer'"));
+        assert_eq!(rows[0]["bound_to"], json!("card_status='active'"));
         assert!(rows[0].get("pending").is_none(), "adopted, so not pending: {:?}", rows[0]);
     }
 
@@ -591,12 +591,12 @@ mod tests {
     #[test]
     fn an_adopted_proposal_is_not_reported_as_waiting() {
         let p = pending_from("rows", &[log_line(json!([
-            { "op": "bindTerm", "term": "deploy:*", "definition": "role='deployer'", "project": "studio" },
-            { "op": "bindTerm", "term": "public",   "definition": "sponsors.visibility='public'", "project": "studio" }
+            { "op": "bindTerm", "term": "renew:*", "definition": "card_status='active'", "project": "lending" },
+            { "op": "bindTerm", "term": "public",   "definition": "items.visibility='public'", "project": "lending" }
         ]))]);
         // The corpus carries the first binding and not the second.
         let terms = vec![
-            json!({ "surface": "deploy:*", "bound_to": "role='deployer'" }),
+            json!({ "surface": "renew:*", "bound_to": "card_status='active'" }),
             json!({ "surface": "public", "bound_to": "" }),
         ];
         let rows = p.to_rows(&terms, &[]);
@@ -606,7 +606,7 @@ mod tests {
                 .and_then(|r| r["adopted"].as_bool())
                 .unwrap()
         };
-        assert!(adopted("deploy:*"), "already in the corpus");
+        assert!(adopted("renew:*"), "already in the corpus");
         assert!(!adopted("public"), "not in the corpus, so still waiting");
     }
 
@@ -615,7 +615,7 @@ mod tests {
         let good = log_line(json!([{ "op": "retractTerm", "term": "or", "reason": "not a term" }]));
         let p = pending_from("corrupt", &["{not json".to_string(), good]);
         assert_eq!(p.records, 1);
-        let mut rows = vec![json!({ "project": "studio", "surface": "or", "open": true })];
+        let mut rows = vec![json!({ "project": "lending", "surface": "or", "open": true })];
         p.apply_terms(&mut rows);
         assert_eq!(rows[0]["retracted"], json!(true));
     }

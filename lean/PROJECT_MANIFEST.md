@@ -1,7 +1,7 @@
 # Canonical project manifest name
 
 The formal project manifest is `project.gnm`. The program owner explicitly
-selected this contract and removed the requirement to preserve legacy `.aion`
+selected this contract and removed the requirement to preserve legacy `.gnomon`
 filename compatibility. `ProjectManifest`, `projectManifestOf`, the K5 field,
 and AX-034 now describe the same name used by Gnomon's authored RFCs.
 

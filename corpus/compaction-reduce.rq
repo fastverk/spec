@@ -2,7 +2,7 @@
 # edge layer. Every redundant (transitively-implied) edge is dropped; the
 # closure is preserved because :dependsOn is owl:TransitiveProperty. Emitted as a
 # graph (turtle), so it chains into rdf_dataset / further sparql_query / render.
-PREFIX : <https://aion.savvi.io/ontology/rfc#>
+PREFIX : <https://gnomon.sh/ontology/rfc#>
 
 CONSTRUCT { ?a :dependsOn ?c }
 WHERE {

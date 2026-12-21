@@ -5,8 +5,8 @@
 # tier: 3
 # rationale: "RFC-002 §10's worked example hands the agent q-soc-bms pre-split from q-soc-telemetered: the homonym an agent would otherwise merge arrives as data. au:disjointQuantity is symmetric; the assembler canonicalizes the pair, so one registration yields one glossary edge."
 # ---
-PREFIX rfc: <https://aion.savvi.io/ontology/rfc#>
-PREFIX au:  <https://aion.savvi.io/ontology/authoring#>
+PREFIX rfc: <https://gnomon.sh/ontology/rfc#>
+PREFIX au:  <https://gnomon.sh/ontology/authoring#>
 
 SELECT DISTINCT ?claim ?quantity ?disjoint
 WHERE {

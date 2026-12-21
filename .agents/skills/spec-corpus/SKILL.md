@@ -9,14 +9,14 @@ A corpus is a directory of TTL files under `corpus/<name>/` (or a consumer's
 equivalent), one file per act: imported claims (`corpus.ttl`), disciplines,
 named holes from decomposition (`terms.ttl`), promoted proposals
 (`proposals.ttl`). Read `docs/rfc-002-authoring-plane.md` and an existing corpus
-(`corpus/studio/`, `corpus/ampere/`) before writing a new one.
+(`corpus/lending/`, `corpus/ampere/`) before writing a new one.
 
 ## The ladder
 
 1. **Import (R0).** Parse the source document; do not transcribe it by hand.
-   `tools/import/authreq_to_ttl.py` is the worked example: it records the source
-   fingerprint, lands every claim at R0 with a mandatory `au:stalledOn`, marks
-   modality as machine-proposed, and keeps retired ids as tombstones. For a
+   An importer records the source fingerprint, lands every claim at R0 with a
+   mandatory `au:stalledOn`, marks modality as machine-proposed, and keeps
+   retired ids as tombstones (`corpus/lending/corpus.ttl` shows the shape). For a
    repository managed with Scope, `tools/import/scope_to_ttl.py --source <checkout>
    --out corpus/<name>` imports its `specs/` (`corpus/scope` is scope's own). Its
    `keys.tsv` is an append-only key ledger: never edit or reorder it, and run
@@ -42,7 +42,7 @@ named holes from decomposition (`terms.ttl`), promoted proposals
    console writes start landing in the log.
 5. **Materialize and check.** `tools/proposals/materialize.py` turns admitted
    proposals into TTL; `tools/proposals/check_materialized.sh`, `replay_test.sh`
-   and `//corpus/studio:proposals_ttl_matches_the_log` prove the committed TTL
+   and `//corpus/lending:proposals_ttl_matches_the_log` prove the committed TTL
    equals a replay of the committed log.
 
 ## Rules

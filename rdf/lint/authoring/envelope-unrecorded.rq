@@ -5,8 +5,8 @@
 # tier: 3
 # rationale: "empty-envelope.rq is a MEASURE, not a gate: an empty feasible envelope is a genuine finding about the world, and failing the build on it would mean a corpus could never record two instruments that genuinely cannot both be met. What must never happen is an empty envelope that nobody wrote down. This query is therefore the gate: it fires only when the arithmetic says infeasible AND no au:Conflict names that quantity. Zero rows means every infeasibility in the corpus is an admitted, witnessed, owned object — which is exactly the discipline that makes admitting conflicts (rather than rejecting the write) defensible. Pairs with conflict-hygiene-strict.rq, which then guarantees each of those recorded conflicts has a witness and an owner."
 # ---
-PREFIX rfc: <https://aion.savvi.io/ontology/rfc#>
-PREFIX au:  <https://aion.savvi.io/ontology/authoring#>
+PREFIX rfc: <https://gnomon.sh/ontology/rfc#>
+PREFIX au:  <https://gnomon.sh/ontology/authoring#>
 
 # ⛔ THIS GATE RETURNED ZERO ROWS FOR EVERY INPUT, AND READ AS PASSING.
 #

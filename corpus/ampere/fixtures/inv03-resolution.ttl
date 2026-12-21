@@ -5,7 +5,7 @@
 # releases to READY, and wo-046 — held three more ways — does not. That
 # asymmetry is the test: resolving a conflict releases exactly the orders it
 # alone was holding, which is spec#45's done-bar at the derivation layer.
-@prefix au:  <https://aion.savvi.io/ontology/authoring#> .
+@prefix au:  <https://gnomon.sh/ontology/authoring#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix amp: <https://ampere.example/corpus#> .
 

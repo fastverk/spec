@@ -1,0 +1,47 @@
+load("@rules_python//python:defs.bzl", "py_binary", "py_test")
+
+package(default_visibility = ["//visibility:public"])
+
+# The claim report's assembler (//rdf/report:report.bzl). It imports the read
+# model's ARQ TSV decoder and corpus_version from //tools/readmodel:assemble.py
+# rather than copying them, so both are staged here.
+py_binary(
+    name = "assemble",
+    srcs = [
+        "claim_report.py",
+        "//tools/readmodel:assemble.py",
+        "//tools/readmodel:shape.py",
+    ],
+    main = "claim_report.py",
+)
+
+# The assembler against hand-written TSVs in ARQ's own shapes (abbreviated
+# booleans, short rows, IRIs in angle brackets): folding, attribution,
+# vacuous-vs-pass, the ledger join and its refusals.
+py_test(
+    name = "claim_report_test",
+    size = "small",
+    srcs = ["claim_report_test.py"],
+    data = [
+        "claim_report.py",
+        "//tools/readmodel:assemble.py",
+        "//tools/readmodel:shape.py",
+    ],
+)
+
+# A built report, read back: the check that the assembler understood what ARQ
+# actually wrote for a real corpus, which a fixture cannot prove.
+py_test(
+    name = "scope_claim_report_test",
+    size = "small",
+    srcs = ["check_report.py"],
+    main = "check_report.py",
+    args = [
+        "$(rootpath //corpus/scope:claim_report)",
+        "$(rootpath //corpus/scope:keys.tsv)",
+    ],
+    data = [
+        "//corpus/scope:claim_report",
+        "//corpus/scope:keys.tsv",
+    ],
+)

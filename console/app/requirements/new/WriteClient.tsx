@@ -68,7 +68,7 @@ function draftReducer(state: DraftState, action: DraftAction): DraftState {
   }
 }
 
-/** `auth-9` before `auth-10`; the suffix is compared as a number. */
+/** `lend-9` before `lend-10`; the suffix is compared as a number. */
 function nextId(existing: string[], prefix: string): string {
   let top = 0;
   for (const id of existing) {
@@ -84,8 +84,8 @@ function nextId(existing: string[], prefix: string): string {
  * ⛔ THE POINT OF THE WHOLE PANE. The decomposer reads the author's own markup
  * and infers nothing, so a requirement written without backticks or bold yields
  * no terms, cannot reach R2, and sits in the corpus blocked on `not-decomposed`.
- * 22 of Studio's 23 undecomposed requirements are in exactly that state and
- * nothing ever told their authors — the feedback arrived, if at all, as a
+ * Most undecomposed requirements in an imported corpus are in exactly that state
+ * and nothing ever told their authors — the feedback arrived, if at all, as a
  * generated TTL hours later.
  */
 function Decomposition({ text }: { text: string }) {
@@ -297,7 +297,7 @@ export function WriteClient({ corpusReqs }: { corpusReqs: Row[] }) {
             onChange={(e) => setText(e.target.value)}
             inputRef={editor}
             label="Requirement"
-            placeholder="A user with `sponsor:edit` may never imply `deploy:*`."
+            placeholder="A user with `hold:place` may never imply `renew:*`."
             slotProps={{ input: { sx: { fontFamily: SERIF, fontSize: 15, lineHeight: 1.55 } } }}
             helperText={`${text.length} characters · Keep each requirement focused on one rule.`}
           />

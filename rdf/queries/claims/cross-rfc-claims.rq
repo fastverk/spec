@@ -12,9 +12,9 @@
 # around. The most-cited entities are typically the ones whose definitions
 # carry the most spec weight.
 
-PREFIX c:    <https://aion.savvi.io/ontology/claims#>
-PREFIX d:    <https://aion.savvi.io/ontology/domain#>
-PREFIX rfc:  <https://aion.savvi.io/ontology/rfc#>
+PREFIX c:    <https://gnomon.sh/ontology/claims#>
+PREFIX d:    <https://gnomon.sh/ontology/domain#>
+PREFIX rfc:  <https://gnomon.sh/ontology/rfc#>
 
 SELECT ?subjectFqn (COUNT(DISTINCT ?rfcId) AS ?rfcs) (COUNT(?cl) AS ?claims)
 WHERE {

@@ -4,14 +4,14 @@
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 @prefix dcterms:<http://purl.org/dc/terms/> .
 @prefix prov:   <http://www.w3.org/ns/prov#> .
-@prefix rfc:    <https://aion.savvi.io/ontology/rfc#> .
-@prefix au:     <https://aion.savvi.io/ontology/authoring#> .
+@prefix rfc:    <https://gnomon.sh/ontology/rfc#> .
+@prefix au:     <https://gnomon.sh/ontology/authoring#> .
 
 # =============================================================================
 # Authoring / Coherence Ontology (TBox) — v1 · RFC-002 §6
 #
-# A DOMAIN-NEUTRAL profile layered on the Aion RFC ontology
-# (rdf/ontology/aion-rfc.ttl). It adds the five things RFC-002 §2.2 identifies as
+# A DOMAIN-NEUTRAL profile layered on the Gnomon RFC ontology
+# (rdf/ontology/gnomon-rfc.ttl). It adds the five things RFC-002 §2.2 identifies as
 # missing, and nothing else:
 #
 #   1. the proposal    — a content-addressed delta with provenance (au:Proposal)
@@ -37,11 +37,11 @@
 #     so nothing in this ontology can only be produced by hand-editing Turtle.
 # =============================================================================
 
-<https://aion.savvi.io/ontology/authoring> a owl:Ontology ;
-    rdfs:label "Aion Authoring & Coherence Ontology" ;
-    dcterms:title "Aion Authoring & Coherence Ontology" ;
-    dcterms:description "Proposals, the formalization ladder, witnessed cross-discipline conflict, and the quantity/scope typing that makes cross-domain incoherence machine-detectable. A domain-neutral profile over the Aion RFC ontology." ;
-    owl:imports <https://aion.savvi.io/ontology/rfc> ;
+<https://gnomon.sh/ontology/authoring> a owl:Ontology ;
+    rdfs:label "Gnomon Authoring & Coherence Ontology" ;
+    dcterms:title "Gnomon Authoring & Coherence Ontology" ;
+    dcterms:description "Proposals, the formalization ladder, witnessed cross-discipline conflict, and the quantity/scope typing that makes cross-domain incoherence machine-detectable. A domain-neutral profile over the Gnomon RFC ontology." ;
+    owl:imports <https://gnomon.sh/ontology/rfc> ;
     owl:versionInfo "1.0.0" .
 
 # -----------------------------------------------------------------------------
@@ -419,8 +419,8 @@ au:verdict a owl:ObjectProperty ; rdfs:domain au:Proposal ; rdfs:range au:Verdic
 # =============================================================================
 #
 # ⛔ The failure this exists to make impossible: an invariant whose grounding
-# matched NOTHING reports PASS. "Every reseller-brought sponsor is shared within
-# cap" is trivially true if the grounding resolved to zero sponsors — a renamed
+# matched NOTHING reports PASS. "Every patron referred by a branch is within the
+# loan cap" is trivially true if the grounding resolved to zero patrons — a renamed
 # column, a filter that silently excludes everything, a field that never existed.
 #
 # That is exactly a green build that tested nothing: same shape, same seduction,

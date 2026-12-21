@@ -9,7 +9,7 @@
 # ---
 # Cross-RFC edge graph — for visualization or impact analysis.
 
-PREFIX rfc: <https://aion.savvi.io/ontology/rfc#>
+PREFIX rfc: <https://gnomon.sh/ontology/rfc#>
 
 SELECT ?fromId ?relation ?toId
 WHERE {

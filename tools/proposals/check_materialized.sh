@@ -2,7 +2,7 @@
 # Assert corpus/<project>/proposals.ttl is what the committed log materializes to.
 #
 # ⛔ The gate this closes: until it existed, NOTHING connected the corpus to any
-# log. `//corpus/studio:studio_gates` ran over proposals.ttl as committed, so a
+# log. a corpus's `spec_corpus_gates` ran over proposals.ttl as committed, so a
 # hand-edited one — or one generated from a log nobody has — passed every check
 # in the repo. Invariant ⑥ says the corpus is generated and edited by re-running
 # a tool or making a proposal; this is the first thing that makes that true

@@ -12,8 +12,8 @@
 # corpus and for detecting fragmentation when the same name has divergent
 # meanings.
 
-PREFIX d:    <https://aion.savvi.io/ontology/domain#>
-PREFIX rfc:  <https://aion.savvi.io/ontology/rfc#>
+PREFIX d:    <https://gnomon.sh/ontology/domain#>
+PREFIX rfc:  <https://gnomon.sh/ontology/rfc#>
 
 SELECT ?fqn (COUNT(DISTINCT ?def) AS ?defCount) (GROUP_CONCAT(DISTINCT ?rfcId; separator=", ") AS ?rfcs)
 WHERE {
