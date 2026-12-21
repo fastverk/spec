@@ -45,5 +45,10 @@ Interpret, do not just read exit codes:
   crates; if it was skipped, say so. `check_conformance.py` covers the constants
   of the Rust rules, not their control flow.
 
+For a per-claim view (rung, stall, which gates name a claim, and each gate's
+population and status) build the corpus's claim report, e.g.
+`bazel build //corpus/scope:claim_report` (`docs/claim-report.md`). It runs the
+same gate queries, so it agrees with CI; its `vacuous` status is not a pass.
+
 Report the commands run, per-gate verdicts with populations, anything skipped and
 why, and pre-existing failures separately from regressions.

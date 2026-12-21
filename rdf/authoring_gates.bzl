@@ -62,6 +62,11 @@ _GATES = {
     "tier_rung_coherence": Label("//rdf/lint/authoring:tier-rung-coherence.rq"),
 }
 
+# Public, read-only view of the gate list for //rdf/report:report.bzl, so the
+# claim report runs exactly the gates CI enforces and cannot drift from them.
+# (_GATES keeps its name: population_coverage_test.sh parses that block.)
+AUTHORING_GATE_QUERIES = _GATES
+
 # Reported measures. Non-empty output is normal and often the point.
 _MEASURES = {
     "empty_envelope": Label("//rdf/lint/authoring:empty-envelope.rq"),

@@ -1,0 +1,9 @@
+package(default_visibility = ["//visibility:public"])
+
+# The claim report: see report.bzl. claims.rq is its one query of its own; the
+# gate and population queries are the ones //rdf:gates.bzl and
+# //rdf:authoring_gates.bzl already run.
+exports_files([
+    "claims.rq",
+    "report.bzl",
+])

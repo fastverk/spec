@@ -2,6 +2,7 @@ load("@rules_rdf//rdf:dataset.bzl", "rdf_dataset")
 load("@rules_rdf//sparql:defs.bzl", "sparql_query")
 load("//rdf:authoring_gates.bzl", "spec_authoring_gates")
 load("//rdf:gates.bzl", "spec_corpus_gates")
+load("//rdf/report:report.bzl", "spec_claim_report")
 
 package(default_visibility = ["//visibility:public"])
 
@@ -84,6 +85,19 @@ sparql_query(
     dataset = ":scope",
     query = "//corpus/ampere:queries/frontier.rq",
     out_format = "tsv",
+)
+
+# Per claim: rung, stall, modality, location, lineage, and the gates whose rows
+# name it; per gate: population, violations, status. The same gate queries the
+# suites above run. keys.tsv adds each claim's text_sha256, which is how Scope
+# finds the claim for one of its own bullets (docs/claim-report.md).
+#
+#   bazel build //corpus/scope:claim_report && cat bazel-bin/corpus/scope/claim_report.json
+spec_claim_report(
+    name = "claim_report",
+    dataset = ":scope",
+    srcs = SCOPE_CORPUS,
+    keys = "keys.tsv",
 )
 
 filegroup(

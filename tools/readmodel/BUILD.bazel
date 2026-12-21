@@ -117,6 +117,7 @@ py_binary(
 )
 
 exports_files([
+    "assemble.py",
     "emit_readmodel.py",
     "shape.py",
 ])
