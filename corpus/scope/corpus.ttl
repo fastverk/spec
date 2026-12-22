@@ -2,11 +2,11 @@
 #
 # Scope specifications (github.com/mattmarshall/scope) as claims.
 #
-# Source tree: git tree 063505efcd809552079b2d2e40b5f2aa392be884 (`git rev-parse <commit>:specs` in the source)
+# Source tree: git tree 65a0a7459da34de1227402a10830da90d13c94c9 (`git rev-parse <commit>:specs` in the source)
 #   Content-addressed on purpose: a source commit that does not touch specs/ is
 #   not drift. Each document also carries its own git blob id.
 #
-# 82 specifications, 412 criteria, 0 retired keys.
+# 80 specifications, 427 criteria, 0 retired keys.
 # Requirement-bearing headings: Success Criteria, Acceptance Criteria, Desired Behavior, Requirements.
 #
 # ⚠ EVERY claim here is at au:R0, and none carries rfc:provenBy. A spec marked
@@ -48,14 +48,15 @@ scs:doc-specs-architecture-command-taxonomy a rfc:Document ;
     rdfs:label "Command Taxonomy" ;
     dcterms:identifier "specs/architecture/command-taxonomy.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "0b0d6548caaf8cea4e1eb236a4c45d5185439749" ;
+    scs:gitBlob "c461da3ee30290e01388a576bfe7a0205ac2a99d" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "architecture" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2025-05-18" ;
+    scs:authoredUpdated "2026-12-21" ;
     rfc:references scs:doc-specs-architecture-multi-backend-support ;
     rfc:references scs:doc-specs-architecture-project-structure ;
     rfc:references scs:doc-specs-architecture-spec-implementation-linking ;
+    rfc:references scs:doc-specs-commands-porcelain-config ;
     rfc:references scs:doc-specs-iterations-implement-command-taxonomy-refactor .
 
 scs:doc-specs-architecture-context-providers a rfc:Document ;
@@ -128,13 +129,16 @@ scs:doc-specs-architecture-hierarchical-configuration-system a rfc:Document ;
     rdfs:label "Hierarchical Configuration System" ;
     dcterms:identifier "specs/architecture/hierarchical-configuration-system.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "0c449f4d2cdb4af9941f7dffbe401981ea34a362" ;
+    scs:gitBlob "381c17a71d003a20836775cdd5e9030c5ff90e7a" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "architecture" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2026-12-13" ;
+    scs:authoredUpdated "2026-12-21" ;
     rfc:references scs:doc-specs-architecture-scope-config ;
-    rfc:references scs:doc-specs-commands-porcelain-init .
+    rfc:references scs:doc-specs-commands-porcelain-config ;
+    rfc:references scs:doc-specs-commands-porcelain-init ;
+    rfc:references scs:doc-specs-iterations-implement-api-key-config ;
+    rfc:references scs:doc-specs-iterations-implement-openai-api-key-git-integration .
 
 scs:doc-specs-architecture-interactive-spec-improvement a rfc:Document ;
     rfc:documentProfile rfc:PlainDocument ;
@@ -194,11 +198,11 @@ scs:doc-specs-architecture-multi-backend-support a rfc:Document ;
     rdfs:label "Multi-Backend Support" ;
     dcterms:identifier "specs/architecture/multi-backend-support.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "41b08600d46df2ba7715d146e4753f1240a063e7" ;
+    scs:gitBlob "34eb26080b0c2e1c49bb9e4d34f8b3f963b25393" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "architecture" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2025-05-18" ;
+    scs:authoredUpdated "2026-12-21" ;
     rfc:references scs:doc-specs-architecture-command-taxonomy ;
     rfc:references scs:doc-specs-architecture-scope-config ;
     rfc:references scs:doc-specs-architecture-spec-implementation-linking .
@@ -258,13 +262,17 @@ scs:doc-specs-architecture-semantic-knowledge-extraction-and-verification a rfc:
     rdfs:label "Semantic Knowledge Extraction and Verification" ;
     dcterms:identifier "specs/architecture/semantic-knowledge-extraction-and-verification.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "32a72446207acd703658518eaf39c247b2c91b7e" ;
+    scs:gitBlob "be0c2ad821f1c10c1d3db04f7e07f06acf6c3268" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "architecture" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2026-12-13" ;
+    scs:authoredUpdated "2026-12-21" ;
     rfc:references scs:doc-specs-architecture-ai-assisted-workflow ;
-    rfc:references scs:doc-specs-commands-plumbing-graph .
+    rfc:references scs:doc-specs-architecture-semantic-verification-engine ;
+    rfc:references scs:doc-specs-commands-enhancements-enhanced-graph-analysis-commands ;
+    rfc:references scs:doc-specs-commands-plumbing-graph ;
+    rfc:references scs:doc-specs-iterations-implement-semantic-verification ;
+    scs:implementationLink "src/graph/extraction.rs" .
 
 scs:doc-specs-architecture-semantic-verification-engine a rfc:Document ;
     rfc:documentProfile rfc:PlainDocument ;
@@ -273,11 +281,11 @@ scs:doc-specs-architecture-semantic-verification-engine a rfc:Document ;
     rdfs:label "Semantic Verification Engine" ;
     dcterms:identifier "specs/architecture/semantic-verification-engine.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "78fdcaf3c39a59000a48c559103b1211ce74f22e" ;
+    scs:gitBlob "39980db8735bab3b6e6a2c60eed1caaf1a85c196" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "architecture" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2026-12-13" ;
+    scs:authoredUpdated "2026-12-21" ;
     rfc:references scs:doc-specs-architecture-semantic-knowledge-extraction-and-verification ;
     rfc:references scs:doc-specs-commands-enhancements-enhanced-graph-analysis-commands .
 
@@ -288,11 +296,11 @@ scs:doc-specs-architecture-spec-implementation-linking a rfc:Document ;
     rdfs:label "Specification-Implementation Linking" ;
     dcterms:identifier "specs/architecture/spec-implementation-linking.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "620ff316a68dd6ee59e0e711127f92fd8fcd5dcb" ;
+    scs:gitBlob "f62aaf284952a1ccd5099fbe7705c6724316e075" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "architecture" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2025-05-18" ;
+    scs:authoredUpdated "2026-12-21" ;
     rfc:references scs:doc-specs-architecture-command-taxonomy ;
     rfc:references scs:doc-specs-architecture-semantic-verification-engine ;
     rfc:references scs:doc-specs-commands-porcelain-implement ;
@@ -336,13 +344,14 @@ scs:doc-specs-commands-enhancements-enhanced-graph-analysis-commands a rfc:Docum
     rdfs:label "Enhanced Graph Analysis Commands" ;
     dcterms:identifier "specs/commands/enhancements/enhanced-graph-analysis-commands.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "5ec35696c0657fad73bd1777a43d423fcaf36a85" ;
+    scs:gitBlob "f3ba1f7116ecb5e812c1dc658e030a79b38cc231" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "tool" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2026-12-13" ;
+    scs:authoredUpdated "2026-12-21" ;
     rfc:references scs:doc-specs-architecture-semantic-knowledge-extraction-and-verification ;
     rfc:references scs:doc-specs-commands-plumbing-graph ;
+    scs:implementationLink "src/graph/extraction.rs" ;
     rfc:hasSection scs:doc-specs-commands-enhancements-enhanced-graph-analysis-commands--s1 .
 
 scs:doc-specs-commands-enhancements-enhanced-graph-analysis-commands--s1 a rfc:Section ;
@@ -1592,13 +1601,15 @@ scs:doc-specs-commands-porcelain-config a rfc:Document ;
     rdfs:label "Configuration Command" ;
     dcterms:identifier "specs/commands/porcelain/config.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "008e8dd072621b1fc4453c4920cd5772c6d8a0c1" ;
+    scs:gitBlob "10d0d64c5fb8276da31cd7a2af6e1f1d999d55e5" ;
     scs:authoredStatus "implemented" ;
-    scs:authoredType "command" ;
+    scs:authoredType "tool" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2025-05-18" ;
+    scs:authoredUpdated "2026-12-21" ;
     rfc:references scs:doc-specs-architecture-command-taxonomy ;
     rfc:references scs:doc-specs-architecture-hierarchical-configuration-system ;
+    rfc:references scs:doc-specs-iterations-implement-api-key-config ;
+    rfc:references scs:doc-specs-iterations-implement-openai-api-key-git-integration ;
     rfc:hasSection scs:doc-specs-commands-porcelain-config--s1 .
 
 scs:doc-specs-commands-porcelain-config--s1 a rfc:Section ;
@@ -1617,7 +1628,7 @@ scs:sc-0113 a rfc:NormativeStatement ;
     rfc:modality rfc:MUST ;
     rfc:predicate "Accept the specified subcommand and arguments" ;
     rdfs:label "SC-0113" ;
-    au:discipline scs:discipline-command ;
+    au:discipline scs:discipline-tool ;
     au:rung au:R0 ;
     au:stalledOn "modality-unstated: the criterion states no modal verb, so rfc:MUST is a placeholder awaiting a person" .
 
@@ -1625,7 +1636,7 @@ scs:sc-0114 a rfc:NormativeStatement ;
     rfc:modality rfc:MUST ;
     rfc:predicate "Load the appropriate configuration based on context" ;
     rdfs:label "SC-0114" ;
-    au:discipline scs:discipline-command ;
+    au:discipline scs:discipline-tool ;
     au:rung au:R0 ;
     au:stalledOn "modality-unstated: the criterion states no modal verb, so rfc:MUST is a placeholder awaiting a person" .
 
@@ -1633,7 +1644,7 @@ scs:sc-0115 a rfc:NormativeStatement ;
     rfc:modality rfc:MUST ;
     rfc:predicate "Provide a clear display of configuration values and their sources" ;
     rdfs:label "SC-0115" ;
-    au:discipline scs:discipline-command ;
+    au:discipline scs:discipline-tool ;
     au:rung au:R0 ;
     au:stalledOn "modality-unstated: the criterion states no modal verb, so rfc:MUST is a placeholder awaiting a person" .
 
@@ -1641,7 +1652,7 @@ scs:sc-0116 a rfc:NormativeStatement ;
     rfc:modality rfc:MUST ;
     rfc:predicate "Support different output formats" ;
     rdfs:label "SC-0116" ;
-    au:discipline scs:discipline-command ;
+    au:discipline scs:discipline-tool ;
     au:rung au:R0 ;
     au:stalledOn "modality-unstated: the criterion states no modal verb, so rfc:MUST is a placeholder awaiting a person" .
 
@@ -1649,7 +1660,7 @@ scs:sc-0117 a rfc:NormativeStatement ;
     rfc:modality rfc:MUST ;
     rfc:predicate "Create, validate, and edit configuration files" ;
     rdfs:label "SC-0117" ;
-    au:discipline scs:discipline-command ;
+    au:discipline scs:discipline-tool ;
     au:rung au:R0 ;
     au:stalledOn "modality-unstated: the criterion states no modal verb, so rfc:MUST is a placeholder awaiting a person" .
 
@@ -1657,7 +1668,7 @@ scs:sc-0118 a rfc:NormativeStatement ;
     rfc:modality rfc:MUST ;
     rfc:predicate "Allow setting configuration values directly" ;
     rdfs:label "SC-0118" ;
-    au:discipline scs:discipline-command ;
+    au:discipline scs:discipline-tool ;
     au:rung au:R0 ;
     au:stalledOn "modality-unstated: the criterion states no modal verb, so rfc:MUST is a placeholder awaiting a person" .
 
@@ -1665,7 +1676,7 @@ scs:sc-0119 a rfc:NormativeStatement ;
     rfc:modality rfc:MUST ;
     rfc:predicate "Provide helpful error messages for invalid configurations" ;
     rdfs:label "SC-0119" ;
-    au:discipline scs:discipline-command ;
+    au:discipline scs:discipline-tool ;
     au:rung au:R0 ;
     au:stalledOn "modality-unstated: the criterion states no modal verb, so rfc:MUST is a placeholder awaiting a person" .
 
@@ -1673,7 +1684,7 @@ scs:sc-0120 a rfc:NormativeStatement ;
     rfc:modality rfc:MUST ;
     rfc:predicate "Support AI assistance for configuration recommendations when requested" ;
     rdfs:label "SC-0120" ;
-    au:discipline scs:discipline-command ;
+    au:discipline scs:discipline-tool ;
     au:rung au:R0 ;
     au:stalledOn "modality-unstated: the criterion states no modal verb, so rfc:MUST is a placeholder awaiting a person" .
 
@@ -2572,11 +2583,11 @@ scs:doc-specs-components-tools-scope-cli a rfc:Document ;
     rdfs:label "Scope CLI" ;
     dcterms:identifier "specs/components/tools/scope-cli.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "5b0c9b6b836ac4f8d94bc186b4be9ddf82629080" ;
+    scs:gitBlob "9c2c48733e43487a821e10bc199b8f2ea8e874dc" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "component" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2026-12-13" ;
+    scs:authoredUpdated "2026-12-21" ;
     rfc:references scs:doc-specs-architecture-project-structure ;
     rfc:references scs:doc-specs-architecture-scope-config ;
     rfc:references scs:doc-specs-commands-plumbing-check ;
@@ -2593,21 +2604,6 @@ scs:doc-specs-components-tools-scope-cli a rfc:Document ;
     rfc:references scs:doc-specs-commands-porcelain-prompt ;
     rfc:references scs:doc-specs-commands-porcelain-readme ;
     rfc:references scs:doc-specs-iterations-implement-command-restructuring .
-
-scs:doc-specs-guides-creating-custom-verification-rules a rfc:Document ;
-    rfc:documentProfile rfc:PlainDocument ;
-    rfc:rfcId "specs/guides/creating-custom-verification-rules.md" ;
-    rfc:title "Creating Custom Verification Rules" ;
-    rdfs:label "Creating Custom Verification Rules" ;
-    dcterms:identifier "specs/guides/creating-custom-verification-rules.md" ;
-    dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "4b8bd73f66741b1117abd5c60f609094f30bce8b" ;
-    scs:authoredStatus "draft" ;
-    scs:authoredType "guide" ;
-    scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2025-05-16" ;
-    rfc:references scs:doc-specs-architecture-semantic-verification-engine ;
-    rfc:references scs:doc-specs-reference-verification-rule-specification .
 
 scs:doc-specs-iterations-dogfood-context-failure-status a rfc:Document ;
     rfc:documentProfile rfc:PlainDocument ;
@@ -4550,13 +4546,63 @@ scs:doc-specs-iterations-file-organization-plan a rfc:Document ;
     rdfs:label "Command Taxonomy File Organization Plan" ;
     dcterms:identifier "specs/iterations/file-organization-plan.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "3c6441e3f59e3d2702f24de862705b56e2de6b60" ;
+    scs:gitBlob "cd3391530e34db88fcccd2397e0cc6cd4bd6e4ad" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "iteration" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2025-05-18" ;
+    scs:authoredUpdated "2026-12-21" ;
     rfc:references scs:doc-specs-architecture-command-taxonomy ;
-    rfc:references scs:doc-specs-iterations-implement-command-taxonomy-refactor .
+    rfc:references scs:doc-specs-iterations-implement-command-taxonomy-refactor ;
+    rfc:hasSection scs:doc-specs-iterations-file-organization-plan--s1 .
+
+scs:doc-specs-iterations-file-organization-plan--s1 a rfc:Section ;
+    rfc:sectionNumber "1" ;
+    rfc:title "Success Criteria" ;
+    rfc:containsRule scs:sc-0413 ,
+        scs:sc-0414 ,
+        scs:sc-0415 ,
+        scs:sc-0416 ,
+        scs:sc-0417 .
+
+scs:sc-0413 a rfc:NormativeStatement ;
+    rfc:modality rfc:MUST ;
+    rfc:predicate "`src/commands/` matches the target source structure." ;
+    rdfs:label "SC-0413" ;
+    au:discipline scs:discipline-iteration ;
+    au:rung au:R0 ;
+    au:stalledOn "modality-unstated: the criterion states no modal verb, so rfc:MUST is a placeholder awaiting a person" .
+
+scs:sc-0414 a rfc:NormativeStatement ;
+    rfc:modality rfc:MUST ;
+    rfc:predicate "Every module can be imported and every command runs from the CLI." ;
+    rdfs:label "SC-0414" ;
+    au:discipline scs:discipline-iteration ;
+    au:rung au:R0 ;
+    au:stalledOn "modality-unstated: the criterion states no modal verb, so rfc:MUST is a placeholder awaiting a person" .
+
+scs:sc-0415 a rfc:NormativeStatement ;
+    rfc:modality rfc:MUST ;
+    rfc:predicate "The full test suite passes after the move, with no missed import updates." ;
+    rdfs:label "SC-0415" ;
+    au:discipline scs:discipline-iteration ;
+    au:rung au:R0 ;
+    au:stalledOn "modality-unstated: the criterion states no modal verb, so rfc:MUST is a placeholder awaiting a person" .
+
+scs:sc-0416 a rfc:NormativeStatement ;
+    rfc:modality rfc:MUST ;
+    rfc:predicate "Renamed commands remain backward compatible." ;
+    rdfs:label "SC-0416" ;
+    au:discipline scs:discipline-iteration ;
+    au:rung au:R0 ;
+    au:stalledOn "modality-unstated: the criterion states no modal verb, so rfc:MUST is a placeholder awaiting a person" .
+
+scs:sc-0417 a rfc:NormativeStatement ;
+    rfc:modality rfc:MUST ;
+    rfc:predicate "Command examples in the documentation still work." ;
+    rdfs:label "SC-0417" ;
+    au:discipline scs:discipline-iteration ;
+    au:rung au:R0 ;
+    au:stalledOn "modality-unstated: the criterion states no modal verb, so rfc:MUST is a placeholder awaiting a person" .
 
 scs:doc-specs-iterations-implement-api-key-config a rfc:Document ;
     rfc:documentProfile rfc:PlainDocument ;
@@ -4565,11 +4611,11 @@ scs:doc-specs-iterations-implement-api-key-config a rfc:Document ;
     rdfs:label "Implement API Key Command Line Setting" ;
     dcterms:identifier "specs/iterations/implement-api-key-config.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "47d940e81823c4a5ca7ff3fa096c928a10e279c6" ;
-    scs:authoredStatus "completed" ;
+    scs:gitBlob "2936e2eea7926e8a7a25d39f9ebae52b8c4db451" ;
+    scs:authoredStatus "implemented" ;
     scs:authoredType "iteration" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2026-12-13" ;
+    scs:authoredUpdated "2026-12-21" ;
     rfc:references scs:doc-specs-architecture-hierarchical-configuration-system ;
     rfc:references scs:doc-specs-commands-porcelain-config ;
     rfc:hasSection scs:doc-specs-iterations-implement-api-key-config--s1 .
@@ -4701,11 +4747,11 @@ scs:doc-specs-iterations-implement-command-restructuring a rfc:Document ;
     rdfs:label "Implement Command Restructuring" ;
     dcterms:identifier "specs/iterations/implement-command-restructuring.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "57970a8b857e0d463b08206890b99b9b94f4c309" ;
+    scs:gitBlob "953fc690dfa6609b44c3a69fdab957b7efa8ac9a" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "iteration" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2026-12-13" ;
+    scs:authoredUpdated "2026-12-21" ;
     rfc:references scs:doc-specs-architecture-project-structure ;
     rfc:references scs:doc-specs-commands-plumbing-check ;
     rfc:references scs:doc-specs-commands-plumbing-clinerules ;
@@ -4769,14 +4815,64 @@ scs:doc-specs-iterations-implement-command-taxonomy-refactor a rfc:Document ;
     rdfs:label "Command Taxonomy Refactor Implementation Guide" ;
     dcterms:identifier "specs/iterations/implement-command-taxonomy-refactor.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "1e72111c4f2981ae2355c8338133c38e56f7187a" ;
+    scs:gitBlob "e29082f086e4f88ba002c110e01ecb175c15b396" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "iteration" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2025-05-18" ;
+    scs:authoredUpdated "2026-12-21" ;
     rfc:references scs:doc-specs-architecture-command-taxonomy ;
     rfc:references scs:doc-specs-architecture-multi-backend-support ;
-    rfc:references scs:doc-specs-architecture-spec-implementation-linking .
+    rfc:references scs:doc-specs-architecture-spec-implementation-linking ;
+    rfc:hasSection scs:doc-specs-iterations-implement-command-taxonomy-refactor--s1 .
+
+scs:doc-specs-iterations-implement-command-taxonomy-refactor--s1 a rfc:Section ;
+    rfc:sectionNumber "1" ;
+    rfc:title "Success Criteria" ;
+    rfc:containsRule scs:sc-0418 ,
+        scs:sc-0419 ,
+        scs:sc-0420 ,
+        scs:sc-0421 ,
+        scs:sc-0422 .
+
+scs:sc-0418 a rfc:NormativeStatement ;
+    rfc:modality rfc:MUST ;
+    rfc:predicate "Commands are organized into porcelain and plumbing as defined in the [command taxonomy](../architecture/command-taxonomy.md), under `src/commands/porcelain/` and `src/commands/plumbing/`." ;
+    rdfs:label "SC-0418" ;
+    au:discipline scs:discipline-iteration ;
+    au:rung au:R0 ;
+    au:stalledOn "modality-unstated: the criterion states no modal verb, so rfc:MUST is a placeholder awaiting a person" .
+
+scs:sc-0419 a rfc:NormativeStatement ;
+    rfc:modality rfc:MUST ;
+    rfc:predicate "The global flags `--ai`, `--format` and `--quiet` work on every command." ;
+    rdfs:label "SC-0419" ;
+    au:discipline scs:discipline-iteration ;
+    au:rung au:R0 ;
+    au:stalledOn "modality-unstated: the criterion states no modal verb, so rfc:MUST is a placeholder awaiting a person" .
+
+scs:sc-0420 a rfc:NormativeStatement ;
+    rfc:modality rfc:MUST ;
+    rfc:predicate "The new commands (`implement`, `test`, `status`, `help`, `alias`) are implemented." ;
+    rdfs:label "SC-0420" ;
+    au:discipline scs:discipline-iteration ;
+    au:rung au:R0 ;
+    au:stalledOn "modality-unstated: the criterion states no modal verb, so rfc:MUST is a placeholder awaiting a person" .
+
+scs:sc-0421 a rfc:NormativeStatement ;
+    rfc:modality rfc:MUST ;
+    rfc:predicate "Existing scripts keep working: old command names map to their replacements as listed in the Migration Guide." ;
+    rdfs:label "SC-0421" ;
+    au:discipline scs:discipline-iteration ;
+    au:rung au:R0 ;
+    au:stalledOn "modality-unstated: the criterion states no modal verb, so rfc:MUST is a placeholder awaiting a person" .
+
+scs:sc-0422 a rfc:NormativeStatement ;
+    rfc:modality rfc:MUST ;
+    rfc:predicate "The unit and integration tests in the Testing Strategy pass, including command composition." ;
+    rdfs:label "SC-0422" ;
+    au:discipline scs:discipline-iteration ;
+    au:rung au:R0 ;
+    au:stalledOn "modality-unstated: the criterion states no modal verb, so rfc:MUST is a placeholder awaiting a person" .
 
 scs:doc-specs-iterations-implement-git-integration a rfc:Document ;
     rfc:documentProfile rfc:PlainDocument ;
@@ -5036,11 +5132,11 @@ scs:doc-specs-iterations-implement-openai-api-key-git-integration a rfc:Document
     rdfs:label "Implement OpenAI API Key Command Line Setting and Git Integration" ;
     dcterms:identifier "specs/iterations/implement-openai-api-key-git-integration.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "fd457ec9201177794e0cb91b24617e0c3766e1d5" ;
-    scs:authoredStatus "completed" ;
+    scs:gitBlob "d5fc52fa8bc1120ce3c67cc4af5a0af8e7f1944b" ;
+    scs:authoredStatus "implemented" ;
     scs:authoredType "iteration" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2026-12-13" ;
+    scs:authoredUpdated "2026-12-21" ;
     rfc:references scs:doc-specs-architecture-hierarchical-configuration-system ;
     rfc:references scs:doc-specs-commands-porcelain-config ;
     rfc:hasSection scs:doc-specs-iterations-implement-openai-api-key-git-integration--s1 .
@@ -5296,14 +5392,64 @@ scs:doc-specs-iterations-implement-semantic-verification a rfc:Document ;
     rdfs:label "Implement Semantic Verification" ;
     dcterms:identifier "specs/iterations/implement-semantic-verification.md" ;
     dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "29790f2af1690def827599eed36acefbf3207c1a" ;
+    scs:gitBlob "72108f4108ed4e6f9337bd7c84a153e4225a365a" ;
     scs:authoredStatus "draft" ;
     scs:authoredType "iteration" ;
     scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2026-12-13" ;
+    scs:authoredUpdated "2026-12-21" ;
     rfc:references scs:doc-specs-architecture-semantic-knowledge-extraction-and-verification ;
     rfc:references scs:doc-specs-architecture-semantic-verification-engine ;
-    rfc:references scs:doc-specs-commands-enhancements-enhanced-graph-analysis-commands .
+    rfc:references scs:doc-specs-commands-enhancements-enhanced-graph-analysis-commands ;
+    rfc:hasSection scs:doc-specs-iterations-implement-semantic-verification--s1 .
+
+scs:doc-specs-iterations-implement-semantic-verification--s1 a rfc:Section ;
+    rfc:sectionNumber "1" ;
+    rfc:title "Success Criteria" ;
+    rfc:containsRule scs:sc-0423 ,
+        scs:sc-0424 ,
+        scs:sc-0425 ,
+        scs:sc-0426 ,
+        scs:sc-0427 .
+
+scs:sc-0423 a rfc:NormativeStatement ;
+    rfc:modality rfc:MUST ;
+    rfc:predicate "**Issue Detection**: Number of real issues detected in existing specifications" ;
+    rdfs:label "SC-0423" ;
+    au:discipline scs:discipline-iteration ;
+    au:rung au:R0 ;
+    au:stalledOn "modality-unstated: the criterion states no modal verb, so rfc:MUST is a placeholder awaiting a person" .
+
+scs:sc-0424 a rfc:NormativeStatement ;
+    rfc:modality rfc:MUST ;
+    rfc:predicate "**False Positive Rate**: Percentage of incorrect findings (target <5%)" ;
+    rdfs:label "SC-0424" ;
+    au:discipline scs:discipline-iteration ;
+    au:rung au:R0 ;
+    au:stalledOn "modality-unstated: the criterion states no modal verb, so rfc:MUST is a placeholder awaiting a person" .
+
+scs:sc-0425 a rfc:NormativeStatement ;
+    rfc:modality rfc:MUST ;
+    rfc:predicate "**Performance**: Verification time for typical repository (<10s)" ;
+    rdfs:label "SC-0425" ;
+    au:discipline scs:discipline-iteration ;
+    au:rung au:R0 ;
+    au:stalledOn "modality-unstated: the criterion states no modal verb, so rfc:MUST is a placeholder awaiting a person" .
+
+scs:sc-0426 a rfc:NormativeStatement ;
+    rfc:modality rfc:MUST ;
+    rfc:predicate "**Adoption**: Percentage of teams using verification in their workflow" ;
+    rdfs:label "SC-0426" ;
+    au:discipline scs:discipline-iteration ;
+    au:rung au:R0 ;
+    au:stalledOn "modality-unstated: the criterion states no modal verb, so rfc:MUST is a placeholder awaiting a person" .
+
+scs:sc-0427 a rfc:NormativeStatement ;
+    rfc:modality rfc:MUST ;
+    rfc:predicate "**Issue Resolution**: Percentage of detected issues that get fixed" ;
+    rdfs:label "SC-0427" ;
+    au:discipline scs:discipline-iteration ;
+    au:rung au:R0 ;
+    au:stalledOn "modality-unstated: the criterion states no modal verb, so rfc:MUST is a placeholder awaiting a person" .
 
 scs:doc-specs-iterations-migrate-agent-plugin a rfc:Document ;
     rfc:documentProfile rfc:PlainDocument ;
@@ -5573,18 +5719,3 @@ scs:sc-0412 a rfc:NormativeStatement ;
     au:discipline scs:discipline-iteration ;
     au:rung au:R0 ;
     au:stalledOn "not-decomposed: modality was pattern-matched from the criterion text and nobody has confirmed it; no terms grounded, so nothing can be checked yet" .
-
-scs:doc-specs-reference-verification-rule-specification a rfc:Document ;
-    rfc:documentProfile rfc:PlainDocument ;
-    rfc:rfcId "specs/reference/verification-rule-specification.md" ;
-    rfc:title "Verification Rule Specification" ;
-    rdfs:label "Verification Rule Specification" ;
-    dcterms:identifier "specs/reference/verification-rule-specification.md" ;
-    dcterms:source "github.com/mattmarshall/scope" ;
-    scs:gitBlob "80cdec2bc19cf119ad1344fa4b11fe84645a5b54" ;
-    scs:authoredStatus "draft" ;
-    scs:authoredType "reference" ;
-    scs:authoredOwner "Ratio Team" ;
-    scs:authoredUpdated "2026-12-13" ;
-    rfc:references scs:doc-specs-architecture-semantic-verification-engine ;
-    rfc:references scs:doc-specs-commands-enhancements-enhanced-graph-analysis-commands .
