@@ -9,10 +9,7 @@
 @prefix scs:  <https://gnomon.sh/corpus/scope#> .
 
 scs:discipline-architecture a au:Discipline ; rdfs:label "architecture" .
-scs:discipline-command a au:Discipline ; rdfs:label "command" .
 scs:discipline-component a au:Discipline ; rdfs:label "component" .
-scs:discipline-guide a au:Discipline ; rdfs:label "guide" .
 scs:discipline-iteration a au:Discipline ; rdfs:label "iteration" .
-scs:discipline-reference a au:Discipline ; rdfs:label "reference" .
 scs:discipline-tool a au:Discipline ; rdfs:label "tool" .
 scs:discipline-unassigned a au:Discipline ; rdfs:label "unassigned" .
